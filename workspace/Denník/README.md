@@ -4,7 +4,7 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-11-23"
 owner: "neurčený"
-source: "company-os 0.3.0"
+source: "company-os 0.4.0"
 ai-generated: true
 tags: ["index", "🤖"]
 ---

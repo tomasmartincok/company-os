@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {build, zip} from '../scripts/build-workspace.mjs';
+import os from 'node:os';
+import {build, zip, adapterTemplates, expectedAdapters} from '../scripts/build-workspace.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'workspace');
 async function walk(dir, prefix = '') {
@@ -22,15 +23,17 @@ test('workspace models are valid, registered and model.js copies are exact', asy
   assert.deepEqual(result.processes, ['system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca']);
 });
 
-test('root stays small: six files and five folders', async () => {
-  const entries = (await fs.readdir(root, {withFileTypes: true})).filter(e => e.name !== '.DS_Store');
+test('root stays small: six files, five visible folders and the adapter folders', async () => {
+  const all = (await fs.readdir(root, {withFileTypes: true})).filter(e => e.name !== '.DS_Store');
+  assert.deepEqual(all.filter(e => e.name.startsWith('.')).map(e => e.name).sort(), ['.agents', '.claude']);
+  const entries = all.filter(e => !e.name.startsWith('.'));
   assert.equal(entries.filter(e => e.isFile()).length, 6);
   assert.equal(entries.filter(e => e.isDirectory()).length, 5);
 });
 
 test('every note has full metadata and every wiki link resolves from the root', async () => {
   const files = await walk(root), set = new Set(files);
-  for (const name of files.filter(f => f.endsWith('.md') && !['AGENTS.md', 'CLAUDE.md'].includes(f))) {
+  for (const name of files.filter(f => f.endsWith('.md') && !['AGENTS.md', 'CLAUDE.md'].includes(f) && !f.startsWith('.') && !f.endsWith('/SKILL.md'))) {
     const text = await fs.readFile(path.join(root, name), 'utf8');
     const head = text.match(/^---\n([\s\S]*?)\n---\n/);
     assert.ok(head, `${name}: chýba hlavička`);
@@ -54,4 +57,61 @@ test('zip marks names as UTF-8', () => {
   const bytes = zip([{name: 'Moja firma/Začnite tu.md', data: Buffer.from('x')}]);
   assert.equal(bytes.readUInt16LE(6) & 0x0800, 0x0800);
   assert.ok(bytes.includes(Buffer.from('Začnite tu.md', 'utf8')));
+});
+
+test('every team member is a SKILL.md listed in AGENTS.md and in the team index', async () => {
+  const team = path.join(root, 'AI OS', 'Tím');
+  const agents = await fs.readFile(path.join(root, 'AGENTS.md'), 'utf8');
+  const index = await fs.readFile(path.join(team, 'README.md'), 'utf8');
+  for (const e of (await fs.readdir(team, {withFileTypes: true})).filter(e => e.isDirectory())) {
+    const files = await fs.readdir(path.join(team, e.name));
+    assert.ok(files.includes('SKILL.md'), `${e.name}: chýba SKILL.md`);
+    assert.ok(!files.some(f => /^(profil|pokyny)\.md$/.test(f)), `${e.name}: starý názov profilu`);
+    assert.ok(agents.includes(`AI OS/Tím/${e.name}/SKILL.md`), `${e.name}: chýba v AGENTS.md`);
+    assert.ok(index.includes(`AI OS/Tím/${e.name}/SKILL.md`), `${e.name}: chýba v indexe tímu`);
+  }
+});
+
+test('adapter templates cover Claude Code and Codex skills and subagents', async () => {
+  const targets = (await adapterTemplates()).map(t => `${t.when} ${t.target}`).sort();
+  assert.deepEqual(targets, [
+    'delegovanie .claude/agents/{{id}}.md',
+    'delegovanie .codex/agents/{{id}}.toml',
+    'vzdy .agents/skills/{{id}}/SKILL.md',
+    'vzdy .agents/skills/{{id}}/agents/openai.yaml',
+    'vzdy .claude/skills/{{id}}/SKILL.md',
+  ]);
+});
+
+test('the main assistant ships with skill adapters and no subagent adapter', async () => {
+  assert.deepEqual([...(await expectedAdapters()).keys()].sort(), [
+    '.agents/skills/asistent/SKILL.md', '.agents/skills/asistent/agents/openai.yaml', '.claude/skills/asistent/SKILL.md',
+  ]);
+  const skill = await fs.readFile(path.join(root, '.claude', 'skills', 'asistent', 'SKILL.md'), 'utf8');
+  assert.match(skill, /^---\nname: asistent\ndescription: "/);
+  assert.ok(skill.includes('${CLAUDE_PROJECT_DIR}/AI OS/Tím/asistent/SKILL.md'));
+});
+
+test('the copywriter sample produces all five adapters from the same templates', async () => {
+  const sample = await fs.readFile(path.join(root, 'AI OS', 'Ukážky', 'Vzor zamestnanca – copywriter.md'), 'utf8');
+  const body = sample.match(/```markdown\n([\s\S]*?)\n```\s*$/)[1] + '\n';
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'cos-'));
+  try {
+    await fs.cp(root, tmp, {recursive: true});
+    await fs.mkdir(path.join(tmp, 'AI OS', 'Tím', 'copywriter'));
+    await fs.writeFile(path.join(tmp, 'AI OS', 'Tím', 'copywriter', 'SKILL.md'), body);
+    process.env.COMPANY_OS_ROOT = tmp;
+    const copy = await import(`../scripts/build-workspace.mjs?copy=${Date.now()}`);
+    delete process.env.COMPANY_OS_ROOT;
+    const out = await copy.build({pack: false});
+    for (const f of ['.claude/skills/copywriter/SKILL.md', '.claude/agents/copywriter.md', '.agents/skills/copywriter/SKILL.md', '.agents/skills/copywriter/agents/openai.yaml', '.codex/agents/copywriter.toml'])
+      assert.ok(out.adapters.includes(f), f);
+    const toml = await fs.readFile(path.join(tmp, '.codex', 'agents', 'copywriter.toml'), 'utf8');
+    assert.match(toml, /^name = "copywriter"\ndescription = "Copywriter/);
+    assert.ok(toml.includes('AI OS/Tím/copywriter/SKILL.md') && toml.trimEnd().endsWith('"""'));
+    const agent = await fs.readFile(path.join(tmp, '.claude', 'agents', 'copywriter.md'), 'utf8');
+    assert.match(agent, /^---\nname: copywriter\ndescription: "Copywriter/);
+    assert.doesNotMatch(agent + toml, /\{\{/);
+    assert.equal((await copy.build({check: true})).status, 'PASS');
+  } finally { await fs.rm(tmp, {recursive: true, force: true}); }
 });

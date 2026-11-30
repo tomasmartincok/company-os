@@ -2,9 +2,9 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-11-30"
 owner: "neurčený"
-source: "company-os 0.3.0"
+source: "company-os 0.4.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -33,7 +33,7 @@ Chcem si vytvoriť AI zamestnanca pre [marketing / administratívu / obchod / in
 
 **Pomôcka:** marketing môže pripravovať návrhy príspevkov z overených podkladov, administratíva spracovať stretnutie alebo navrhnúť priority mailov, obchod pripraviť podklad k ponuke z cenníka. Vyberte jednu zodpovednosť.
 
-**Overte:** zamestnanec je v `AI OS/Tím`. Rozumiete, za čo zodpovedá a čo zostáva na vás.
+**Overte:** zamestnanec je v `AI OS/Tím/<id>/SKILL.md`. Rozumiete, za čo zodpovedá a čo zostáva na vás. Otvorte nový rozhovor a zavolajte ho: `/<id>` v Claude Code, `@meno` alebo `$<id>` v Codexe. Ak sa neobjaví, napíšte „Skontroluj tím“.
 
 ## 3. Pripravte jeho prvý postup
 

@@ -2,9 +2,9 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-11-30"
 owner: "neurčený"
-source: "company-os 0.3.0"
+source: "company-os 0.4.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -17,7 +17,7 @@ Tento priečinok je váš pracovný systém. AI asistent si z neho číta, kto s
 
 ## Prvé tri kroky
 
-1. **Otvorte tento priečinok** v aplikácii Claude Code alebo Codex ako projekt.
+1. **Otvorte tento priečinok** v aplikácii Claude Code alebo Codex ako projekt. Ak už máte podklady (popis práce, profil firmy, komunikačný manuál), najprv ich vložte do priečinka `Inbox`.
 2. **Napíšte asistentovi:** „Začnime nastavenie.“ Položí vám niekoľko otázok o vás a vašej práci a odpovede uloží.
 3. **Otvorte nový rozhovor** a opýtajte sa: „Čo o mne a mojej firme vieš?“ Uvidíte, že si to pamätá.
 
@@ -34,6 +34,19 @@ Tento priečinok je váš pracovný systém. AI asistent si z neho číta, kto s
 | `Denník` | krátke zápisy, čo sa v ktorý deň urobilo |
 | `AI OS` | váš AI tím, pracovné postupy a manuál |
 
+## Váš AI tím
+
+Hlavný asistent sa volá Oliver. Ďalších AI zamestnancov si vytvoríte vetou „Chcem si vytvoriť AI zamestnanca pre …“. Každý je jeden súbor `AI OS/Tím/<id>/SKILL.md`; tam ho aj upravujete.
+
+| Aplikácia | Ako zavoláte zamestnanca |
+|---|---|
+| Claude Code | `/asistent`, `/copywriter`… alebo `@` a výber zamestnanca, ak má bežať ako samostatný subagent |
+| Codex v aplikácii ChatGPT | `@` a výber podľa mena |
+| Codex CLI alebo IDE | `$asistent`, `$copywriter`… |
+| hocikde | oslovením menom: „Oliver, …“ |
+
+V Codexe pri prvom otvorení potvrďte, že priečinku dôverujete; inak nespustí zamestnancov ako subagentov. Nový zamestnanec sa v ponuke objaví v novom rozhovore. Ak ho nevidíte, napíšte „Skontroluj tím“. Podrobnosti sú v `AI OS/Systém/Adaptéry.md`.
+
 ## Váš manuál postupov
 
 Súbor `AI OS/Manuál.html` otvorte dvojklikom v prehliadači. Zobrazuje vaše pracovné postupy ako text a mapu. Nové postupy do neho pridáva asistent.
@@ -48,5 +61,6 @@ Postupujte podľa súboru `AI OS/Ukážky/Pracovný list.md`. Má sedem krokov a
 - Pravidlá pre AI sú v súbore `AGENTS.md`. Ak chcete, aby sa asistent správal inak, povedzte mu to a požiadajte ho, nech si pravidlo zapíše.
 - Asistent bez vášho súhlasu nič neposiela, nepublikuje ani nemaže.
 - Heslá a prístupové údaje do týchto súborov nevkladajte.
-- Priečinok si zálohujte, napríklad do cloudu, ktorý už používate.
+- Priečinok si zálohujte, napríklad do cloudu, ktorý už používate. Presúvajte ho vždy celý: obsahuje aj skryté priečinky `.claude`, `.agents` a `.codex`, vďaka ktorým sa dajú asistenti zavolať.
+- Štruktúru priečinkov nemeňte a nepridávajte číslované priečinky. Asistenti podľa nej vedia, kam čo patrí.
 - Priečinok môžete otvoriť aj v aplikácii Obsidian. Nie je to potrebné.
