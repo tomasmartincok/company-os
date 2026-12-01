@@ -44,7 +44,7 @@ Pracuj v dočasnom priečinku **mimo cieľa** (napríklad systémový dočasný 
 3. V ZIPe je jeden priečinok `Moja firma`. Jeho **celý obsah vrátane skrytých priečinkov** `.claude`, `.agents` a `.codex` skopíruj do cieľa, nie priečinok samotný.
    - macOS: `/usr/bin/ditto "rozbalene/Moja firma" "<cieľ>"`
    - Windows: `robocopy "rozbalene\Moja firma" "<cieľ>" /E` (návratový kód 0 až 7 znamená úspech)
-4. **Codex chráni skryté priečinky `.agents` a `.codex`.** Kopírovanie do nich v bežnom režime zlyhá s `Operation not permitted`, hoci zvyšok prejde. Vtedy over, čo sa skopírovalo, a zopakuj iba kopírovanie `.agents` a `.codex` so žiadosťou o schválenie. Používateľovi vopred jednou vetou povedz, že aplikácia sa ho opýta na povolenie a má ho potvrdiť.
+4. **Codex chráni skryté priečinky `.agents` a `.codex`** (Claude Code podobne `.claude`). Kopírovanie do nich v bežnom režime zlyhá s `Operation not permitted`, hoci zvyšok prejde. Vtedy over, čo sa skopírovalo, a zopakuj iba kopírovanie `.agents` a `.codex` so žiadosťou o schválenie. Používateľovi vopred jednou vetou povedz, že aplikácia sa ho opýta na povolenie a má ho potvrdiť.
 5. Ak nemáš povolenie sťahovať alebo zapisovať, nič neobchádzaj a nevytváraj náhradné skripty. Povedz používateľovi, ktorý krok zlyhal, požiadaj o povolenie v aplikácii, alebo nech ZIP stiahne a rozbalí sám. Potom pokračuj overením v časti 5.
 
 ## 5. Over výsledok

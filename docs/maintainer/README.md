@@ -56,4 +56,22 @@ Pribalené knižnice: js-yaml 4.1.0 (MIT) a Mermaid 11.12.0 (MIT), licencie v `_
 | Výber cez `@` v aplikácii ChatGPT (Codex) | podľa dokumentácie OpenAI; neoverené v UI |
 | Windows, cloudové priečinky, netechnický používateľ na workshope | neoverené |
 
+### Sandbox test celého workshopu (1. 12. 2026, release 0.4.0)
+
+Izolované prostredie bez používateľských pokynov, agentov a pamäte (Codex s prázdnym `CODEX_HOME`, Claude Code s prázdnym `CLAUDE_CONFIG_DIR`), simulovaný netechnický používateľ, inštalácia zo skutočného odkazu na release.
+
+| Krok | Codex 0.172 | Claude Code 2.1 |
+|---|---|---|
+| Inštalácia agentom z GitHubu | PASS po schválení zápisu do `.agents`/`.codex` | PASS |
+| Podklady zo starého priečinka do Inboxu, manuál do Znalostí | — | PASS |
+| Fáza 1, premenovanie asistenta vrátane adaptérov | PASS | PASS (Oliver → Klára) |
+| Pamäť v novom rozhovore | PASS | PASS |
+| Nina ako skill a subagent, nevymýšľa fakty | PASS | PASS |
+| Denný zápis s potvrdením | PASS | PASS |
+| Fáza 2: vlastný postup s mapou | PASS | PASS |
+| Fáza 3: vlastný zamestnanec a jeho volanie v novom rozhovore | PASS po schválení zápisu adaptérov | PASS po schválení zápisu do `.claude` |
+| `@` výber v aplikácii ChatGPT | neoverené | — |
+
+Opravené po teste: upozornenia na povolenia v Pracovnom liste a README, Claude Code chráni `.claude/`, prekryv nového zamestnanca s Ninou, menej zápisov na Pracovnú tabuľu.
+
 **Pozor pri ukážke na počítači správcu:** globálne pokyny (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`) a používateľskí agenti s rovnakým menom (napríklad vlastná `nina`) sa v teste miešajú s company-os. Na ukážku použite čistý používateľský účet alebo počítač bez nich.
