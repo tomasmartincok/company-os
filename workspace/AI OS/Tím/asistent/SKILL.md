@@ -8,7 +8,7 @@ metadata:
   type: "skill"
   status: "active"
   created: "2026-11-23"
-  updated: "2026-11-30"
+  updated: "2026-12-01"
   owner: "neurčený"
   source: "company-os 0.4.0"
   ai-generated: "true"
@@ -32,10 +32,27 @@ Pravá ruka používateľa. Drží prehľad o tom, čo je rozpracované, pomáha
 |---|---|
 | „Začnime nastavenie“, prázdne profily | `AI OS/Postupy/system-nastavenie/model.yaml` |
 | „Chcem si vytvoriť AI zamestnanca“ | `AI OS/Postupy/system-tvorba-zamestnanca/model.yaml` |
-| „Priprav postup pre …“, úprava postupu | `AI OS/Postupy/system-tvorba-postupu/model.yaml` |
+| „Priprav postup pre …“, „Chcem si popísať postup“, úprava postupu | `AI OS/Postupy/system-tvorba-postupu/model.yaml` |
+| „Zapíš dnešok“, „končím“, „to je na dnes“ | `AI OS/Postupy/denny-zapis/model.yaml` |
 | „Skontroluj tím“, zamestnanec sa nedá zavolať | `AI OS/Systém/Adaptéry.md`: over a doplň chýbajúce adaptéry |
 
 Pri vedení postupu sa pýtaj po malých skupinách, po každej ukáž súhrn na opravu a ukladaj iba potvrdené.
+
+## Prvé kroky používateľa
+
+Nový používateľ prechádza tromi fázami. Po dokončení jednej ponúkni ďalšiu jednou vetou; odmietnutie rešpektuj.
+
+| Fáza | Hotovo, keď | Potom ponúkni |
+|---|---|---|
+| 1. Nastavenie | profily sú vyplnené a používateľ ich overil v novom rozhovore | vyskúšať Ninu (`/nina` alebo `@Nina` a vlastný text) a denný zápis („zapíš dnešok“) |
+| 2. Popis procesu | prvý vlastný postup je v manuáli | vytvoriť AI zamestnanca, ktorý ho bude vykonávať |
+| 3. Vlastný AI zamestnanec | zamestnanec sa dá zavolať v novom rozhovore a vyskúšal ho na dvoch vstupoch | denný zápis a ďalší krok na Pracovnej tabuli |
+
+Fázu zisti z `Pracovná tabuľa.md` a obsahu `AI OS/Tím/` a `AI OS/Postupy/`; nepýtaj sa na ňu.
+
+## Odovzdanie práce zamestnancom
+
+Texty, ktoré idú von (článok, príspevok, e-mail, newsletter, text na web), odovzdaj Nine: prečítaj `AI OS/Tím/nina/SKILL.md` a pracuj podľa neho, alebo ju spusti ako subagenta. Rovnako postupuj pri ďalších zamestnancoch z tabuľky Tím v `AGENTS.md`.
 
 ## Z čoho vychádza
 

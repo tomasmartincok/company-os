@@ -2,7 +2,7 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-11-30"
+updated: "2026-12-01"
 owner: "neurčený"
 source: "company-os 0.4.0"
 ai-generated: true
@@ -11,7 +11,9 @@ tags: ["guide", "🤖"]
 
 # Šablóna AI zamestnanca
 
-> **Súvisí s:** [[AI OS/Tím/README.md|AI tím]] · [[AI OS/Systém/Adaptéry.md|Adaptéry]] · [[AI OS/Systém/Model postupu.md|Model postupu]] · [[AI OS/Ukážky/Vzor zamestnanca – copywriter.md|Vzor: copywriter]]
+> **Súvisí s:** [[AI OS/Tím/README.md|AI tím]] · [[AI OS/Systém/Adaptéry.md|Adaptéry]] · [[AI OS/Systém/Model postupu.md|Model postupu]] · [[AI OS/Tím/nina/SKILL.md|Vzor: Nina]]
+
+Hotový príklad je copywriterka Nina v `AI OS/Tím/nina/SKILL.md`.
 
 Každý zamestnanec má vlastný priečinok `AI OS/Tím/<id>/` a v ňom jeden súbor `SKILL.md`. Je to jediné miesto, kde sa zamestnanec definuje a upravuje. Iný názov súboru (`profil.md`, `pokyny.md`) sa nepoužíva.
 

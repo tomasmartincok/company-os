@@ -3,8 +3,8 @@ schemaVersion: 1
 process:
   id: system-tvorba-zamestnanca
   title: Vytvorenie AI zamestnanca
-  version: "1.1"
-  updated: "2026-11-30"
+  version: "1.2"
+  updated: "2026-12-01"
   owner: Používateľ
   trigger: Používateľ chce AI zamestnanca pre konkrétnu oblasť alebo opakovanú úlohu.
   input: Oblasť, požadovaný výsledok a doplnené profily.
@@ -63,8 +63,9 @@ nodes:
       a pravidlá kvality, činnosti, ktoré má vedieť, nástroje, spôsob kontroly
       výsledku, miesto výstupov a hranice. Opýtať sa, či ho používateľ chce
       spúšťať aj ako samostatného subagenta. Vychádzať z podkladov v Inboxe a
-      Znalostiach; pri podobnej oblasti ponúknuť vzor z AI OS/Ukážky. Chýbajúce
-      údaje nevymýšľať.
+      Znalostiach. Ako vzor ukázať copywriterku Ninu v AI OS/Tím/nina/SKILL.md.
+      Ak už existuje postup, ktorý má zamestnanec vykonávať, odkázať naň v
+      Činnostiach. Chýbajúce údaje nevymýšľať.
     branches:
       - label: Pripraviť návrh
         target: navrh

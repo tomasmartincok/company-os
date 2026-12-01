@@ -9,7 +9,7 @@ Tento priečinok je pracovný systém jedného človeka alebo firmy. Súbory sú
 3. Čo nevieš, to nevymýšľaj. Opýtaj sa alebo označ ako neznáme. Ceny, termíny a záväzky uvádzaj iba z podkladov.
 4. Pred úpravou súbor prečítaj. Meň iba potrebnú časť, zvyšok nechaj. Cudzie podklady a originály neprepisuj.
 5. Nič neposielaj, nepublikuj, neplať a nemaž bez výslovného súhlasu k danej veci. Heslá a prístupové údaje do poznámok nepatria.
-6. Po skutočnom pracovnom výsledku aktualizuj `Pracovná tabuľa.md` a pridaj krátky zápis do `Denník/`. Samotná otázka zápis nevytvára.
+6. Po skutočnom pracovnom výsledku aktualizuj `Pracovná tabuľa.md`. Denný zápis rob podľa postupu `denny-zapis`, keď o to používateľ požiada („zapíš dnešok“, „končím“) alebo keď ho na konci pracovného rozhovoru ponúkneš. Samotná otázka zápis nevytvára.
 7. Štruktúru priečinkov z tabuľky nižšie nemeň. Nevytváraj nové priečinky v koreni, číslované priečinky ani druhé miesto pre AI asistentov. Ak niečo nemá kam patriť, navrhni miesto a počkaj na súhlas.
 8. Na konci povedz, čo je hotové, čo nie a kam si výsledok uložil. Neoverené pomenuj ako neoverené.
 
@@ -39,7 +39,8 @@ Keď používateľ osloví meno, použije príkaz zamestnanca alebo opíše prá
 
 | Meno | Kedy | Zavolanie | Profil |
 |---|---|---|---|
-| Oliver (hlavný asistent) | nastavenie systému, plánovanie, nový zamestnanec, nový postup, všetko nezaradené | `/asistent`, `$asistent`, `@Oliver` | `AI OS/Tím/asistent/SKILL.md` |
+| Oliver (hlavný asistent) | nastavenie systému, plánovanie, nový zamestnanec, nový postup, denný zápis, všetko nezaradené | `/asistent`, `$asistent`, `@Oliver` | `AI OS/Tím/asistent/SKILL.md` |
+| Nina (copywriterka) | písanie a kontrola textov: článok, príspevok, e-mail, newsletter, web, korektúra, komunikačný manuál | `/nina`, `$nina`, `@Nina`, `@agent-nina` | `AI OS/Tím/nina/SKILL.md` |
 
 Nový zamestnanec pribudne ako ďalší riadok a dostane adaptéry podľa `AI OS/Systém/Adaptéry.md`. Adaptéry sú iba odkazy; zamestnanca meníš len v jeho `SKILL.md`. Profil neudeľuje nové prístupy ani právomoci.
 

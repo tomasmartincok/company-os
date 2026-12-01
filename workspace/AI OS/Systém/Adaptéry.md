@@ -19,7 +19,7 @@ Zamestnanec je definovaný na jedinom mieste: `AI OS/Tím/<id>/SKILL.md`. Aby ho
 
 | Aplikácia | Ako | Potrebný adaptér |
 |---|---|---|
-| Claude Code | `/<id>` a zadanie, napríklad `/copywriter skontroluj tento text` | `.claude/skills/<id>/SKILL.md` |
+| Claude Code | `/<id>` a zadanie, napríklad `/nina skontroluj tento text` | `.claude/skills/<id>/SKILL.md` |
 | Claude Code, ako subagent | `@` a výber `<id> (agent)`, alebo `@agent-<id>` a zadanie | `.claude/agents/<id>.md` |
 | Codex v aplikácii ChatGPT | `@` a výber zamestnanca podľa mena | `.agents/skills/<id>/SKILL.md` a `agents/openai.yaml` |
 | Codex CLI a IDE | `$<id>` alebo `/skills` | `.agents/skills/<id>/SKILL.md` |

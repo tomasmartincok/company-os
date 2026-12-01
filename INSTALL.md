@@ -4,54 +4,67 @@ Používateľ ti dal odkaz na tento repozitár a chce si nastaviť company-os. P
 
 ## Čo je cieľ
 
-Používateľ má na disku jeden priečinok s obsahom súboru `company-os.zip` z posledného vydania, otvorí ho ako projekt v Claude Code alebo Codexe a hlavný asistent funguje. Vlastnú štruktúru priečinkov **nevymýšľaš**: nevytváraš číslované priečinky, `ZACNI_TU.md`, priečinok pre AI asistentov ani kópie pravidiel. Všetko potrebné je v ZIPe.
+Používateľ má na disku jeden priečinok s obsahom súboru `company-os.zip` z posledného vydania. Je otvorený ako projekt v Codexe alebo Claude Code a hlavný asistent Oliver ho hneď prevedie nastavením. Vlastnú štruktúru priečinkov **nevymýšľaš**: nevytváraš číslované priečinky, `ZACNI_TU.md`, priečinok pre AI asistentov ani kópie pravidiel. Všetko potrebné je v ZIPe, vrátane copywriterky Niny a postupu Denný zápis.
 
 ## 1. Over, kde pracuješ
 
 | Situácia | Čo urobíš |
 |---|---|
-| Si Claude Code alebo Codex s prístupom k súborom v počítači | pokračuj krokom 2 |
-| Si chat na webe bez prístupu k súborom v počítači | inštaláciu nerob. Povedz používateľovi, aby si stiahol [company-os.zip](https://github.com/tomasmartincok/company-os/releases/latest/download/company-os.zip), rozbalil ho a otvoril priečinok v Claude Code alebo Codexe. Potom tam napíše „Začnime nastavenie“. |
+| Si Codex alebo Claude Code s prístupom k súborom v počítači | pokračuj krokom 2 |
+| Si chat na webe bez prístupu k súborom v počítači | inštaláciu nerob a nepredstieraj. Povedz používateľovi, že company-os beží v aplikácii Codex (ChatGPT na počítači) alebo Claude Code. Nech v nej vytvorí a otvorí prázdny priečinok a vloží ti tam rovnakú vetu znova. Druhá možnosť: stiahne [company-os.zip](https://github.com/tomasmartincok/company-os/releases/latest/download/company-os.zip), rozbalí ho a priečinok otvorí v jednej z týchto aplikácií. |
 
-## 2. Dohodni miesto
+## 2. Urči cieľový priečinok
 
-Opýtaj sa jednou otázkou, kam má priečinok prísť a ako sa má volať, napríklad `Dokumenty/Moja firma` alebo priečinok v cloude, ktorý už používa. Cieľový priečinok **nesmie existovať, alebo musí byť prázdny**. Nikdy nerozbaľuj do priečinka, v ktorom už sú súbory.
+Cieľ je **aktuálny pracovný priečinok projektu**, v ktorom je rozhovor otvorený. Nepýtaj sa, kam inštalovať, ak nie je dôvod.
 
-## 3. Má používateľ už podklady alebo vlastný priečinok?
+| Stav aktuálneho priečinka | Čo urobíš |
+|---|---|
+| prázdny (nevadí iba `.DS_Store`) | inštaluj sem |
+| už obsahuje company-os (`AGENTS.md` a `AI OS/Tím/asistent/SKILL.md`) | nič neinštaluj, pokračuj krokom 6 |
+| obsahuje iné súbory | nerozbaľuj sem. Navrhni, že vytvoríš podpriečinok `Moja firma` a nainštaluješ doň; potom bude treba otvoriť ako projekt práve ten. Ak sú v aktuálnom priečinku podklady používateľa, po inštalácii ich podľa kroku 3 skopíruješ do Inboxu. |
+| domovský priečinok, Plocha, Dokumenty alebo koreň disku | nerozbaľuj sem. Navrhni podpriečinok `Moja firma` ako v predchádzajúcom riadku. |
 
-Opýtaj sa: „Máte už podklady, ktoré má systém poznať, napríklad popis práce, profil firmy, komunikačný manuál alebo starší priečinok s poznámkami?“
+## 3. Podklady používateľa
 
-- **Áno:** po inštalácii ich **skopíruj** (nie presuň) do `Inbox/Import RRRR-MM-DD/` v novom priečinku. Pôvodný priečinok nechaj tak, ako je. Do nového priečinka neprenášaj jeho štruktúru. Podklady spracuje asistent pri nastavení.
-- **Používateľ už má rozbalený company-os:** nič neinštaluj. Otvor ho a pokračuj krokom 6.
-- **Nie:** pokračuj.
+Opýtaj sa jednou otázkou: „Máte podklady, ktoré má systém poznať, napríklad popis práce, profil firmy, komunikačný manuál alebo starší priečinok s poznámkami? Ak áno, povedzte mi, kde sú.“
+
+- **Áno:** po inštalácii ich **skopíruj** (nie presuň) do `Inbox/Import RRRR-MM-DD/`. Originály nechaj tak, ako sú. Ich štruktúru do systému neprenášaj; spracuje ich asistent pri nastavení.
+- **Nie alebo neskôr:** pokračuj. Podklady môže kedykoľvek vložiť do `Inbox`.
 
 ## 4. Stiahni a rozbaľ
 
-1. Stiahni `https://github.com/tomasmartincok/company-os/releases/latest/download/company-os.zip` do dočasného priečinka mimo cieľa.
+Pracuj v dočasnom priečinku **mimo cieľa** (napríklad systémový dočasný priečinok).
+
+1. Stiahni `https://github.com/tomasmartincok/company-os/releases/latest/download/company-os.zip`.
    - macOS: `/usr/bin/curl --fail --location --proto '=https' -o company-os.zip <adresa>`
    - Windows: `curl.exe --fail --location -o company-os.zip <adresa>`
-2. Rozbaľ ho v dočasnom priečinku.
+2. Rozbaľ ho.
    - macOS: `/usr/bin/ditto -x -k company-os.zip rozbalene`
    - Windows: `tar -xf company-os.zip -C rozbalene`
-3. V ZIPe je jeden priečinok `Moja firma`. Jeho **celý obsah vrátane skrytých priečinkov** `.claude`, `.agents` a `.codex` presuň do cieľového priečinka. Bez skrytých priečinkov sa asistent nebude dať zavolať.
-4. Ak nemáš povolenie sťahovať alebo zapisovať, nič neobchádzaj. Požiadaj používateľa, aby ZIP stiahol a rozbalil sám, a pokračuj krokom 5.
+3. V ZIPe je jeden priečinok `Moja firma`. Jeho **celý obsah vrátane skrytých priečinkov** `.claude`, `.agents` a `.codex` skopíruj do cieľa, nie priečinok samotný.
+   - macOS: `/usr/bin/ditto "rozbalene/Moja firma" "<cieľ>"`
+   - Windows: `robocopy "rozbalene\Moja firma" "<cieľ>" /E` (návratový kód 0 až 7 znamená úspech)
+4. **Codex chráni skryté priečinky `.agents` a `.codex`.** Kopírovanie do nich v bežnom režime zlyhá s `Operation not permitted`, hoci zvyšok prejde. Vtedy over, čo sa skopírovalo, a zopakuj iba kopírovanie `.agents` a `.codex` so žiadosťou o schválenie. Používateľovi vopred jednou vetou povedz, že aplikácia sa ho opýta na povolenie a má ho potvrdiť.
+5. Ak nemáš povolenie sťahovať alebo zapisovať, nič neobchádzaj a nevytváraj náhradné skripty. Povedz používateľovi, ktorý krok zlyhal, požiadaj o povolenie v aplikácii, alebo nech ZIP stiahne a rozbalí sám. Potom pokračuj overením v časti 5.
 
 ## 5. Over výsledok
 
-V cieli musia byť: `AGENTS.md`, `CLAUDE.md`, `Začnite tu.md`, `O mne.md`, `Prehľad firmy.md`, `Pracovná tabuľa.md`, priečinky `AI OS`, `Inbox`, `Práca`, `Znalosti`, `Denník` a súbory `.claude/skills/asistent/SKILL.md` a `.agents/skills/asistent/SKILL.md`. Ak niečo chýba, povedz čo a nepokračuj.
+V cieli musia byť: `AGENTS.md`, `CLAUDE.md`, `Začnite tu.md`, `O mne.md`, `Prehľad firmy.md`, `Pracovná tabuľa.md`, priečinky `AI OS`, `Inbox`, `Práca`, `Znalosti`, `Denník` a súbory `.claude/skills/asistent/SKILL.md`, `.claude/skills/nina/SKILL.md`, `.agents/skills/asistent/SKILL.md`, `.agents/skills/nina/SKILL.md` a `.codex/agents/nina.toml`. Ak niečo chýba, povedz čo a nepokračuj.
 
-## 6. Odovzdaj používateľovi
+## 6. Pokračuj nastavením
 
-Povedz mu, kde priečinok je, a že:
+**Ak je cieľ aktuálny priečinok projektu:** povedz používateľovi jednou vetou, že inštalácia je hotová. Potom prečítaj `AGENTS.md` a `AI OS/Tím/asistent/SKILL.md` v cieli a od tejto chvíle pracuj ako hlavný asistent Oliver: ponúkni nastavenie podľa `AI OS/Postupy/system-nastavenie/model.yaml` („Môžeme začať nastavenie?“). Nastavenie prebehne v tomto rozhovore.
 
-1. má otvoriť **nový rozhovor** s týmto priečinkom ako projektom (v jeho koreni, tam kde je `AGENTS.md`); v Codexe pri otázke potvrdí, že priečinku dôveruje,
-2. napísať **„Začnime nastavenie.“** (alebo `/asistent` v Claude Code, `$asistent` či `@Oliver` v Codexe),
-3. ďalej ho vedie súbor `Začnite tu.md`.
+**Ak je cieľ podpriečinok:** povedz používateľovi, kde je, a nech v aplikácii otvorí **nový rozhovor s týmto priečinkom ako projektom** a napíše „Začnime nastavenie.“
 
-Ak si do Inboxu skopíroval podklady, povedz mu to: asistent ich použije pri nastavení.
+V oboch prípadoch pripomeň:
 
-**Netvrď, že niečo funguje, kým to používateľ v novom rozhovore nevyskúšal.** Za dôkaz nestačí, že súbory existujú.
+1. V Codexe pri otázke potvrdiť, že priečinku dôveruje. Bez toho nepôjdu subagenti.
+2. Príkazy `/asistent`, `/nina` (Claude Code) a `@Oliver`, `@Nina` (Codex) sa objavia až v **novom rozhovore** otvorenom v tomto priečinku. Vyskúšajú ich po nastavení.
+3. Ďalej ho vedie súbor `Začnite tu.md`.
+
+**Netvrď, že volanie asistentov funguje, kým to používateľ v novom rozhovore nevyskúšal.** Za dôkaz nestačí, že súbory existujú.
 
 ## Ďalší AI zamestnanci
 
-Nevytváraj ich počas inštalácie. Vznikajú až v pracovnom priečinku cez hlavného asistenta vetou „Chcem si vytvoriť AI zamestnanca pre …“. Postup aj adaptéry pre Claude Code a Codex sú v `AI OS/Systém/Šablóna zamestnanca.md` a `AI OS/Systém/Adaptéry.md` v nainštalovanom priečinku.
+Počas inštalácie ich nevytváraj. Vznikajú až v pracovnom priečinku cez hlavného asistenta vetou „Chcem si vytvoriť AI zamestnanca pre …“ podľa `AI OS/Systém/Šablóna zamestnanca.md` a `AI OS/Systém/Adaptéry.md`.

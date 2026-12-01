@@ -2,7 +2,7 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-11-30"
+updated: "2026-12-01"
 owner: "neurčený"
 source: "company-os 0.4.0"
 ai-generated: true
@@ -11,15 +11,37 @@ tags: ["guide", "🤖"]
 
 # Začnite tu
 
-> **Súvisí s:** [[Pracovná tabuľa.md|Pracovná tabuľa]] · [[O mne.md|O mne]] · [[Prehľad firmy.md|Prehľad firmy]]
+> **Súvisí s:** [[Pracovná tabuľa.md|Pracovná tabuľa]] · [[O mne.md|O mne]] · [[Prehľad firmy.md|Prehľad firmy]] · [[AI OS/Ukážky/Pracovný list.md|Pracovný list]]
 
 Tento priečinok je váš pracovný systém. AI asistent si z neho číta, kto ste, čo robíte a ako to chcete mať. Vďaka tomu mu to nemusíte v každom rozhovore vysvetľovať znova.
 
-## Prvé tri kroky
+Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGPT na počítači alebo Codex CLI) alebo **Claude Code**. V Codexe pri prvom otvorení potvrďte, že priečinku dôverujete.
 
-1. **Otvorte tento priečinok** v aplikácii Claude Code alebo Codex ako projekt. Ak už máte podklady (popis práce, profil firmy, komunikačný manuál), najprv ich vložte do priečinka `Inbox`.
-2. **Napíšte asistentovi:** „Začnime nastavenie.“ Položí vám niekoľko otázok o vás a vašej práci a odpovede uloží.
-3. **Otvorte nový rozhovor** a opýtajte sa: „Čo o mne a mojej firme vieš?“ Uvidíte, že si to pamätá.
+## Tri fázy
+
+### Fáza 1: Nastavenie (asi 20 minút)
+
+- [ ] Ak máte podklady (popis práce, profil firmy, komunikačný manuál), vložte ich do priečinka `Inbox`.
+- [ ] Napíšte: **„Začnime nastavenie.“** Asistent Oliver sa vás opýta na vás a vašu prácu a odpovede uloží.
+- [ ] Otvorte **nový rozhovor** a opýtajte sa: „Čo o mne a mojej firme vieš?“ Odpovie z uložených súborov.
+
+### Vyskúšajte, čo už je pripravené (10 minút)
+
+- [ ] **Copywriterka Nina:** napíšte `/nina` (Claude Code) alebo `@Nina` či `$nina` (Codex) a vložte vlastný text, napríklad: „Prepíš tento príspevok ľudsky a skráť ho: …“
+- [ ] **Denný zápis:** napíšte „Zapíš dnešok.“ Asistent navrhne krátky zápis, vy ho potvrdíte a uloží sa do `Denník`.
+- [ ] Otvorte `AI OS/Manuál.html` dvojklikom a pozrite si mapu postupu „Denný zápis“.
+
+### Fáza 2: Popis vlastného postupu
+
+- [ ] Napíšte: **„Chcem si popísať postup pre [opakovaná úloha].“** Asistent sa opýta, ako to robíte dnes, a navrhne kroky.
+- [ ] Postup potvrďte a pozrite si jeho mapu v `AI OS/Manuál.html`.
+
+### Fáza 3: Vlastný AI zamestnanec
+
+- [ ] Napíšte: **„Chcem si vytvoriť AI zamestnanca pre [oblasť].“** Asistent navrhne profil podľa vzoru Niny.
+- [ ] V novom rozhovore ho zavolajte a vyskúšajte na dvoch vstupoch.
+
+Podrobné prompty na skopírovanie sú v `AI OS/Ukážky/Pracovný list.md`.
 
 ## Čo tu nájdete
 
@@ -36,24 +58,14 @@ Tento priečinok je váš pracovný systém. AI asistent si z neho číta, kto s
 
 ## Váš AI tím
 
-Hlavný asistent sa volá Oliver. Ďalších AI zamestnancov si vytvoríte vetou „Chcem si vytvoriť AI zamestnanca pre …“. Každý je jeden súbor `AI OS/Tím/<id>/SKILL.md`; tam ho aj upravujete.
+| Meno | Čo robí | Claude Code | Codex |
+|---|---|---|---|
+| Oliver | hlavný asistent: nastavenie, plánovanie, nové postupy a zamestnanci, denný zápis | `/asistent` | `@Oliver` alebo `$asistent` |
+| Nina | copywriterka: píše a kontroluje texty | `/nina` | `@Nina` alebo `$nina` |
 
-| Aplikácia | Ako zavoláte zamestnanca |
-|---|---|
-| Claude Code | `/asistent`, `/copywriter`… alebo `@` a výber zamestnanca, ak má bežať ako samostatný subagent |
-| Codex v aplikácii ChatGPT | `@` a výber podľa mena |
-| Codex CLI alebo IDE | `$asistent`, `$copywriter`… |
-| hocikde | oslovením menom: „Oliver, …“ |
+Každý zamestnanec je jeden súbor `AI OS/Tím/<id>/SKILL.md`; tam ho aj upravujete. Zamestnanca, ktorý má pracovať samostatne ako subagent, zavoláte v Claude Code cez `@` a výber `nina (agent)`, v Codexe vetou „Spusti subagenta nina a daj mu …“. Fungovať to bude aj tak, že ho oslovíte menom: „Nina, …“.
 
-V Codexe pri prvom otvorení potvrďte, že priečinku dôverujete; inak nespustí zamestnancov ako subagentov. Nový zamestnanec sa v ponuke objaví v novom rozhovore. Ak ho nevidíte, napíšte „Skontroluj tím“. Podrobnosti sú v `AI OS/Systém/Adaptéry.md`.
-
-## Váš manuál postupov
-
-Súbor `AI OS/Manuál.html` otvorte dvojklikom v prehliadači. Zobrazuje vaše pracovné postupy ako text a mapu. Nové postupy do neho pridáva asistent.
-
-## Na workshope
-
-Postupujte podľa súboru `AI OS/Ukážky/Pracovný list.md`. Má sedem krokov a prompty, ktoré stačí skopírovať a doplniť.
+Nový zamestnanec sa v ponuke objaví v novom rozhovore. Ak ho nevidíte, napíšte „Skontroluj tím“. Podrobnosti sú v `AI OS/Systém/Adaptéry.md`.
 
 ## Čo sa oplatí vedieť
 

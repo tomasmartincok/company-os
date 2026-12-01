@@ -1,40 +1,81 @@
 # company-os
 
-Pracovný systém firmy alebo jednotlivca v obyčajných súboroch. AI asistent si z neho číta, kto ste, čo robíte a ako to chcete mať, takže mu to nemusíte v každom rozhovore vysvetľovať znova.
+Pracovný systém firmy alebo jednotlivca v obyčajných súboroch, tzv. second brain. AI asistent si z neho číta, kto ste, čo robíte a ako to chcete mať, takže mu to nemusíte v každom rozhovore vysvetľovať znova.
 
-Je určený pre Claude Code alebo Codex. Voliteľne ho otvoríte aj v Obsidiane.
+Beží v aplikácii **Codex** (ChatGPT na počítači) alebo **Claude Code**. Voliteľne ho otvoríte aj v Obsidiane.
 
-## Čo dostanete
+## Čo dostanete hneď po inštalácii
 
-- **Profily** o vás a vašej firme, ktoré asistent doplní z rozhovoru.
-- **Pracovnú tabuľu** a denník, aby ste v novom rozhovore pokračovali tam, kde ste skončili.
-- **AI tím:** hlavného asistenta a postup, ktorým si vytvoríte vlastných AI zamestnancov. Každého zavoláte príkazom (`/copywriter` v Claude Code, `$copywriter` alebo `@Copywriter` v Codexe) a môže pracovať aj ako samostatný subagent.
-- **Pracovné postupy** s mapou v prehľadnom manuáli, ktorý otvoríte v prehliadači.
-- **Pravidlá pre AI** v jednom čitateľnom súbore, ktorý si môžete upraviť.
+- **Oliver, hlavný asistent:** prevedie vás nastavením, pomáha plánovať, vytvára nové postupy a AI zamestnancov.
+- **Nina, copywriterka:** píše a kontroluje texty podľa vašej značky, krátkymi vetami a bez vymyslených faktov. Zavoláte ju `/nina` v Claude Code alebo `@Nina` v Codexe.
+- **Postup Denný zápis s mapou:** poviete „Zapíš dnešok“ a asistent navrhne krátky zápis, čomu ste sa venovali.
+- **Profily** o vás a vašej firme, **pracovnú tabuľu** a **denník**, aby ste v novom rozhovore pokračovali tam, kde ste skončili.
+- **Manuál postupov** v prehliadači, kde má každý postup text aj mapu.
+- **Pravidlá pre AI** v jednom čitateľnom súbore `AGENTS.md`, ktorý si môžete upraviť.
 
-## Ako začať
+## Čo potrebujete
 
-1. Stiahnite [company-os.zip](https://github.com/tomasmartincok/company-os/releases/latest/download/company-os.zip).
-2. Rozbaľte ho. Vznikne priečinok `Moja firma`; môžete ho premenovať a presunúť, kam chcete. Presúvajte vždy celý priečinok: obsahuje aj skryté priečinky `.claude`, `.agents` a `.codex`, bez ktorých sa asistenti nedajú zavolať.
-3. Ak už máte podklady (popis práce, profil firmy, komunikačný manuál, staršie poznámky), skopírujte ich do priečinka `Inbox`.
-4. Otvorte priečinok v Claude Code alebo Codexe ako projekt.
-5. Napíšte: **Začnime nastavenie.**
-
-Ďalej vás prevedie súbor `Začnite tu.md`. Nepotrebujete terminál ani nič inštalovať.
-
-**Inštalácia cez AI agenta:** ak radšej dáte agentovi odkaz na tento repozitár, napíšte mu: *„Nainštaluj mi company-os podľa INSTALL.md v https://github.com/tomasmartincok/company-os“*. Agent postupuje podľa [INSTALL.md](INSTALL.md).
-
-## Kde to funguje
-
-| Aplikácia | Stav |
+| | |
 |---|---|
-| Claude Code (terminál, desktop, IDE) | podporované |
-| Codex (aplikácia ChatGPT na počítači, CLI, IDE) | podporované |
-| ChatGPT alebo Claude na webe | nepodporované: nevidia priečinok vo vašom počítači, takže z neho nečítajú ani doň nezapisujú |
+| Aplikácia | Codex (aplikácia ChatGPT na počítači) alebo Claude Code (desktopová aplikácia Claude, záložka Code) |
+| Účet | ChatGPT alebo Claude s predplatným, ktoré zahŕňa Codex, resp. Claude Code; overte si to pred workshopom |
+| Počítač | macOS alebo Windows |
 
-## Na workshope
+ChatGPT ani Claude **na webe** nestačia: nevidia priečinok vo vašom počítači, takže doň nevedia nič zapísať.
 
-V priečinku `AI OS/Ukážky` je pracovný list so siedmimi krokmi. Za tri až štyri hodiny si doplníte základ, vytvoríte vlastného AI zamestnanca, popíšete jeho prvý pracovný postup s mapou a vyskúšate ho na dvoch vstupoch.
+## Inštalácia
+
+### Cez AI agenta (odporúčané)
+
+1. Vytvorte prázdny priečinok, napríklad `Dokumenty/Moja firma`.
+2. Otvorte ho ako projekt v Codexe alebo Claude Code. V Codexe potvrďte, že priečinku dôverujete.
+3. Napíšte:
+
+   ```text
+   Nainštaluj mi company-os do tohto priečinka podľa INSTALL.md v https://github.com/tomasmartincok/company-os
+   ```
+
+4. Agent stiahne systém, overí ho a rovno pokračuje nastavením. Aplikácia sa vás opýta na povolenie stiahnuť súbor a zapisovať. Codex sa navyše osobitne pýta na zápis do skrytých priečinkov `.agents` a `.codex`. Povoľte to, bez nich sa zamestnanci nebudú dať zavolať.
+
+### Ručne
+
+1. Stiahnite [company-os.zip](https://github.com/tomasmartincok/company-os/releases/latest/download/company-os.zip) a rozbaľte ho. Vznikne priečinok `Moja firma`; môžete ho premenovať a presunúť. Presúvajte vždy celý priečinok: obsahuje aj skryté priečinky `.claude`, `.agents` a `.codex`, bez ktorých sa asistenti nedajú zavolať.
+2. Otvorte ho ako projekt v Codexe alebo Claude Code a napíšte **„Začnime nastavenie.“**
+
+Ak už máte podklady (popis práce, profil firmy, komunikačný manuál, staršie poznámky), skopírujte ich do priečinka `Inbox`. Asistent ich použije pri nastavení.
+
+## Ako sa s ním pracuje: tri fázy
+
+| Fáza | Čo napíšete | Výsledok |
+|---|---|---|
+| **1. Nastavenie** (asi 20 min) | „Začnime nastavenie.“ | asistent pozná vás, vašu prácu a priority. Overíte to v novom rozhovore otázkou „Čo o mne vieš?“ |
+| **Vyskúšanie** (10 min) | `/nina` alebo `@Nina` a váš text; „Zapíš dnešok.“ | vidíte hotového AI zamestnanca a hotový postup s mapou |
+| **2. Popis postupu** | „Chcem si popísať postup pre [opakovaná úloha].“ | váš prvý postup s mapou v manuáli |
+| **3. Vlastný AI zamestnanec** | „Chcem si vytvoriť AI zamestnanca pre [oblasť].“ | zamestnanec, ktorého zavoláte príkazom a ktorý vykonáva váš postup |
+
+Po každej fáze asistent sám ponúkne ďalšiu. Podrobné prompty sú v priečinku v súbore `AI OS/Ukážky/Pracovný list.md`.
+
+## Ako zavoláte AI zamestnanca
+
+| Aplikácia | Oliver | Nina |
+|---|---|---|
+| Claude Code | `/asistent` | `/nina`; ako samostatný subagent `@` a výber `nina (agent)` |
+| Codex v aplikácii ChatGPT | `@Oliver` | `@Nina` |
+| Codex CLI alebo IDE | `$asistent` | `$nina` |
+| hocikde | „Oliver, …“ | „Nina, …“ |
+
+Príkazy sa objavia v **novom rozhovore** otvorenom v tomto priečinku.
+
+## Keď niečo nefunguje
+
+| Problém | Riešenie |
+|---|---|
+| Agent hovorí, že nemá prístup k súborom | ste v ChatGPT alebo Claude na webe. Otvorte priečinok v Codexe alebo Claude Code. |
+| `/nina` alebo `@Nina` sa neobjaví | otvorte nový rozhovor v koreni priečinka (tam, kde je `AGENTS.md`). Ak to nepomôže, reštartujte aplikáciu a napíšte „Skontroluj tím“. |
+| Codex hlási `unknown agent_type` | priečinku nie je udelená dôvera. Pri otvorení potvrďte, že mu dôverujete. |
+| V priečinku chýba `.agents` alebo `.codex` po inštalácii v Codexe | nepotvrdili ste povolenie zápisu do skrytých priečinkov. Napíšte agentovi: „Dokonči kopírovanie .agents a .codex podľa INSTALL.md.“ a povolenie potvrďte. |
+| Po presune chýbajú asistenti | presunuli ste priečinok bez skrytých priečinkov `.claude`, `.agents`, `.codex`. Presuňte celý priečinok. |
+| Asistent zakladá vlastné priečinky | povedzte mu: „Drž sa štruktúry z AGENTS.md.“ |
 
 ## Súkromie
 

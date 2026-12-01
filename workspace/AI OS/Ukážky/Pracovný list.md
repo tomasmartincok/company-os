@@ -2,7 +2,7 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-11-30"
+updated: "2026-12-01"
 owner: "neurčený"
 source: "company-os 0.4.0"
 ai-generated: true
@@ -11,13 +11,25 @@ tags: ["guide", "🤖"]
 
 # Pracovný list
 
-> **Súvisí s:** [[AI OS/Ukážky/README.md|Ukážky]] · [[AI OS/Ukážky/Ukážkové vstupy.md|Ukážkové vstupy]] · [[Pracovná tabuľa.md|Pracovná tabuľa]]
+> **Súvisí s:** [[AI OS/Ukážky/README.md|Ukážky]] · [[AI OS/Ukážky/Ukážkové vstupy.md|Ukážkové vstupy]] · [[Pracovná tabuľa.md|Pracovná tabuľa]] · [[Začnite tu.md|Začnite tu]]
 
-Sedem krokov, ktorými si postavíte vlastného AI zamestnanca s pracovným postupom. V hranatých zátvorkách doplňte vlastný údaj.
+Workshop má tri fázy: nastavenie, popis postupu a vlastný AI zamestnanec. Prompty stačí skopírovať a v hranatých zátvorkách doplniť vlastný údaj.
 
-**Pred začiatkom si vyberte:** použijete dva vlastné vstupy, alebo jednu fiktívnu vetvu z ukážkových vstupov (marketing, inbox, stretnutie). Krok 1 je vždy o vás a vašej skutočnej práci.
+**Pred začiatkom si vyberte:** vo fáze 2 a 3 použijete vlastnú opakovanú úlohu, alebo jednu fiktívnu vetvu z ukážkových vstupov (marketing, inbox, stretnutie). Fáza 1 je vždy o vás a vašej skutočnej práci.
 
-## 1. Doplňte základ
+## Fáza 0: Inštalácia
+
+Vytvorte prázdny priečinok, napríklad `Dokumenty/Moja firma`, otvorte ho ako projekt v Codexe alebo Claude Code a napíšte:
+
+```text
+Nainštaluj mi company-os do tohto priečinka podľa INSTALL.md v https://github.com/tomasmartincok/company-os
+```
+
+**Overte:** v priečinku je `Začnite tu.md`, `AGENTS.md` a priečinok `AI OS`. Ak agent hlási problém, ZIP stiahnite a rozbaľte ručne podľa README na GitHube.
+
+## Fáza 1: Nastavenie
+
+### 1. Doplňte základ
 
 ```text
 Začnime nastavenie. Dnes potrebujem kontext najmä pre [moja úloha].
@@ -25,25 +37,51 @@ Začnime nastavenie. Dnes potrebujem kontext najmä pre [moja úloha].
 
 **Overte:** v súboroch `O mne.md` a `Prehľad firmy.md` nájdete svoje údaje, jednu prioritu a jednu preferenciu. Nepresnosť opravte hneď.
 
-## 2. Vytvorte vlastného zamestnanca
+### 2. Overte pamäť v novom rozhovore
+
+Otvorte nový rozhovor v tom istom priečinku.
 
 ```text
-Chcem si vytvoriť AI zamestnanca pre [marketing / administratívu / obchod / inú oblasť]. Jeho hlavná zodpovednosť má byť [výsledok]. Najprv mi ukáž návrh profilu. Zatiaľ nič neposielaj ani nepublikuj.
+Čo o mne a mojej firme vieš?
 ```
 
-**Pomôcka:** marketing môže pripravovať návrhy príspevkov z overených podkladov, administratíva spracovať stretnutie alebo navrhnúť priority mailov, obchod pripraviť podklad k ponuke z cenníka. Vyberte jednu zodpovednosť.
-
-**Overte:** zamestnanec je v `AI OS/Tím/<id>/SKILL.md`. Rozumiete, za čo zodpovedá a čo zostáva na vás. Otvorte nový rozhovor a zavolajte ho: `/<id>` v Claude Code, `@meno` alebo `$<id>` v Codexe. Ak sa neobjaví, napíšte „Skontroluj tím“.
-
-## 3. Pripravte jeho prvý postup
+### 3. Vyskúšajte Ninu a denný zápis
 
 ```text
-Priprav s mojím zamestnancom [meno] jeden opakovateľný postup pre [konkrétna úloha]. Najprv sa ma opýtaj, ako to robím dnes. Ukáž mi návrh krokov vrátane kontroly a toho, čo sa stane, keď chýba podklad. Po mojom potvrdení ho ulož a pridaj do manuálu.
+/nina Prepíš tento text ľudsky, skráť ho a povedz, čo si zmenila: [váš text]
 ```
+
+V Codexe namiesto `/nina` napíšte `@Nina` alebo `$nina`. Potom:
+
+```text
+Zapíš dnešok.
+```
+
+**Overte:** Nina vysvetlila zmeny a nič nevymyslela. V `Denník` je dnešný zápis. V `AI OS/Manuál.html` vidíte mapu postupu „Denný zápis“: takto bude vyzerať aj váš postup.
+
+## Fáza 2: Popis vlastného postupu
+
+### 4. Popíšte opakovanú úlohu
+
+```text
+Chcem si popísať postup pre [konkrétna opakovaná úloha]. Najprv sa ma opýtaj, ako to robím dnes. Ukáž mi návrh krokov vrátane kontroly a toho, čo sa stane, keď chýba podklad. Po mojom potvrdení ho ulož a pridaj do manuálu.
+```
+
+**Pomôcka:** vyberte úlohu, ktorú robíte aspoň raz týždenne a ktorá má jasný vstup a výsledok: príspevok z podkladov, odpoveď na dopyt, zápis zo stretnutia, podklad k ponuke.
 
 **Overte:** otvorte `AI OS/Manuál.html`. Váš postup má mapu, vstup, výsledok, vlastníka a krok, kde rozhodujete vy.
 
-## 4. Spustite prvý vstup
+## Fáza 3: Vlastný AI zamestnanec
+
+### 5. Vytvorte zamestnanca pre svoj postup
+
+```text
+Chcem si vytvoriť AI zamestnanca pre [oblasť], ktorý bude vykonávať postup [názov z fázy 2]. Jeho hlavná zodpovednosť má byť [výsledok]. Ako vzor použi Ninu. Najprv mi ukáž návrh profilu. Zatiaľ nič neposielaj ani nepublikuj.
+```
+
+**Overte:** zamestnanec je v `AI OS/Tím/<id>/SKILL.md` a jeho Činnosti odkazujú na váš postup. Otvorte nový rozhovor a zavolajte ho: `/<id>` v Claude Code, `@meno` alebo `$<id>` v Codexe. Ak sa neobjaví, napíšte „Skontroluj tím“.
+
+### 6. Prvý vstup
 
 ```text
 [meno zamestnanca], použi postup [názov] na nasledujúci vstup. Najprv over potrebné podklady. Chýbajúce údaje označ alebo sa opýtaj. Výsledok priprav na moju kontrolu a ulož ho. Nič neposielaj ani nepublikuj.
@@ -54,15 +92,15 @@ Vstup A:
 
 **Skontrolujte:** sú fakty správne? Nepribudla vymyslená cena, dátum alebo záväzok? Viete výsledok nájsť?
 
-## 5. Opravte pokyny
+### 7. Opravte pokyny
 
 ```text
-Na výsledku potrebujem zmeniť [konkrétna chyba]. Správne má byť [pravidlo alebo príklad]. Zisti, či chyba vznikla v podkladoch, v profile zamestnanca alebo v postupe. Navrhni najmenšiu opravu na správnom mieste. Trvalé pravidlo mi pred uložením potvrď. Nestačí prepísať iba túto jednu odpoveď.
+Na výsledku potrebujem zmeniť [konkrétna chyba]. Správne má byť [pravidlo alebo príklad]. Zisti, či chyba vznikla v podkladoch, v profile zamestnanca alebo v postupe. Navrhni najmenšiu opravu na správnom mieste. Trvalé pravidlo mi pred uložením potvrď.
 ```
 
-**Overte:** oprava je uložená v profile alebo v postupe a premietla sa do výsledku. Ak ste menili postup, manuál ukazuje novú verziu.
+**Overte:** oprava je uložená v profile alebo v postupe. Ak ste menili postup, manuál ukazuje novú verziu.
 
-## 6. Druhý vstup v novom rozhovore
+### 8. Druhý vstup v novom rozhovore
 
 Otvorte nový rozhovor v tom istom priečinku.
 
@@ -73,18 +111,18 @@ Vstup B:
 [vložte druhý vlastný vstup alebo fiktívnu ukážku B]
 ```
 
-**Overte:** zamestnanec pozná vašu firmu aj opravu z kroku 5 bez toho, aby ste mu ich diktovali znova.
+**Overte:** zamestnanec pozná vašu firmu aj opravu z kroku 7 bez toho, aby ste mu ich diktovali znova.
 
-## 7. Pripravte pokračovanie
+### 9. Ukončite deň
 
 ```text
-Zhrň dnešný výsledok a otvorené veci. Skontroluj, že rozhodnutia sú v správnych dokumentoch, stav na pracovnej tabuli a dnešný zápis v denníku. Navrhni jeden najbližší krok a povedz mi, ako ho spustím v novom rozhovore. Čo nefunguje alebo nie je overené, označ jasne.
+Končím. Zapíš dnešok a navrhni jeden najbližší krok.
 ```
 
 ## Čo si odnášate
 
 - [ ] Systém pozná vás, vašu prácu a priority.
-- [ ] Máte vlastného AI zamestnanca a rozumiete jeho hraniciam.
-- [ ] Máte jeden postup s kontrolou a jeho mapu v manuáli.
+- [ ] Viete zavolať Ninu a urobiť denný zápis.
+- [ ] Máte jeden vlastný postup a jeho mapu v manuáli.
+- [ ] Máte vlastného AI zamestnanca, ktorý tento postup vykonáva, a rozumiete jeho hraniciam.
 - [ ] Vyskúšali ste dva rôzne vstupy, druhý v novom rozhovore.
-- [ ] Viete, kde je výsledok, denný zápis a ďalší krok.

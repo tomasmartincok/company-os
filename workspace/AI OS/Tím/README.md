@@ -2,7 +2,7 @@
 type: "index"
 status: "active"
 created: "2026-11-23"
-updated: "2026-11-30"
+updated: "2026-12-01"
 owner: "neurčený"
 source: "company-os 0.4.0"
 ai-generated: true
@@ -17,6 +17,7 @@ Každý člen tímu má priečinok `AI OS/Tím/<id>/` so súborom `SKILL.md`. Te
 
 | Meno | Zodpovednosť | Claude Code | Codex | Profil |
 |---|---|---|---|---|
-| Oliver | hlavný asistent: nastavenie, plánovanie, tvorba zamestnancov a postupov | `/asistent` | `$asistent` alebo `@Oliver` | [[AI OS/Tím/asistent/SKILL.md|profil]] |
+| Oliver | hlavný asistent: nastavenie, plánovanie, tvorba zamestnancov a postupov, denný zápis | `/asistent` | `$asistent` alebo `@Oliver` | [[AI OS/Tím/asistent/SKILL.md|profil]] |
+| Nina | copywriterka: písanie a kontrola textov, komunikačný manuál | `/nina` alebo `@agent-nina` | `$nina` alebo `@Nina` | [[AI OS/Tím/nina/SKILL.md|profil]] |
 
-Nového zamestnanca vytvoríte vetou „Chcem si vytvoriť AI zamestnanca pre …“. Všetky spôsoby zavolania a čo robiť, keď sa zamestnanec v ponuke neobjaví, sú v [[AI OS/Systém/Adaptéry.md|Adaptéroch]].
+Nina je pripravená ukážka: môžete ju hneď používať, upraviť alebo si podľa nej vytvoriť vlastného zamestnanca. Nového vytvoríte vetou „Chcem si vytvoriť AI zamestnanca pre …“. Všetky spôsoby zavolania a čo robiť, keď sa zamestnanec v ponuke neobjaví, sú v [[AI OS/Systém/Adaptéry.md|Adaptéroch]].

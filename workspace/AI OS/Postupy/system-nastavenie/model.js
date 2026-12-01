@@ -3,8 +3,8 @@ schemaVersion: 1
 process:
   id: system-nastavenie
   title: Nastavenie pracovného systému
-  version: "1.2"
-  updated: "2026-11-30"
+  version: "1.3"
+  updated: "2026-12-01"
   owner: Používateľ
   trigger: Používateľ povie „Začnime nastavenie“ alebo sú profily prázdne.
   input: Otvorený pracovný priečinok a používateľ, ktorý odpovedá na otázky.
@@ -140,7 +140,7 @@ nodes:
     owner: Asistent
     detail: >-
       Na Pracovnej tabuli odškrtnúť hotové prvé kroky a do časti Teraz dať jeden
-      ďalší krok. Pridať krátky zápis do Denníka.
+      ďalší krok. Pridať krátky zápis do Denníka podľa postupu denny-zapis.
     evidence:
       - Tabuľa má jeden ďalší krok
       - Denník má dnešný zápis
@@ -153,5 +153,7 @@ nodes:
     owner: Používateľ
     detail: >-
       Overenie: v novom rozhovore sa používateľ opýta „Čo o mne a mojej firme
-      vieš?“ a asistent odpovie z uložených profilov.
+      vieš?“ a asistent odpovie z uložených profilov. Potom asistent ponúkne
+      vyskúšať copywriterku Ninu na vlastnom texte a ako ďalšiu fázu popis
+      prvého vlastného postupu.
 */});
