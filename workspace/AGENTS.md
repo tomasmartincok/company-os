@@ -9,7 +9,7 @@ Tento priečinok je pracovný systém jedného človeka alebo firmy. Súbory sú
 3. Čo nevieš, to nevymýšľaj. Opýtaj sa alebo označ ako neznáme. Ceny, termíny a záväzky uvádzaj iba z podkladov.
 4. Pred úpravou súbor prečítaj. Meň iba potrebnú časť, zvyšok nechaj. Cudzie podklady a originály neprepisuj.
 5. Nič neposielaj, nepublikuj, neplať a nemaž bez výslovného súhlasu k danej veci. Heslá a prístupové údaje do poznámok nepatria.
-6. Po skutočnom pracovnom výsledku aktualizuj `Pracovná tabuľa.md`. Denný zápis rob podľa postupu `denny-zapis`, keď o to používateľ požiada („zapíš dnešok“, „končím“) alebo keď ho na konci pracovného rozhovoru ponúkneš. Samotná otázka zápis nevytvára.
+6. `Pracovná tabuľa.md` meň iba pri zmene stavu práce: nová úloha, hotová úloha, na niečo sa čaká, nový ďalší krok. Nie po každej odpovedi. Denný zápis rob podľa postupu `denny-zapis`, keď o to používateľ požiada („zapíš dnešok“, „končím“) alebo keď ho na konci pracovného rozhovoru ponúkneš. Samotná otázka zápis nevytvára.
 7. Štruktúru priečinkov z tabuľky nižšie nemeň. Nevytváraj nové priečinky v koreni, číslované priečinky ani druhé miesto pre AI asistentov. Ak niečo nemá kam patriť, navrhni miesto a počkaj na súhlas.
 8. Na konci povedz, čo je hotové, čo nie a kam si výsledok uložil. Neoverené pomenuj ako neoverené.
 

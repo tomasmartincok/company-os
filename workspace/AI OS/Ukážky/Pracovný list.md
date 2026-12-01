@@ -25,6 +25,8 @@ Vytvorte prázdny priečinok, napríklad `Dokumenty/Moja firma`, otvorte ho ako 
 Nainštaluj mi company-os do tohto priečinka podľa INSTALL.md v https://github.com/tomasmartincok/company-os
 ```
 
+**Povolenia:** aplikácia sa opýta, či smie sťahovať a zapisovať. Codex sa navyše osobitne pýta na skryté priečinky `.agents` a `.codex`. Všetko povoľte; bez skrytých priečinkov sa zamestnanci nedajú zavolať príkazom.
+
 **Overte:** v priečinku je `Začnite tu.md`, `AGENTS.md` a priečinok `AI OS`. Ak agent hlási problém, ZIP stiahnite a rozbaľte ručne podľa README na GitHube.
 
 ## Fáza 1: Nastavenie
@@ -67,7 +69,7 @@ Zapíš dnešok.
 Chcem si popísať postup pre [konkrétna opakovaná úloha]. Najprv sa ma opýtaj, ako to robím dnes. Ukáž mi návrh krokov vrátane kontroly a toho, čo sa stane, keď chýba podklad. Po mojom potvrdení ho ulož a pridaj do manuálu.
 ```
 
-**Pomôcka:** vyberte úlohu, ktorú robíte aspoň raz týždenne a ktorá má jasný vstup a výsledok: príspevok z podkladov, odpoveď na dopyt, zápis zo stretnutia, podklad k ponuke.
+**Pomôcka:** vyberte úlohu, ktorú robíte aspoň raz týždenne a ktorá má jasný vstup a výsledok: objednávky, odpoveď na dopyt, zápis zo stretnutia, podklad k ponuke, plán kampane. Písanie textov už robí Nina; ak chcete postup na texty, priraďte ho jej a vo fáze 3 si vyberte inú oblasť.
 
 **Overte:** otvorte `AI OS/Manuál.html`. Váš postup má mapu, vstup, výsledok, vlastníka a krok, kde rozhodujete vy.
 
@@ -78,6 +80,8 @@ Chcem si popísať postup pre [konkrétna opakovaná úloha]. Najprv sa ma opýt
 ```text
 Chcem si vytvoriť AI zamestnanca pre [oblasť], ktorý bude vykonávať postup [názov z fázy 2]. Jeho hlavná zodpovednosť má byť [výsledok]. Ako vzor použi Ninu. Najprv mi ukáž návrh profilu. Zatiaľ nič neposielaj ani nepublikuj.
 ```
+
+**Povolenie:** pri ukladaní sa aplikácia opýta, či smie zapisovať do skrytých priečinkov `.claude`, `.agents` alebo `.codex`. Povoľte to, inak zamestnanca nezavoláte príkazom.
 
 **Overte:** zamestnanec je v `AI OS/Tím/<id>/SKILL.md` a jeho Činnosti odkazujú na váš postup. Otvorte nový rozhovor a zavolajte ho: `/<id>` v Claude Code, `@meno` alebo `$<id>` v Codexe. Ak sa neobjaví, napíšte „Skontroluj tím“.
 

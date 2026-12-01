@@ -51,7 +51,7 @@ Ak už máte podklady (popis práce, profil firmy, komunikačný manuál, starš
 | **1. Nastavenie** (asi 20 min) | „Začnime nastavenie.“ | asistent pozná vás, vašu prácu a priority. Overíte to v novom rozhovore otázkou „Čo o mne vieš?“ |
 | **Vyskúšanie** (10 min) | `/nina` alebo `@Nina` a váš text; „Zapíš dnešok.“ | vidíte hotového AI zamestnanca a hotový postup s mapou |
 | **2. Popis postupu** | „Chcem si popísať postup pre [opakovaná úloha].“ | váš prvý postup s mapou v manuáli |
-| **3. Vlastný AI zamestnanec** | „Chcem si vytvoriť AI zamestnanca pre [oblasť].“ | zamestnanec, ktorého zavoláte príkazom a ktorý vykonáva váš postup |
+| **3. Vlastný AI zamestnanec** | „Chcem si vytvoriť AI zamestnanca pre [oblasť].“ | zamestnanec, ktorého zavoláte príkazom a ktorý vykonáva váš postup. Texty už robí Nina, vyberte si inú oblasť, napríklad objednávky, obchod alebo administratívu. |
 
 Po každej fáze asistent sám ponúkne ďalšiu. Podrobné prompty sú v priečinku v súbore `AI OS/Ukážky/Pracovný list.md`.
 
@@ -71,6 +71,7 @@ Príkazy sa objavia v **novom rozhovore** otvorenom v tomto priečinku.
 | Problém | Riešenie |
 |---|---|
 | Agent hovorí, že nemá prístup k súborom | ste v ChatGPT alebo Claude na webe. Otvorte priečinok v Codexe alebo Claude Code. |
+| Nový zamestnanec sa nedá zavolať príkazom | pri jeho vytváraní ste nepovolili zápis do `.claude`, `.agents` alebo `.codex`. Napíšte „Skontroluj tím“ a povolenie potvrďte. |
 | `/nina` alebo `@Nina` sa neobjaví | otvorte nový rozhovor v koreni priečinka (tam, kde je `AGENTS.md`). Ak to nepomôže, reštartujte aplikáciu a napíšte „Skontroluj tím“. |
 | Codex hlási `unknown agent_type` | priečinku nie je udelená dôvera. Pri otvorení potvrďte, že mu dôverujete. |
 | V priečinku chýba `.agents` alebo `.codex` po inštalácii v Codexe | nepotvrdili ste povolenie zápisu do skrytých priečinkov. Napíšte agentovi: „Dokonči kopírovanie .agents a .codex podľa INSTALL.md.“ a povolenie potvrďte. |

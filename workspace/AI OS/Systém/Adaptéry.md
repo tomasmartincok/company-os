@@ -2,7 +2,7 @@
 type: "guide"
 status: "active"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-01"
 owner: "neurčený"
 source: "company-os 0.4.0"
 ai-generated: true
@@ -43,7 +43,7 @@ Adaptéry `vždy` dostane každý zamestnanec. Adaptéry `delegovanie` dostane i
 3. Každú šablónu nižšie zapíš do uvedenej cesty presne tak, ako je, iba s nahradenými zástupnými hodnotami. Riadok s blokom kódu (troje spätných apostrofov) do súboru nepatrí.
 4. Prečítaj zapísané súbory a over, že v nich nezostala žiadna dvojica zložených zátvoriek.
 
-**Ak aplikácia zápis do skrytého priečinka nepovolí** (Codex chráni napríklad `.codex/`): nič nepredstieraj. Povedz používateľovi, ktorý súbor chýba, a požiadaj ho, aby zápis schválil v aplikácii alebo na túto jednu úlohu povolil úpravy celého priečinka. Kým adaptér chýba, zamestnanec funguje cez oslovenie menom. Nevytváraj náhradné spúšťacie súbory ani skripty.
+**Aplikácie svoje priečinky chránia:** Claude Code `.claude/`, Codex `.agents/` a `.codex/`. Zápis do nich preto zvyčajne vyžaduje schválenie používateľa. Pred zápisom mu jednou vetou povedz, že sa ho aplikácia opýta na povolenie. **Ak zápis zlyhá**, nič nepredstieraj. Povedz používateľovi, ktorý súbor chýba, a požiadaj ho, aby zápis schválil v aplikácii alebo na túto jednu úlohu povolil úpravy celého priečinka. Kým adaptér chýba, zamestnanec funguje cez oslovenie menom. Nevytváraj náhradné spúšťacie súbory ani skripty.
 
 ## Šablóny
 
