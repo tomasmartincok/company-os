@@ -2,24 +2,46 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-01"
 owner: "neurčený"
-source: "company-os 0.3.0"
+source: "company-os 0.4.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
 
 # Začnite tu
 
-> **Súvisí s:** [[Pracovná tabuľa.md|Pracovná tabuľa]] · [[O mne.md|O mne]] · [[Prehľad firmy.md|Prehľad firmy]]
+> **Súvisí s:** [[Pracovná tabuľa.md|Pracovná tabuľa]] · [[O mne.md|O mne]] · [[Prehľad firmy.md|Prehľad firmy]] · [[AI OS/Ukážky/Pracovný list.md|Pracovný list]]
 
 Tento priečinok je váš pracovný systém. AI asistent si z neho číta, kto ste, čo robíte a ako to chcete mať. Vďaka tomu mu to nemusíte v každom rozhovore vysvetľovať znova.
 
-## Prvé tri kroky
+Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGPT na počítači alebo Codex CLI) alebo **Claude Code**. V Codexe pri prvom otvorení potvrďte, že priečinku dôverujete.
 
-1. **Otvorte tento priečinok** v aplikácii Claude Code alebo Codex ako projekt.
-2. **Napíšte asistentovi:** „Začnime nastavenie.“ Položí vám niekoľko otázok o vás a vašej práci a odpovede uloží.
-3. **Otvorte nový rozhovor** a opýtajte sa: „Čo o mne a mojej firme vieš?“ Uvidíte, že si to pamätá.
+## Tri fázy
+
+### Fáza 1: Nastavenie (asi 20 minút)
+
+- [ ] Ak máte podklady (popis práce, profil firmy, komunikačný manuál), vložte ich do priečinka `Inbox`.
+- [ ] Napíšte: **„Začnime nastavenie.“** Asistent Oliver sa vás opýta na vás a vašu prácu a odpovede uloží.
+- [ ] Otvorte **nový rozhovor** a opýtajte sa: „Čo o mne a mojej firme vieš?“ Odpovie z uložených súborov.
+
+### Vyskúšajte, čo už je pripravené (10 minút)
+
+- [ ] **Copywriterka Nina:** napíšte `/nina` (Claude Code) alebo `@Nina` či `$nina` (Codex) a vložte vlastný text, napríklad: „Prepíš tento príspevok ľudsky a skráť ho: …“
+- [ ] **Denný zápis:** napíšte „Zapíš dnešok.“ Asistent navrhne krátky zápis, vy ho potvrdíte a uloží sa do `Denník`.
+- [ ] Otvorte `AI OS/Manuál.html` dvojklikom a pozrite si mapu postupu „Denný zápis“.
+
+### Fáza 2: Popis vlastného postupu
+
+- [ ] Napíšte: **„Chcem si popísať postup pre [opakovaná úloha].“** Asistent sa opýta, ako to robíte dnes, a navrhne kroky.
+- [ ] Postup potvrďte a pozrite si jeho mapu v `AI OS/Manuál.html`.
+
+### Fáza 3: Vlastný AI zamestnanec
+
+- [ ] Napíšte: **„Chcem si vytvoriť AI zamestnanca pre [oblasť].“** Asistent navrhne profil podľa vzoru Niny.
+- [ ] V novom rozhovore ho zavolajte a vyskúšajte na dvoch vstupoch.
+
+Podrobné prompty na skopírovanie sú v `AI OS/Ukážky/Pracovný list.md`.
 
 ## Čo tu nájdete
 
@@ -34,13 +56,16 @@ Tento priečinok je váš pracovný systém. AI asistent si z neho číta, kto s
 | `Denník` | krátke zápisy, čo sa v ktorý deň urobilo |
 | `AI OS` | váš AI tím, pracovné postupy a manuál |
 
-## Váš manuál postupov
+## Váš AI tím
 
-Súbor `AI OS/Manuál.html` otvorte dvojklikom v prehliadači. Zobrazuje vaše pracovné postupy ako text a mapu. Nové postupy do neho pridáva asistent.
+| Meno | Čo robí | Claude Code | Codex |
+|---|---|---|---|
+| Oliver | hlavný asistent: nastavenie, plánovanie, nové postupy a zamestnanci, denný zápis | `/asistent` | `@Oliver` alebo `$asistent` |
+| Nina | copywriterka: píše a kontroluje texty | `/nina` | `@Nina` alebo `$nina` |
 
-## Na workshope
+Každý zamestnanec je jeden súbor `AI OS/Tím/<id>/SKILL.md`; tam ho aj upravujete. Zamestnanca, ktorý má pracovať samostatne ako subagent, zavoláte v Claude Code cez `@` a výber `nina (agent)`, v Codexe vetou „Spusti subagenta nina a daj mu …“. Fungovať to bude aj tak, že ho oslovíte menom: „Nina, …“.
 
-Postupujte podľa súboru `AI OS/Ukážky/Pracovný list.md`. Má sedem krokov a prompty, ktoré stačí skopírovať a doplniť.
+Nový zamestnanec sa v ponuke objaví v novom rozhovore. Ak ho nevidíte, napíšte „Skontroluj tím“. Podrobnosti sú v `AI OS/Systém/Adaptéry.md`.
 
 ## Čo sa oplatí vedieť
 
@@ -48,5 +73,6 @@ Postupujte podľa súboru `AI OS/Ukážky/Pracovný list.md`. Má sedem krokov a
 - Pravidlá pre AI sú v súbore `AGENTS.md`. Ak chcete, aby sa asistent správal inak, povedzte mu to a požiadajte ho, nech si pravidlo zapíše.
 - Asistent bez vášho súhlasu nič neposiela, nepublikuje ani nemaže.
 - Heslá a prístupové údaje do týchto súborov nevkladajte.
-- Priečinok si zálohujte, napríklad do cloudu, ktorý už používate.
+- Priečinok si zálohujte, napríklad do cloudu, ktorý už používate. Presúvajte ho vždy celý: obsahuje aj skryté priečinky `.claude`, `.agents` a `.codex`, vďaka ktorým sa dajú asistenti zavolať.
+- Štruktúru priečinkov nemeňte a nepridávajte číslované priečinky. Asistenti podľa nej vedia, kam čo patrí.
 - Priečinok môžete otvoriť aj v aplikácii Obsidian. Nie je to potrebné.

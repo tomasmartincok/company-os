@@ -3,8 +3,8 @@ schemaVersion: 1
 process:
   id: system-nastavenie
   title: Nastavenie pracovného systému
-  version: "1.1"
-  updated: "2026-11-23"
+  version: "1.3"
+  updated: "2026-12-01"
   owner: Používateľ
   trigger: Používateľ povie „Začnime nastavenie“ alebo sú profily prázdne.
   input: Otvorený pracovný priečinok a používateľ, ktorý odpovedá na otázky.
@@ -12,7 +12,7 @@ process:
   description: >-
     Asistent sa pýta po malých skupinách, po každej ukáže súhrn na opravu a ukladá
     iba potvrdené odpovede. Neznáme údaje označí, nevymýšľa ich.
-  start: rola
+  start: podklady
 owners:
   - Používateľ
   - Asistent
@@ -20,7 +20,24 @@ notes:
   - Otázky, ktoré už sú zodpovedané v profiloch, sa neopakujú.
   - Používateľ môže nastavenie kedykoľvek prerušiť. Uložené odpovede zostávajú a pokračuje sa od prvej chýbajúcej.
   - Heslá a prístupové údaje sa nezapisujú.
+  - Nevznikajú iné priečinky, než aké opisujú kroky. Existujúcu štruktúru používateľa asistent nekopíruje.
 nodes:
+  - id: podklady
+    type: action
+    title: Prečítať podklady v Inboxe
+    map_title: Podklady v Inboxe
+    owner: Asistent
+    detail: >-
+      Pozrieť Inbox. Ak sú v ňom podklady od používateľa, napríklad popis práce,
+      profil firmy alebo komunikačný manuál, prečítať ich. V ďalších krokoch
+      z nich navrhovať odpovede na potvrdenie a pýtať sa iba na to, čo v nich
+      chýba. Podklady, ktoré budú zamestnanci používať opakovane, po súhlase
+      uložiť do Znalosti s hlavičkou a zdrojom. Originály v Inboxe zostávajú.
+      Ak je Inbox prázdny, opýtať sa, či používateľ nejaké podklady má, a
+      pokračovať aj bez nich.
+    branches:
+      - label: Pokračovať
+        target: rola
   - id: rola
     type: decision
     title: Ste majiteľ firmy, alebo vo firme pracujete?
@@ -87,8 +104,9 @@ nodes:
       Opýtať sa, ako sa má hlavný asistent volať, čo má riešiť a čo si používateľ
       rozhoduje vždy sám. Hranice platia pre celý AI tím, preto ich zapísať do
       O mne.md, do sekcie Čo má AI robiť a čo si rozhodujem sám. Meno a náplň
-      zapísať do AI OS/Tím/asistent/profil.md. Pri zmene mena upraviť tabuľku Tím
-      v AGENTS.md a AI OS/Tím/README.md.
+      zapísať do AI OS/Tím/asistent/SKILL.md. Pri zmene mena upraviť display_name
+      a description v jeho hlavičke, tabuľku Tím v AGENTS.md a AI OS/Tím/README.md
+      a obnoviť adaptéry podľa AI OS/Systém/Adaptéry.md. ID asistent sa nemení.
     evidence:
       - O mne obsahuje, čo si používateľ rozhoduje sám
       - Profil asistenta má meno a náplň
@@ -122,7 +140,7 @@ nodes:
     owner: Asistent
     detail: >-
       Na Pracovnej tabuli odškrtnúť hotové prvé kroky a do časti Teraz dať jeden
-      ďalší krok. Pridať krátky zápis do Denníka.
+      ďalší krok. Pridať krátky zápis do Denníka podľa postupu denny-zapis.
     evidence:
       - Tabuľa má jeden ďalší krok
       - Denník má dnešný zápis
@@ -135,5 +153,7 @@ nodes:
     owner: Používateľ
     detail: >-
       Overenie: v novom rozhovore sa používateľ opýta „Čo o mne a mojej firme
-      vieš?“ a asistent odpovie z uložených profilov.
+      vieš?“ a asistent odpovie z uložených profilov. Potom asistent ponúkne
+      vyskúšať copywriterku Ninu na vlastnom texte a ako ďalšiu fázu popis
+      prvého vlastného postupu.
 */});

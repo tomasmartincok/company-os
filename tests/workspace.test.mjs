@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {build, zip} from '../scripts/build-workspace.mjs';
+import os from 'node:os';
+import {build, zip, adapterTemplates, expectedAdapters} from '../scripts/build-workspace.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'workspace');
 async function walk(dir, prefix = '') {
@@ -19,18 +20,20 @@ test('workspace models are valid, registered and model.js copies are exact', asy
   const result = await build({check: true});
   assert.equal(result.status, 'PASS');
   assert.equal(result.writes, 0);
-  assert.deepEqual(result.processes, ['system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca']);
+  assert.deepEqual(result.processes, ['denny-zapis', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca']);
 });
 
-test('root stays small: six files and five folders', async () => {
-  const entries = (await fs.readdir(root, {withFileTypes: true})).filter(e => e.name !== '.DS_Store');
+test('root stays small: six files, five visible folders and the adapter folders', async () => {
+  const all = (await fs.readdir(root, {withFileTypes: true})).filter(e => e.name !== '.DS_Store');
+  assert.deepEqual(all.filter(e => e.name.startsWith('.')).map(e => e.name).sort(), ['.agents', '.claude', '.codex']);
+  const entries = all.filter(e => !e.name.startsWith('.'));
   assert.equal(entries.filter(e => e.isFile()).length, 6);
   assert.equal(entries.filter(e => e.isDirectory()).length, 5);
 });
 
 test('every note has full metadata and every wiki link resolves from the root', async () => {
   const files = await walk(root), set = new Set(files);
-  for (const name of files.filter(f => f.endsWith('.md') && !['AGENTS.md', 'CLAUDE.md'].includes(f))) {
+  for (const name of files.filter(f => f.endsWith('.md') && !['AGENTS.md', 'CLAUDE.md'].includes(f) && !f.startsWith('.') && !f.endsWith('/SKILL.md'))) {
     const text = await fs.readFile(path.join(root, name), 'utf8');
     const head = text.match(/^---\n([\s\S]*?)\n---\n/);
     assert.ok(head, `${name}: chýba hlavička`);
@@ -54,4 +57,88 @@ test('zip marks names as UTF-8', () => {
   const bytes = zip([{name: 'Moja firma/Začnite tu.md', data: Buffer.from('x')}]);
   assert.equal(bytes.readUInt16LE(6) & 0x0800, 0x0800);
   assert.ok(bytes.includes(Buffer.from('Začnite tu.md', 'utf8')));
+});
+
+test('every team member is a SKILL.md listed in AGENTS.md and in the team index', async () => {
+  const team = path.join(root, 'AI OS', 'Tím');
+  const agents = await fs.readFile(path.join(root, 'AGENTS.md'), 'utf8');
+  const index = await fs.readFile(path.join(team, 'README.md'), 'utf8');
+  for (const e of (await fs.readdir(team, {withFileTypes: true})).filter(e => e.isDirectory())) {
+    const files = await fs.readdir(path.join(team, e.name));
+    assert.ok(files.includes('SKILL.md'), `${e.name}: chýba SKILL.md`);
+    assert.ok(!files.some(f => /^(profil|pokyny)\.md$/.test(f)), `${e.name}: starý názov profilu`);
+    assert.ok(agents.includes(`AI OS/Tím/${e.name}/SKILL.md`), `${e.name}: chýba v AGENTS.md`);
+    assert.ok(index.includes(`AI OS/Tím/${e.name}/SKILL.md`), `${e.name}: chýba v indexe tímu`);
+  }
+});
+
+test('adapter templates cover Claude Code and Codex skills and subagents', async () => {
+  const targets = (await adapterTemplates()).map(t => `${t.when} ${t.target}`).sort();
+  assert.deepEqual(targets, [
+    'delegovanie .claude/agents/{{id}}.md',
+    'delegovanie .codex/agents/{{id}}.toml',
+    'vzdy .agents/skills/{{id}}/SKILL.md',
+    'vzdy .agents/skills/{{id}}/agents/openai.yaml',
+    'vzdy .claude/skills/{{id}}/SKILL.md',
+  ]);
+});
+
+test('the workspace ships Oliver as a skill and Nina as a skill and subagent', async () => {
+  assert.deepEqual([...(await expectedAdapters()).keys()].sort(), [
+    '.agents/skills/asistent/SKILL.md', '.agents/skills/asistent/agents/openai.yaml',
+    '.agents/skills/nina/SKILL.md', '.agents/skills/nina/agents/openai.yaml',
+    '.claude/agents/nina.md', '.claude/skills/asistent/SKILL.md', '.claude/skills/nina/SKILL.md',
+    '.codex/agents/nina.toml',
+  ]);
+  const skill = await fs.readFile(path.join(root, '.claude', 'skills', 'asistent', 'SKILL.md'), 'utf8');
+  assert.match(skill, /^---\nname: asistent\ndescription: "/);
+  assert.ok(skill.includes('${CLAUDE_PROJECT_DIR}/AI OS/Tím/asistent/SKILL.md'));
+  const toml = await fs.readFile(path.join(root, '.codex', 'agents', 'nina.toml'), 'utf8');
+  assert.match(toml, /^name = "nina"\ndescription = "Nina — [^"\n]+"\ndeveloper_instructions = """\n/);
+  assert.ok(toml.includes('AI OS/Tím/nina/SKILL.md') && toml.endsWith('"""\n'));
+  const agent = await fs.readFile(path.join(root, '.claude', 'agents', 'nina.md'), 'utf8');
+  assert.match(agent, /^---\nname: nina\ndescription: "Nina/);
+  const yaml = await fs.readFile(path.join(root, '.agents', 'skills', 'nina', 'agents', 'openai.yaml'), 'utf8');
+  assert.match(yaml, /display_name: "Nina"/);
+});
+
+test('the daily note process has a human decision and is linked from Oliver', async () => {
+  const yaml = await fs.readFile(path.join(root, 'AI OS', 'Postupy', 'denny-zapis', 'model.yaml'), 'utf8');
+  assert.match(yaml, /human: true/);
+  assert.match(yaml, /Denník\/RRRR-MM-DD\.md/);
+  const oliver = await fs.readFile(path.join(root, 'AI OS', 'Tím', 'asistent', 'SKILL.md'), 'utf8');
+  assert.ok(oliver.includes('AI OS/Postupy/denny-zapis/model.yaml'));
+  assert.ok(oliver.includes('AI OS/Tím/nina/SKILL.md'));
+});
+
+test('a new employee modelled on Nina gets all five adapters from the same templates', async () => {
+  const nina = await fs.readFile(path.join(root, 'AI OS', 'Tím', 'nina', 'SKILL.md'), 'utf8');
+  const body = nina.replace('name: nina', 'name: obchod').replace('display_name: "Nina"', 'display_name: "Dávid"').replace('description: "Nina', 'description: "Dávid');
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'cos-'));
+  try {
+    await fs.cp(root, tmp, {recursive: true});
+    await fs.mkdir(path.join(tmp, 'AI OS', 'Tím', 'obchod'));
+    await fs.writeFile(path.join(tmp, 'AI OS', 'Tím', 'obchod', 'SKILL.md'), body);
+    process.env.COMPANY_OS_ROOT = tmp;
+    const copy = await import(`../scripts/build-workspace.mjs?copy=${Date.now()}`);
+    delete process.env.COMPANY_OS_ROOT;
+    const out = await copy.build({pack: false});
+    for (const f of ['.claude/skills/obchod/SKILL.md', '.claude/agents/obchod.md', '.agents/skills/obchod/SKILL.md', '.agents/skills/obchod/agents/openai.yaml', '.codex/agents/obchod.toml'])
+      assert.ok(out.adapters.includes(f), f);
+    const toml = await fs.readFile(path.join(tmp, '.codex', 'agents', 'obchod.toml'), 'utf8');
+    assert.match(toml, /^name = "obchod"\ndescription = "Dávid/);
+    assert.doesNotMatch(toml, /\{\{/);
+    assert.equal((await copy.build({check: true})).status, 'PASS');
+  } finally { await fs.rm(tmp, {recursive: true, force: true}); }
+});
+
+test('install and README point to shipped files only', async () => {
+  const install = await fs.readFile(path.join(root, '..', 'INSTALL.md'), 'utf8');
+  for (const [, f] of install.matchAll(/`(\.(?:claude|agents|codex)\/[^`]+)`/g)) {
+    if (f.includes('<')) continue;
+    await fs.access(path.join(root, f));
+  }
+  const readme = await fs.readFile(path.join(root, '..', 'README.md'), 'utf8');
+  assert.match(readme, /INSTALL\.md/);
+  assert.doesNotMatch(readme + install, /copywriter\b/);
 });

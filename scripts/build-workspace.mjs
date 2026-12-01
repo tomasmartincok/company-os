@@ -1,6 +1,8 @@
-// Nástroj správcu: overí modely postupov v workspace/, obnoví ich kópie model.js a zostaví ZIP pre účastníkov.
-// Účastník Node nepotrebuje; stiahne hotový ZIP.
-//   node scripts/build-workspace.mjs           obnoví model.js a zostaví outputs/company-os.zip
+// Nástroj správcu: overí modely postupov a AI zamestnancov v workspace/, obnoví kópie model.js
+// a adaptéry zamestnancov (.claude, .agents, .codex) a zostaví ZIP pre účastníkov.
+// Účastník Node nepotrebuje; stiahne hotový ZIP. Adaptéry u neho vytvára AI podľa tých istých
+// šablón v AI OS/Systém/Adaptéry.md, preto generátor číta šablóny priamo z tohto návodu.
+//   node scripts/build-workspace.mjs           obnoví model.js, adaptéry a zostaví outputs/company-os.zip
 //   node scripts/build-workspace.mjs --check   iba overí, nič nezapíše
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -9,7 +11,8 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const root = path.join(repo, 'workspace');
+// COMPANY_OS_ROOT slúži iba testom, ktoré overujú kópiu pracovného priestoru.
+const root = process.env.COMPANY_OS_ROOT || path.join(repo, 'workspace');
 const procs = path.join(root, 'AI OS', 'Postupy');
 const TOP = 'Moja firma';
 const require = createRequire(import.meta.url);
@@ -42,6 +45,66 @@ export async function checkModels({write = false} = {}) {
     else if (await fs.readFile(target, 'utf8').catch(() => null) !== expected) fail(`${id}: model.js nie je presná kópia model.yaml.`);
   }
   return ids;
+}
+
+const team = path.join(root, 'AI OS', 'Tím');
+const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const UNSAFE = /["\\\n\r]|\{\{/;
+
+export async function adapterTemplates() {
+  const text = await fs.readFile(path.join(root, 'AI OS', 'Systém', 'Adaptéry.md'), 'utf8');
+  const out = [...text.matchAll(/^```adapter:(vzdy|delegovanie) (\S+)\n([\s\S]*?)^```$/gm)]
+    .map(([, when, target, body]) => ({when, target, body}));
+  if (out.length < 5) fail(`Adaptéry.md: očakávam aspoň 5 šablón, našiel som ${out.length}.`);
+  return out;
+}
+
+export async function roles() {
+  const out = [];
+  for (const e of (await fs.readdir(team, {withFileTypes: true})).filter(e => e.isDirectory()).sort((a, b) => a.name < b.name ? -1 : 1)) {
+    const file = path.join(team, e.name, 'SKILL.md');
+    const text = await fs.readFile(file, 'utf8').catch(() => fail(`AI OS/Tím/${e.name}: chýba SKILL.md.`));
+    const head = text.match(/^---\n([\s\S]*?)\n---\n/) || fail(`${e.name}/SKILL.md: chýba hlavička.`);
+    const meta = jsyaml.load(head[1], {schema: jsyaml.CORE_SCHEMA});
+    const m = meta.metadata || {};
+    const role = {id: meta.name, description: meta.description, name: m.display_name, role: m.role, delegation: m.delegation};
+    if (role.id !== e.name) fail(`${e.name}/SKILL.md: name ${role.id} sa nezhoduje s priečinkom.`);
+    if (!ID.test(role.id) || role.id.length > 64) fail(`${e.name}: neplatné ID.`);
+    if (typeof role.description !== 'string' || !role.description || role.description.length > 1024) fail(`${e.name}: description musí mať 1 až 1024 znakov.`);
+    for (const k of ['description', 'name', 'role']) if (typeof role[k] !== 'string' || !role[k] || UNSAFE.test(role[k])) fail(`${e.name}: ${k} chýba alebo obsahuje úvodzovky, spätnú lomku či nový riadok.`);
+    if (!['allowed', 'disabled'].includes(role.delegation)) fail(`${e.name}: delegation musí byť allowed alebo disabled.`);
+    for (const k of Object.keys(meta)) if (!['name', 'description', 'metadata', 'license', 'compatibility', 'allowed-tools'].includes(k)) fail(`${e.name}/SKILL.md: pole ${k} nepatrí do hlavičky, daj ho pod metadata.`);
+    for (const [k, v] of Object.entries(m)) if (typeof v !== 'string') fail(`${e.name}/SKILL.md: metadata.${k} musí byť text v úvodzovkách.`);
+    out.push(role);
+  }
+  return out;
+}
+
+export async function expectedAdapters() {
+  const templates = await adapterTemplates(), files = new Map();
+  for (const r of await roles()) for (const t of templates) {
+    if (t.when === 'delegovanie' && r.delegation !== 'allowed') continue;
+    const fill = s => s.replace(/\{\{(id|name|role|description)\}\}/g, (_, k) => r[k]);
+    const body = fill(t.body);
+    if (body.includes('{{')) fail(`Šablóna ${t.target}: neznáma zástupná hodnota.`);
+    files.set(fill(t.target), body);
+  }
+  return files;
+}
+
+const ADAPTER_DIRS = ['.claude', '.agents', '.codex'];
+
+export async function checkAdapters({write = false} = {}) {
+  const expected = await expectedAdapters();
+  const present = (await tree(root)).map(f => f.name).filter(n => ADAPTER_DIRS.some(d => n.startsWith(d + '/')));
+  const stale = present.filter(n => !expected.has(n));
+  if (stale.length) fail(`Adaptéry bez zamestnanca: ${stale.join(', ')}. Zmaž ich alebo doplň profil.`);
+  for (const [name, body] of expected) {
+    const target = path.join(root, ...name.split('/'));
+    if (write) { await fs.mkdir(path.dirname(target), {recursive: true}); await fs.writeFile(target, body); }
+    else if (await fs.readFile(target, 'utf8').catch(() => null) !== body) fail(`Adaptér ${name} chýba alebo nezodpovedá šablóne. Spusti build.`);
+  }
+  return [...expected.keys()].sort();
 }
 
 async function tree(dir, prefix = '') {
@@ -80,17 +143,18 @@ export function zip(files) {
   return Buffer.concat([...local, dir, end]);
 }
 
-export async function build({check = false} = {}) {
+export async function build({check = false, pack = true} = {}) {
   const ids = await checkModels({write: !check});
+  const adapters = await checkAdapters({write: !check});
   const files = (await tree(root)).map(f => ({name: `${TOP}/${f.name}`, data: f.data}));
   const keys = new Set();
   for (const f of files) { const k = f.name.toLowerCase(); if (keys.has(k)) fail(`Kolízia názvov: ${f.name}`); keys.add(k); }
-  if (check) return {status: 'PASS', processes: ids, files: files.length, writes: 0};
+  if (check || !pack) return {status: 'PASS', processes: ids, adapters, files: files.length, writes: check ? 0 : undefined};
   const out = path.join(repo, 'outputs', 'company-os.zip');
   await fs.mkdir(path.dirname(out), {recursive: true});
   const bytes = zip(files);
   await fs.writeFile(out, bytes);
-  return {status: 'PASS', processes: ids, files: files.length, output: out, bytes: bytes.length};
+  return {status: 'PASS', processes: ids, adapters, files: files.length, output: out, bytes: bytes.length};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

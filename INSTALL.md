@@ -1,64 +1,70 @@
-# Inštalácia company-os cez chat
+# Inštalácia company-os — pokyny pre AI agenta
 
-Pre lokálneho AI agenta. Používateľ ti dal inštaláciu za úlohu a sám nepotrebuje terminál, Node.js, Git, Python, npm ani doplnkový balík. Inštaluješ **pripravené dokumenty**, nespúšťaš kód stiahnutý z repozitára. Verzia: **0.2.0-simple.1**, základ pracovného priestoru; Oliver/manuál/workshopová integrácia ešte nie sú dodané.
+Používateľ ti dal odkaz na tento repozitár a chce si nastaviť company-os. Postupuj presne podľa tohto súboru. **Nič iné v repozitári na inštaláciu nepoužívaj:** priečinok `legacy/` je archív starých verzií a `workspace/` je zdrojový priečinok správcu.
 
-## 1. Dohodni miesto
+## Čo je cieľ
 
-Ak používateľ žiada inštaláciu do práve otvoreného priečinka, zisti jeho absolútnu cestu z kontextu klienta a použi ju. Ak zadal iný absolútny cieľ, použi ten. Na umiestnenie sa spýtaj iba vtedy, keď cieľ nemožno jednoznačne určiť: „Kam chceš uložiť pracovný priestor? Môže to byť nový lokálny priečinok alebo nový priečinok v tvojom existujúcom cloude.“ Neodhaduj cestu. Lokálna voľba stačí; na tabuli zostane jeden krok **Nastaviť synchronizáciu a zálohovanie**.
+Používateľ má na disku jeden priečinok s obsahom súboru `company-os.zip` z posledného vydania. Je otvorený ako projekt v Codexe alebo Claude Code a hlavný asistent Oliver ho hneď prevedie nastavením. Vlastnú štruktúru priečinkov **nevymýšľaš**: nevytváraš číslované priečinky, `ZACNI_TU.md`, priečinok pre AI asistentov ani kópie pravidiel. Všetko potrebné je v ZIPe, vrátane copywriterky Niny a postupu Denný zápis.
 
-Over OS, dostupné natívne nástroje a oprávnenie na tento koreň. Cieľ nesmie byť koreň disku, symlink/reparse point ani priečinok vnorený v inom company-os. Skontroluj aj existujúcich rodičov a nadradené pokyny klienta. Cudzí config nemeníš. Pri existujúcom cloude potrebuješ používateľské/UI potvrdenie offline dostupnosti, dokončenej synchronizácie a neprítomnosti chyby/konfliktu; nedostupné potvrdenie znamená zastavenie dotknutého zápisu. Neprihlasuj účet, nepresúvaj obsah a nič nenastavuj automaticky.
+## 1. Over, kde pracuješ
 
-## 2. Vyber jeden zdroj
+| Situácia | Čo urobíš |
+|---|---|
+| Si Codex alebo Claude Code s prístupom k súborom v počítači | pokračuj krokom 2 |
+| Si chat na webe bez prístupu k súborom v počítači | inštaláciu nerob a nepredstieraj. Povedz používateľovi, že company-os beží v aplikácii Codex (ChatGPT na počítači) alebo Claude Code. Nech v nej vytvorí a otvorí prázdny priečinok a vloží ti tam rovnakú vetu znova. Druhá možnosť: stiahne [company-os.zip](https://github.com/tomasmartincok/company-os/releases/latest/download/company-os.zip), rozbalí ho a priečinok otvorí v jednej z týchto aplikácií. |
 
-Dôveryhodný zdroj zadania je `https://github.com/tomasmartincok/company-os`. Ak používateľ určil commit, použi ho. Inak zisti aktuálny **40-znakový SHA** hlavnej vetvy cez GitHub konektor alebo `https://api.github.com/repos/tomasmartincok/company-os/git/ref/heads/main` (hodnota `object.sha`). Potom načítaj tento INSTALL aj `starter/manifest.json` z **toho istého SHA** a až ďalej pracuj. Zaznamenaj SHA; nemiešaj súbory z main počas sťahovania.
+## 2. Urči cieľový priečinok
 
-Základ surových súborov je `https://raw.githubusercontent.com/tomasmartincok/company-os/<SHA>/starter/`. Každý segment cesty URL-kóduj ako UTF-8; relatívnu cestu z manifestu zachovaj na disku. Manifest musí mať schema `company-os-prepared-starter-v1`, version `0.2.0-simple.1`, scope `foundation` a presne `fileCount` jedinečných položiek. Over cesty: žiadne absolútne cesty, `..`, spätné lomky, zvláštne zariadenia, kolízie názvov ani nepovolené prefixy; názov súboru nesmie zároveň byť nadradeným priečinkom. Prenášajú sa iba uvedené Markdown, JSON a model.yaml dokumenty, žiadne spustiteľné súbory.
+Cieľ je **aktuálny pracovný priečinok projektu**, v ktorom je rozhovor otvorený. Nepýtaj sa, kam inštalovať, ak nie je dôvod.
 
-Táto cesta dôveruje vlastníkovi GitHub repozitára, ktorý si používateľ vybral. Hash kontroluje zhodu bajtov s manifestom; nie je nezávislý podpis autora ani dôkaz aktuálnosti cloudu.
+| Stav aktuálneho priečinka | Čo urobíš |
+|---|---|
+| prázdny (nevadí iba `.DS_Store`) | inštaluj sem |
+| už obsahuje company-os (`AGENTS.md` a `AI OS/Tím/asistent/SKILL.md`) | nič neinštaluj, pokračuj krokom 6 |
+| obsahuje iné súbory | nerozbaľuj sem. Navrhni, že vytvoríš podpriečinok `Moja firma` a nainštaluješ doň; potom bude treba otvoriť ako projekt práve ten. Ak sú v aktuálnom priečinku podklady používateľa, po inštalácii ich podľa kroku 3 skopíruješ do Inboxu. |
+| domovský priečinok, Plocha, Dokumenty alebo koreň disku | nerozbaľuj sem. Navrhni podpriečinok `Moja firma` ako v predchádzajúcom riadku. |
 
-## 3. Najprv čítaj existujúci cieľ
+## 3. Podklady používateľa
 
-- **Neprázdny cudzí, legacy 0.1 alebo čiastočný stav:** vysvetli checkpoint a skonči s **0 zápismi do cieľa**. Nerob migráciu, čistenie ani repair.
-- **Existujúca rovnaká jednoduchá verzia:** prečítaj `.os-starter/installed.json` a `.os-starter/source-manifest.json`. Marker musí mať nižšie uvedenú schema/verziu/stav, platné UUID a source_commit. Hash uloženého manifestu musí sedieť na marker a obsah manifestu na aktuálny pripravený payload tejto verzie. Over prítomnosť každého súboru, presné package/generated hashe a neexistenciu symlinkov. Seeded personalizáciu a ďalšie používateľské súbory zachovaj. Všetkých osem setup ID a otázky musia zostať jednoznačné, používateľské úlohy majú `user-<uuid>`. Pri rozpore iba vysvetli checkpoint. **Pri úspechu aj pri konflikte skonči s 0 zápismi** — nezapisuj znovu marker, profil, tabuľu, denník ani ponuku nastavenia.
-- **Nový alebo prázdny cieľ:** pokračuj. Príprava sa robí mimo cieľa. Ak zvolený rodič neexistuje, najprv objasni presné umiestnenie; nevytváraj odhadnutú vetvu.
+Opýtaj sa jednou otázkou: „Máte podklady, ktoré má systém poznať, napríklad popis práce, profil firmy, komunikačný manuál alebo starší priečinok s poznámkami? Ak áno, povedzte mi, kde sú.“
 
-## 4. Stiahni, over a skopíruj dokumenty
+- **Áno:** po inštalácii ich **skopíruj** (nie presuň) do `Inbox/Import RRRR-MM-DD/`. Originály nechaj tak, ako sú. Ich štruktúru do systému neprenášaj; spracuje ich asistent pri nastavení.
+- **Nie alebo neskôr:** pokračuj. Podklady môže kedykoľvek vložiť do `Inbox`.
 
-Vytvor nový lokálny staging mimo cieľa a známych cloudových priečinkov. Manifest načítaj ako údaje; nepotrebuješ na to vlastný runtime. Použi nástroje klienta alebo natívne OS nástroje:
+## 4. Stiahni a rozbaľ
 
-| Účel | macOS | Windows |
-|---|---|---|
-| HTTPS súbor | `/usr/bin/curl --fail --location --proto '=https' --proto-redir '=https'` | System32 `curl.exe` s rovnakými obmedzeniami |
-| SHA-256 | `/usr/bin/shasum -a 256` | System32 `certutil.exe -hashfile <súbor> SHA256` |
-| JSON údaje | čítanie agentom alebo `/usr/bin/osascript -l JavaScript` s `JSON.parse` | čítanie agentom alebo natívne JSON príkazy PowerShellu |
-| Vytvorenie a kopírovanie | `/bin/mkdir`, `/bin/cp -n` | `[IO.Directory]::CreateDirectory`, `[IO.File]::Copy(source,target,$false)` |
-| UUID | `/usr/bin/uuidgen` | `[Guid]::NewGuid()` |
+Pracuj v dočasnom priečinku **mimo cieľa** (napríklad systémový dočasný priečinok).
 
-Pred použitím over existenciu nástroja a úspešný návratový kód. Nepridávaj runtime pri chýbajúcom nástroji; uveď obmedzenie. Windows vetva je postup na runtime overenie, nie deklarácia vykonaného Windows pilotu. Nemeň ExecutionPolicy a nespúšťaj stiahnuté `.ps1`/skripty. Nepoužívaj eval ani shellové vyhodnocovanie údajov zo súborov; cesty bezpečne cituj.
+1. Stiahni `https://github.com/tomasmartincok/company-os/releases/latest/download/company-os.zip`.
+   - macOS: `/usr/bin/curl --fail --location --proto '=https' -o company-os.zip <adresa>`
+   - Windows: `curl.exe --fail --location -o company-os.zip <adresa>`
+2. Rozbaľ ho.
+   - macOS: `/usr/bin/ditto -x -k company-os.zip rozbalene`
+   - Windows: `tar -xf company-os.zip -C rozbalene`
+3. V ZIPe je jeden priečinok `Moja firma`. Jeho **celý obsah vrátane skrytých priečinkov** `.claude`, `.agents` a `.codex` skopíruj do cieľa, nie priečinok samotný.
+   - macOS: `/usr/bin/ditto "rozbalene/Moja firma" "<cieľ>"`
+   - Windows: `robocopy "rozbalene\Moja firma" "<cieľ>" /E` (návratový kód 0 až 7 znamená úspech)
+4. **Codex chráni skryté priečinky `.agents` a `.codex`.** Kopírovanie do nich v bežnom režime zlyhá s `Operation not permitted`, hoci zvyšok prejde. Vtedy over, čo sa skopírovalo, a zopakuj iba kopírovanie `.agents` a `.codex` so žiadosťou o schválenie. Používateľovi vopred jednou vetou povedz, že aplikácia sa ho opýta na povolenie a má ho potvrdiť.
+5. Ak nemáš povolenie sťahovať alebo zapisovať, nič neobchádzaj a nevytváraj náhradné skripty. Povedz používateľovi, ktorý krok zlyhal, požiadaj o povolenie v aplikácii, alebo nech ZIP stiahne a rozbalí sám. Potom pokračuj overením v časti 5.
 
-Stiahni každú položku do stagingu. Ešte pred vytvorením obsahu cieľa over **presný počet, cestu, veľkosť a SHA-256 každého súboru** oproti manifestu a neprítomnosť cudzieho súboru/symlinku. Znovu skontroluj cieľ a rodičov: musia byť stále bezpečné a cieľ nový/prázdny. Potom kopíruj iba explicitný zoznam súborov, s odmietnutím existujúceho cieľového súboru. Ak pribudol cudzí obsah alebo nastane chyba, zastav; nič neprepisuj ani nemaž. Viac-súborová kópia nie je atomická transakcia, čiastočný výsledok je checkpoint na rozhodnutie.
+## 5. Over výsledok
 
-Z cieľa znovu prečítaj každý prenesený súbor a over jeho hash/veľkosť. Presný manifest ulož do `.os-starter/source-manifest.json`. Až po úspešnom readbacku vytvor **ako posledný** nový `.os-starter/installed.json` s týmto kontraktom; hodnoty zisti zo skutočného priebehu:
+V cieli musia byť: `AGENTS.md`, `CLAUDE.md`, `Začnite tu.md`, `O mne.md`, `Prehľad firmy.md`, `Pracovná tabuľa.md`, priečinky `AI OS`, `Inbox`, `Práca`, `Znalosti`, `Denník` a súbory `.claude/skills/asistent/SKILL.md`, `.claude/skills/nina/SKILL.md`, `.agents/skills/asistent/SKILL.md`, `.agents/skills/nina/SKILL.md` a `.codex/agents/nina.toml`. Ak niečo chýba, povedz čo a nepokračuj.
 
-```json
-{
-  "schema": "company-os-simple-installed-v1",
-  "version": "0.2.0-simple.1",
-  "scope": "foundation",
-  "state": "committed",
-  "workspace_id": "<nové UUID>",
-  "source_commit": "<overené 40-znakové SHA>",
-  "manifest_sha256": "<SHA-256 presných bajtov source-manifest.json>",
-  "storage": "local alebo existing-cloud",
-  "sync_status": "not-configured alebo user-confirmed",
-  "backup_status": "not-verified"
-}
-```
+## 6. Pokračuj nastavením
 
-JSON musí obsahovať konkrétne platné hodnoty, nie zástupné texty. Local má sync_status `not-configured`. Existing-cloud smie mať `user-confirmed` iba po uvedenom konkrétnom potvrdení používateľa/UI; nejde o vzdialenú automatickú verifikáciu. Inventory/hash/ownership má jedinú kanoniku v source-manifest.json. Marker ani manifest samy nedokazujú zálohu. Pri zlyhaní nevytváraj úspešný marker a neopakuj kópiu cez čiastočný cieľ.
+**Ak je cieľ aktuálny priečinok projektu:** povedz používateľovi jednou vetou, že inštalácia je hotová. Potom prečítaj `AGENTS.md` a `AI OS/Tím/asistent/SKILL.md` v cieli a od tejto chvíle pracuj ako hlavný asistent Oliver: ponúkni nastavenie podľa `AI OS/Postupy/system-nastavenie/model.yaml` („Môžeme začať nastavenie?“). Nastavenie prebehne v tomto rozhovore.
 
-## 5. Začni pracovať
+**Ak je cieľ podpriečinok:** povedz používateľovi, kde je, a nech v aplikácii otvorí **nový rozhovor s týmto priečinkom ako projektom** a napíše „Začnime nastavenie.“
 
-Prečítaj výsledné `AGENTS.md` a `Začnite tu.md`. Povedz používateľovi, kam súbory pribudli a že ďalší nový chat má otvoriť z tohto koreňa. Podľa zadania môžeš v existujúcom chate načítať profily a položiť prvú krátku otázku. Nepovinný onboarding nesmie blokovať jeho reálnu prácu. Otvorený krok synchronizácie nevytváraj druhýkrát; je už pripravený na tabuli a návod je priamo prepojený.
+V oboch prípadoch pripomeň:
 
-Nový chat musí reálne potvrdiť načítanie pokynov a zachovanie uloženého kontextu. Lokálny checksumový readback nie je klientský, Windows, cloudový ani zálohovací pilot. Node build/validator zostáva iba nástrojom správcu repozitára; účastník ho nepotrebuje.
+1. V Codexe pri otázke potvrdiť, že priečinku dôveruje. Bez toho nepôjdu subagenti.
+2. Príkazy `/asistent`, `/nina` (Claude Code) a `@Oliver`, `@Nina` (Codex) sa objavia až v **novom rozhovore** otvorenom v tomto priečinku. Vyskúšajú ich po nastavení.
+3. Ďalej ho vedie súbor `Začnite tu.md`.
+
+**Netvrď, že volanie asistentov funguje, kým to používateľ v novom rozhovore nevyskúšal.** Za dôkaz nestačí, že súbory existujú.
+
+## Ďalší AI zamestnanci
+
+Počas inštalácie ich nevytváraj. Vznikajú až v pracovnom priečinku cez hlavného asistenta vetou „Chcem si vytvoriť AI zamestnanca pre …“ podľa `AI OS/Systém/Šablóna zamestnanca.md` a `AI OS/Systém/Adaptéry.md`.

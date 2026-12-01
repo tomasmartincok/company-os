@@ -4,14 +4,14 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-11-23"
 owner: "neurčený"
-source: "company-os 0.3.0"
+source: "company-os 0.4.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
 
 # Model postupu
 
-> **Súvisí s:** [[AI OS/Tím/asistent/profil.md|Hlavný asistent]] · [[AI OS/Systém/Šablóna profilu.md|Šablóna profilu]]
+> **Súvisí s:** [[AI OS/Tím/asistent/SKILL.md|Hlavný asistent]] · [[AI OS/Systém/Šablóna zamestnanca.md|Šablóna zamestnanca]]
 
 Každý pracovný postup má priečinok `AI OS/Postupy/<id>/`. Jediný zdroj je `model.yaml`. Z neho číta AI pri práci aj `AI OS/Manuál.html` pri zobrazení.
 
