@@ -3,6 +3,7 @@ schemaVersion: 1
 process:
   id: denny-zapis
   title: Denný zápis
+  category: Každodenná práca
   version: "1.0"
   updated: "2026-12-01"
   owner: Používateľ

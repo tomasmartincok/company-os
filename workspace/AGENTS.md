@@ -24,12 +24,12 @@ Tento priečinok je pracovný systém jedného človeka alebo firmy. Súbory sú
 | `Práca/` | klienti, projekty a oblasti; každý subjekt má vlastný priečinok | výstup práce pre daný subjekt |
 | `Znalosti/` | zdroje, spracované poznatky a nápady | po spracovaní podkladu alebo zachytení nápadu |
 | `Denník/` | jeden súbor na deň, `RRRR-MM-DD.md` | po pracovnom výsledku, heslovito |
-| `AI OS/Tím/` | AI zamestnanci; každý má `<id>/SKILL.md` | pri vytvorení alebo úprave zamestnanca |
+| `AI OS/Tím/` | AI zamestnanci; každý má `<id>/SKILL.md` | pri vytvorení alebo úprave zamestnanca; potom obnov jeho kópiu pre manuál |
 | `AI OS/Postupy/` | pracovné postupy; každý má `model.yaml` | pri vytvorení alebo úprave postupu |
 | `AI OS/Ukážky/` | workshopové prompty a fiktívne príklady | výsledky skúšok s fiktívnymi údajmi |
 | `AI OS/Systém/` | návody pre AI: metadáta, ukladanie, postupy, šablóna zamestnanca, adaptéry | iba na pokyn vlastníka |
 | `.claude/`, `.agents/`, `.codex/` | adaptéry, aby sa zamestnanci dali zavolať v aplikácii | iba podľa `AI OS/Systém/Adaptéry.md` |
-| `AI OS/Manuál.html` | čitateľný manuál postupov s mapou | nikdy; zobrazuje modely |
+| `AI OS/Manuál.html` | čitateľný manuál postupov s mapou a AI tímu | nikdy; zobrazuje kópie modelov a profilov |
 
 Nový dokument dostane hlavičku podľa `AI OS/Systém/Metadáta.md` a uloží sa podľa `AI OS/Systém/Ukladanie.md`. Fiktívne údaje z ukážok nikdy neprepisujú skutočné profily ani postupy.
 
@@ -42,7 +42,7 @@ Keď používateľ osloví meno, použije príkaz zamestnanca alebo opíše prá
 | Oliver (hlavný asistent) | nastavenie systému, plánovanie, nový zamestnanec, nový postup, denný zápis, všetko nezaradené | `/asistent`, `$asistent`, `@Oliver` | `AI OS/Tím/asistent/SKILL.md` |
 | Nina (copywriterka) | písanie a kontrola textov: článok, príspevok, e-mail, newsletter, web, korektúra, komunikačný manuál | `/nina`, `$nina`, `@Nina`, `@agent-nina` | `AI OS/Tím/nina/SKILL.md` |
 
-Nový zamestnanec pribudne ako ďalší riadok a dostane adaptéry podľa `AI OS/Systém/Adaptéry.md`. Adaptéry sú iba odkazy; zamestnanca meníš len v jeho `SKILL.md`. Profil neudeľuje nové prístupy ani právomoci.
+Nový zamestnanec pribudne ako ďalší riadok a dostane adaptéry a kópiu pre manuál podľa `AI OS/Systém/Adaptéry.md`. Adaptéry sú iba odkazy; zamestnanca meníš len v jeho `SKILL.md` a potom obnovíš jeho kópiu pre manuál. Profil neudeľuje nové prístupy ani právomoci.
 
 ## Postupy
 

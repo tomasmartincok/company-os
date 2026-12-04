@@ -21,6 +21,46 @@ test('workspace models are valid, registered and model.js copies are exact', asy
   assert.equal(result.status, 'PASS');
   assert.equal(result.writes, 0);
   assert.deepEqual(result.processes, ['denny-zapis', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca']);
+  assert.deepEqual(result.team, ['asistent', 'nina']);
+});
+
+test('the manual shows the team from exact copies of every SKILL.md', async () => {
+  const dir = path.join(root, 'AI OS', 'Postupy', '_tim');
+  const register = await fs.readFile(path.join(dir, 'register.js'), 'utf8');
+  assert.deepEqual(JSON.parse(register.match(/CompanyOS\.team\((\[[\s\S]*?\])\);/)[1]), ['asistent', 'nina']);
+  for (const id of ['asistent', 'nina']) {
+    const skill = await fs.readFile(path.join(root, 'AI OS', 'Tím', id, 'SKILL.md'), 'utf8');
+    const copy = await fs.readFile(path.join(dir, `${id}.js`), 'utf8');
+    assert.equal(copy, `CompanyOS.profile("${id}", function () {/*\n${skill}*/});\n`);
+  }
+  const html = await fs.readFile(path.join(root, 'AI OS', 'Manuál.html'), 'utf8');
+  assert.ok(html.includes('src="Postupy/_tim/register.js"'));
+  const guide = await fs.readFile(path.join(root, 'AI OS', 'Systém', 'Adaptéry.md'), 'utf8');
+  assert.ok(guide.includes('AI OS/Postupy/_tim/<id>.js') && guide.includes('CompanyOS.profile("<id>", function () {/*'));
+});
+
+test('every process has a category and the manual has tabs for overview, team and processes', async () => {
+  for (const id of ['denny-zapis', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca']) {
+    const yaml = await fs.readFile(path.join(root, 'AI OS', 'Postupy', id, 'model.yaml'), 'utf8');
+    assert.match(yaml, /^  category: \S/m, `${id}: chýba category`);
+  }
+  const html = await fs.readFile(path.join(root, 'AI OS', 'Manuál.html'), 'utf8');
+  for (const tab of ['#prehlad', '#tim', '#postupy']) assert.ok(html.includes(`href="${tab}"`), tab);
+  const nina = await fs.readFile(path.join(root, 'AI OS', 'Tím', 'nina', 'SKILL.md'), 'utf8');
+  assert.match(nina, /^  reports_to: "asistent"$/m);
+});
+
+test('reports_to must name another employee', async () => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'cos-'));
+  try {
+    await fs.cp(root, tmp, {recursive: true});
+    const file = path.join(tmp, 'AI OS', 'Tím', 'nina', 'SKILL.md');
+    await fs.writeFile(file, (await fs.readFile(file, 'utf8')).replace('reports_to: "asistent"', 'reports_to: "nikto"'));
+    process.env.COMPANY_OS_ROOT = tmp;
+    const copy = await import(`../scripts/build-workspace.mjs?boss=${Date.now()}`);
+    delete process.env.COMPANY_OS_ROOT;
+    await assert.rejects(copy.build({check: true}), /reports_to/);
+  } finally { await fs.rm(tmp, {recursive: true, force: true}); }
 });
 
 test('root stays small: six files, five visible folders and the adapter folders', async () => {
@@ -125,6 +165,8 @@ test('a new employee modelled on Nina gets all five adapters from the same templ
     const out = await copy.build({pack: false});
     for (const f of ['.claude/skills/obchod/SKILL.md', '.claude/agents/obchod.md', '.agents/skills/obchod/SKILL.md', '.agents/skills/obchod/agents/openai.yaml', '.codex/agents/obchod.toml'])
       assert.ok(out.adapters.includes(f), f);
+    assert.deepEqual(out.team, ['asistent', 'nina', 'obchod']);
+    assert.equal(await fs.readFile(path.join(tmp, 'AI OS', 'Postupy', '_tim', 'obchod.js'), 'utf8'), `CompanyOS.profile("obchod", function () {/*\n${body}*/});\n`);
     const toml = await fs.readFile(path.join(tmp, '.codex', 'agents', 'obchod.toml'), 'utf8');
     assert.match(toml, /^name = "obchod"\ndescription = "Dávid/);
     assert.doesNotMatch(toml, /\{\{/);

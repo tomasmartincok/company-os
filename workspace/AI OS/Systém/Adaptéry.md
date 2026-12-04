@@ -2,7 +2,7 @@
 type: "guide"
 status: "active"
 created: "2026-11-30"
-updated: "2026-12-01"
+updated: "2026-12-04"
 owner: "neurčený"
 source: "company-os 0.4.0"
 ai-generated: true
@@ -34,6 +34,8 @@ Priečinok musí byť otvorený ako projekt v jeho koreni, teda tam, kde je `AGE
 - Pri premenovaní ID: najprv vytvor nové adaptéry, potom zmaž staré priečinky a súbory so starým ID.
 - Ak v tabuľke Tím v `AGENTS.md` je zamestnanec, ktorému chýba niektorý adaptér, ponúkni jeho doplnenie.
 
+- Pri každej zmene `SKILL.md` obnov aj kópiu pre manuál (časť nižšie). Pri vete „Skontroluj tím“ over adaptéry aj kópie.
+
 Adaptéry `vždy` dostane každý zamestnanec. Adaptéry `delegovanie` dostane iba zamestnanec s `metadata.delegation: "allowed"`. Hlavný asistent má `disabled`: pracuje priamo v rozhovore s používateľom.
 
 ## Ako ich vytvoriť
@@ -44,6 +46,14 @@ Adaptéry `vždy` dostane každý zamestnanec. Adaptéry `delegovanie` dostane i
 4. Prečítaj zapísané súbory a over, že v nich nezostala žiadna dvojica zložených zátvoriek.
 
 **Aplikácie svoje priečinky chránia:** Claude Code `.claude/`, Codex `.agents/` a `.codex/`. Zápis do nich preto zvyčajne vyžaduje schválenie používateľa. Pred zápisom mu jednou vetou povedz, že sa ho aplikácia opýta na povolenie. **Ak zápis zlyhá**, nič nepredstieraj. Povedz používateľovi, ktorý súbor chýba, a požiadaj ho, aby zápis schválil v aplikácii alebo na túto jednu úlohu povolil úpravy celého priečinka. Kým adaptér chýba, zamestnanec funguje cez oslovenie menom. Nevytváraj náhradné spúšťacie súbory ani skripty.
+
+## Kópia pre manuál
+
+`AI OS/Manuál.html` sa otvára bez internetu a profil zo `SKILL.md` priamo prečítať nevie. Preto má každý zamestnanec v manuáli kópiu `AI OS/Postupy/_tim/<id>.js` a jeho ID je v zozname `AI OS/Postupy/_tim/register.js`. Kópia sa nikdy neupravuje ručne; vždy sa prepíše celá podľa `SKILL.md`.
+
+1. Do `AI OS/Postupy/_tim/<id>.js` zapíš tri časti za sebou: riadok `CompanyOS.profile("<id>", function () {/*`, celý obsah `AI OS/Tím/<id>/SKILL.md` bez zmeny a riadok `*/});`. Ak profil obsahuje dvojicu znakov hviezdička a lomka, najprv ju v profile prepíš, inak sa kópia pokazí.
+2. V `AI OS/Postupy/_tim/register.js` dopíš ID ako ďalšiu položku zoznamu v úvodzovkách, oddelenú čiarkou, napríklad `"<id>"`. Pri premenovaní ID nahraď staré ID novým a zmaž starú kópiu; pri odstránení zamestnanca zmaž ID aj kópiu.
+3. Prečítaj kópiu a porovnaj ju s profilom. Používateľovi povedz, že zamestnanca uvidí po obnovení `AI OS/Manuál.html` v časti AI tím.
 
 ## Šablóny
 

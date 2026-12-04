@@ -10,7 +10,7 @@ Beží v aplikácii **Codex** (ChatGPT na počítači) alebo **Claude Code**. Vo
 - **Nina, copywriterka:** píše a kontroluje texty podľa vašej značky, krátkymi vetami a bez vymyslených faktov. Zavoláte ju `/nina` v Claude Code alebo `@Nina` v Codexe.
 - **Postup Denný zápis s mapou:** poviete „Zapíš dnešok“ a asistent navrhne krátky zápis, čomu ste sa venovali.
 - **Profily** o vás a vašej firme, **pracovnú tabuľu** a **denník**, aby ste v novom rozhovore pokračovali tam, kde ste skončili.
-- **Manuál postupov** v prehliadači, kde má každý postup text aj mapu.
+- **Manuál** v prehliadači so záložkami Prehľad, AI tím a Postupy: štruktúra tímu, ako koho zavolať a postupy v kategóriách, každý s textom aj mapou.
 - **Pravidlá pre AI** v jednom čitateľnom súbore `AGENTS.md`, ktorý si môžete upraviť.
 
 ## Čo potrebujete

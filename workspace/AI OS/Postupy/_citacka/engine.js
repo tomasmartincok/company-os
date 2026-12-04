@@ -15,7 +15,7 @@
       if (!text(p[key])) fail('V časti process chýba pole ' + key + ' (text v úvodzovkách).');
     }
     if (!/^[a-z][a-z0-9-]*$/.test(p.id)) fail('ID postupu smie obsahovať iba malé písmená bez diakritiky, číslice a pomlčky.');
-    for (const key of ['input', 'output']) if (p[key] !== undefined && !text(p[key])) fail('Pole process.' + key + ' musí byť text.');
+    for (const key of ['input', 'output', 'category']) if (p[key] !== undefined && !text(p[key])) fail('Pole process.' + key + ' musí byť text.');
     if (model.owners !== undefined && (!texts(model.owners) || !model.owners.length)) fail('owners musí byť zoznam mien.');
     if (model.notes !== undefined && !texts(model.notes)) fail('notes musí byť zoznam textov.');
     const known = model.owners ? new Set(model.owners) : null;
