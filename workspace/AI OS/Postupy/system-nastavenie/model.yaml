@@ -3,9 +3,10 @@ process:
   id: system-nastavenie
   title: Nastavenie pracovného systému
   category: Nastavenie systému
-  version: "1.3"
-  updated: "2026-12-01"
+  version: "1.4"
+  updated: "2026-12-04"
   owner: Používateľ
+  say: Začnime nastavenie.
   trigger: Používateľ povie „Začnime nastavenie“ alebo sú profily prázdne.
   input: Otvorený pracovný priečinok a používateľ, ktorý odpovedá na otázky.
   output: Doplnené profily, pomenovaný asistent, pripravené priečinky v Práca a jeden ďalší krok na tabuli.

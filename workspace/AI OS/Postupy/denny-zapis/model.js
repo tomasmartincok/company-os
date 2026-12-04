@@ -4,9 +4,10 @@ process:
   id: denny-zapis
   title: Denný zápis
   category: Každodenná práca
-  version: "1.0"
-  updated: "2026-12-01"
+  version: "1.1"
+  updated: "2026-12-04"
   owner: Používateľ
+  say: Zapíš dnešok.
   trigger: >-
     Používateľ povie „zapíš dnešok“, „končím“ alebo „to je na dnes“, alebo
     asistent na konci pracovného rozhovoru ponúkne zápis.

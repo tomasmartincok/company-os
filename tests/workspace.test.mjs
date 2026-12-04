@@ -20,7 +20,7 @@ test('workspace models are valid, registered and model.js copies are exact', asy
   const result = await build({check: true});
   assert.equal(result.status, 'PASS');
   assert.equal(result.writes, 0);
-  assert.deepEqual(result.processes, ['denny-zapis', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca']);
+  assert.deepEqual(result.processes, ['denny-zapis', 'kontrola-second-brainu', 'spracovanie-inboxu', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca']);
   assert.deepEqual(result.team, ['asistent', 'nina']);
 });
 
@@ -40,7 +40,7 @@ test('the manual shows the team from exact copies of every SKILL.md', async () =
 });
 
 test('every process has a category and the manual has tabs for overview, team and processes', async () => {
-  for (const id of ['denny-zapis', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca']) {
+  for (const id of ['denny-zapis', 'kontrola-second-brainu', 'spracovanie-inboxu', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca']) {
     const yaml = await fs.readFile(path.join(root, 'AI OS', 'Postupy', id, 'model.yaml'), 'utf8');
     assert.match(yaml, /^  category: \S/m, `${id}: chýba category`);
   }
@@ -183,4 +183,33 @@ test('install and README point to shipped files only', async () => {
   const readme = await fs.readFile(path.join(root, '..', 'README.md'), 'utf8');
   assert.match(readme, /INSTALL\.md/);
   assert.doesNotMatch(readme + install, /copywriter\b/);
+});
+
+test('inbox processing and the Second Brain check keep the wiki linked and ask before changes', async () => {
+  const procs = path.join(root, 'AI OS', 'Postupy');
+  const oliver = await fs.readFile(path.join(root, 'AI OS', 'Tím', 'asistent', 'SKILL.md'), 'utf8');
+  for (const [id, say] of [['spracovanie-inboxu', 'Spracuj inbox.'], ['kontrola-second-brainu', 'Skontroluj Second Brain.']]) {
+    const yaml = await fs.readFile(path.join(procs, id, 'model.yaml'), 'utf8');
+    assert.match(yaml, /human: true/, `${id}: chýba rozhodnutie človeka`);
+    assert.ok(yaml.includes(`  say: ${say}\n`), `${id}: chýba veta`);
+    assert.ok(oliver.includes(`AI OS/Postupy/${id}/model.yaml`), `${id}: chýba u Olivera`);
+  }
+  const inbox = await fs.readFile(path.join(procs, 'spracovanie-inboxu', 'model.yaml'), 'utf8');
+  for (const rule of ['AI OS/Systém/Metadáta.md', 'Súvisí s', 'Znalosti/Zdroje', 'Spracované']) assert.ok(inbox.includes(rule), rule);
+  const readme = await fs.readFile(path.join(root, 'Inbox', 'README.md'), 'utf8');
+  assert.match(readme, /^## Spracované$/m);
+  const agents = await fs.readFile(path.join(root, 'AGENTS.md'), 'utf8');
+  assert.ok(agents.includes('spracovanie-inboxu') && agents.includes('kontrola-second-brainu'));
+});
+
+test('every process has a sentence and the overview lists them under Čo môžete povedať', async () => {
+  const procs = path.join(root, 'AI OS', 'Postupy');
+  for (const id of (await fs.readdir(procs, {withFileTypes: true})).filter(e => e.isDirectory() && !e.name.startsWith('_')).map(e => e.name)) {
+    const yaml = await fs.readFile(path.join(procs, id, 'model.yaml'), 'utf8');
+    assert.match(yaml, /^  say: \S/m, `${id}: chýba say`);
+  }
+  const reader = await fs.readFile(path.join(procs, '_citacka', 'reader.js'), 'utf8');
+  assert.ok(reader.includes("'Čo môžete povedať'") && reader.includes('p.say'));
+  const engine = await fs.readFile(path.join(procs, '_citacka', 'engine.js'), 'utf8');
+  assert.ok(engine.includes("'say'"));
 });

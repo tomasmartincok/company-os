@@ -207,6 +207,30 @@
     return el('a', { class: 'card tile', href }, [ic, el('strong', { class: 'tile-title', text: title }), el('span', { text }), el('span', { class: 'more', text: more + ' →' })]);
   }
 
+  /* Vety, ktorými používateľ spúšťa postupy (process.say) a dve vety bez postupu. */
+  const SAY_EXTRA = [
+    ['Čo o mne vieš?', 'Kontrola, či asistent pozná váš profil. Najlepšie v novom rozhovore.'],
+    ['Skontroluj tím.', 'Overí zamestnancov a doplní, čo chýba, keď sa niekto nedá zavolať.']
+  ];
+  function sayings() {
+    const rows = [];
+    const first = pid => pid === 'system-nastavenie' ? 0 : 1;
+    for (const pid of [...order].sort((a, b) => first(a) - first(b))) {
+      const e = entries.get(pid), p = e && e.model && e.model.process;
+      if (!p || !p.say) continue;
+      rows.push(el('div', { class: 'say-row' }, [
+        el('strong', { class: 'say-q', text: '„' + p.say + '“' }),
+        el('span', { class: 'say-a' }, ['Spustí postup ', el('a', { href: '#' + pid, text: p.title })])
+      ]));
+    }
+    for (const [q, a] of SAY_EXTRA) rows.push(el('div', { class: 'say-row' }, [el('strong', { class: 'say-q', text: '„' + q + '“' }), el('span', { class: 'say-a', text: a })]));
+    return el('section', { class: 'card pad', id: 'vety' }, [
+      el('h2', { text: 'Čo môžete povedať' }),
+      el('p', { class: 'muted', text: 'Stačí napísať jednu z týchto viet. Asistent podľa nej spustí správny postup.' }),
+      el('div', { class: 'sym-list' }, rows)
+    ]);
+  }
+
   function renderOverview() {
     document.title = 'Procesný manuál';
     const main = shell('prehlad');
@@ -231,6 +255,7 @@
           order.length ? plural(order.length, 'postup', 'postupy', 'postupov') + ' v ' + plural(cats.length, 'kategórii', 'kategóriách', 'kategóriách') + '. Každý má mapu krokov a vyznačené miesta, kde rozhodujete vy.' : 'Manuál čaká na prvý postup.',
           'Otvoriť postupy')
       ]),
+      sayings(),
       el('section', { class: 'card pad', id: 'znaky' }, [
         el('h2', { text: 'Ako zavolať zamestnanca' }),
         el('p', { class: 'muted', text: 'Znak pred menom závisí od aplikácie a od toho, či má zamestnanec pracovať s vami, alebo samostatne.' }),

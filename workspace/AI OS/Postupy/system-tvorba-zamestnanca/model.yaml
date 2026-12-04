@@ -3,9 +3,10 @@ process:
   id: system-tvorba-zamestnanca
   title: Vytvorenie AI zamestnanca
   category: Nastavenie systému
-  version: "1.4"
+  version: "1.5"
   updated: "2026-12-04"
   owner: Používateľ
+  say: Chcem si vytvoriť AI zamestnanca pre …
   trigger: Používateľ chce AI zamestnanca pre konkrétnu oblasť alebo opakovanú úlohu.
   input: Oblasť, požadovaný výsledok a doplnené profily.
   output: >-

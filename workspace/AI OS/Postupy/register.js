@@ -3,5 +3,7 @@ CompanyOS.register([
   "denny-zapis",
   "system-nastavenie",
   "system-tvorba-zamestnanca",
-  "system-tvorba-postupu"
+  "system-tvorba-postupu",
+  "spracovanie-inboxu",
+  "kontrola-second-brainu"
 ]);

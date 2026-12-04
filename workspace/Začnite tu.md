@@ -29,7 +29,8 @@ Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGP
 
 - [ ] **Copywriterka Nina:** napíšte `/nina` (Claude Code) alebo `@Nina` či `$nina` (Codex) a vložte vlastný text, napríklad: „Prepíš tento príspevok ľudsky a skráť ho: …“
 - [ ] **Denný zápis:** napíšte „Zapíš dnešok.“ Asistent navrhne krátky zápis, vy ho potvrdíte a uloží sa do `Denník`.
-- [ ] Otvorte `AI OS/Manuál.html` dvojklikom a pozrite si mapu postupu „Denný zápis“.
+- [ ] **Inbox:** vložte do `Inbox` ľubovoľný podklad a napíšte „Spracuj inbox.“ Asistent ho zaradí a prepojí so súvisiacimi súbormi.
+- [ ] Otvorte `AI OS/Manuál.html` dvojklikom a pozrite si mapu postupu „Denný zápis“. V časti Prehľad sú všetky vety, ktoré môžete použiť.
 
 ### Fáza 2: Popis vlastného postupu
 
@@ -75,4 +76,5 @@ Nový zamestnanec sa v ponuke objaví v novom rozhovore. Ak ho nevidíte, napí�
 - Heslá a prístupové údaje do týchto súborov nevkladajte.
 - Priečinok si zálohujte, napríklad do cloudu, ktorý už používate. Presúvajte ho vždy celý: obsahuje aj skryté priečinky `.claude`, `.agents` a `.codex`, vďaka ktorým sa dajú asistenti zavolať.
 - Štruktúru priečinkov nemeňte a nepridávajte číslované priečinky. Asistenti podľa nej vedia, kam čo patrí.
+- Raz za čas napíšte „Skontroluj Second Brain.“ Asistent nájde chýbajúce hlavičky, nefunkčné odkazy a duplicity a opraví iba to, čo schválite.
 - Priečinok môžete otvoriť aj v aplikácii Obsidian. Nie je to potrebné.

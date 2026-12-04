@@ -3,9 +3,10 @@ process:
   id: system-tvorba-postupu
   title: Vytvorenie pracovného postupu
   category: Nastavenie systému
-  version: "1.1"
+  version: "1.2"
   updated: "2026-12-04"
   owner: Používateľ
+  say: Chcem si popísať postup pre …
   trigger: Používateľ chce opísať opakovanú úlohu pre zamestnanca alebo upraviť existujúci postup.
   input: Zamestnanec, konkrétna opakovaná úloha a jej podklady.
   output: Model postupu, jeho mapa v manuáli a odkaz v profile zamestnanca.

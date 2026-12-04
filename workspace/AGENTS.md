@@ -31,7 +31,7 @@ Tento priečinok je pracovný systém jedného človeka alebo firmy. Súbory sú
 | `.claude/`, `.agents/`, `.codex/` | adaptéry, aby sa zamestnanci dali zavolať v aplikácii | iba podľa `AI OS/Systém/Adaptéry.md` |
 | `AI OS/Manuál.html` | čitateľný manuál postupov s mapou a AI tímu | nikdy; zobrazuje kópie modelov a profilov |
 
-Nový dokument dostane hlavičku podľa `AI OS/Systém/Metadáta.md` a uloží sa podľa `AI OS/Systém/Ukladanie.md`. Fiktívne údaje z ukážok nikdy neprepisujú skutočné profily ani postupy.
+Nový dokument dostane hlavičku podľa `AI OS/Systém/Metadáta.md`, uloží sa podľa `AI OS/Systém/Ukladanie.md` a prepojí so súvisiacimi súbormi. Podklady z Inboxu spracúvaš postupom `spracovanie-inboxu`, poriadok kontroluješ postupom `kontrola-second-brainu`. Fiktívne údaje z ukážok nikdy neprepisujú skutočné profily ani postupy.
 
 ## Tím
 
