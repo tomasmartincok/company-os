@@ -38,6 +38,14 @@ Pribalené knižnice: js-yaml 4.1.0 (MIT) a Mermaid 11.12.0 (MIT), licencie v `_
 | Oliver, hlavný asistent (iba skill) | `workspace/AI OS/Tím/asistent/SKILL.md` | vedie nastavenie a tri fázy workshopu |
 | Nina, copywriterka (skill aj subagent) | `workspace/AI OS/Tím/nina/SKILL.md` | hotový odborný zamestnanec na vyskúšanie a vzor pre fázu 3 |
 | Postup Denný zápis | `workspace/AI OS/Postupy/denny-zapis/model.yaml` | jednoduchá mapa s rozhodnutím človeka; vzor pre fázu 2 |
+| Postup Spracovanie inboxu | `workspace/AI OS/Postupy/spracovanie-inboxu/model.yaml` | zaradenie, metadáta a prepojenie nových podkladov (LLM Wiki) |
+| Postup Kontrola Second Brainu | `workspace/AI OS/Postupy/kontrola-second-brainu/model.yaml` | lint: hlavičky, odkazy, duplicity, protichodné údaje; opravy po súhlase |
+
+## LLM Wiki a vety (0.6.0)
+
+- Nové postupy `spracovanie-inboxu` (kategória Každodenná práca) a `kontrola-second-brainu` (kategória Údržba). Oba majú krok `human: true` a nič nemažú. Spracované podklady sa evidujú v zozname Spracované v `Inbox/README.md`; originál zostáva v Inboxe.
+- Voliteľné pole `process.say` v `model.yaml`: krátka veta, ktorou používateľ postup spustí. Engine ho overuje ako text, manuál z neho skladá časť „Čo môžete povedať“ v záložke Prehľad (`#prehlad/vety`) spolu s dvoma vetami bez postupu („Čo o mne vieš?“, „Skontroluj tím.“).
+- Verzie modelov: Denný zápis 1.1, Nastavenie 1.4, Tvorba zamestnanca 1.5, Tvorba postupu 1.2 (pribudlo iba `say`).
 
 ## Manuál: AI tím a kategórie (0.5.0)
 

@@ -85,6 +85,10 @@ a.card:hover { border-color: var(--ink); color: var(--ink); }
 .sym-app { flex: 0 0 12rem; font-size: .9rem; line-height: 1.8; }
 .sym-text { flex: 1 1 18rem; }
 #znaky .small { margin: 1rem 0 0; }
+.say-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.25rem; padding: .8rem 1.1rem; border-bottom: 1px solid var(--line-2); }
+.say-row:last-child { border-bottom: 0; }
+.say-q { flex: 0 0 22rem; color: var(--coral); }
+.say-a { flex: 1 1 16rem; }
 .note { display: flex; gap: .9rem; align-items: flex-start; padding: 1.1rem 1.25rem; border: 1px dashed var(--mist); font-size: .92rem; color: var(--ink-2); }
 .note .icon { color: var(--muted); margin-top: 2px; }
 

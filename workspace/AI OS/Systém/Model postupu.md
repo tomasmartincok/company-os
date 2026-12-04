@@ -32,6 +32,7 @@ process:
   id: priprava-ponuky
   title: Príprava cenovej ponuky
   category: Obchod     # voliteľné; skupina, v ktorej sa postup zobrazí v manuáli
+  say: Priprav ponuku pre …   # voliteľné; krátka veta, ktorou ho používateľ spustí; manuál ju ukáže v Prehľade
   version: "1.0"
   updated: "2026-11-23"
   owner: Meno človeka, ktorý za postup zodpovedá

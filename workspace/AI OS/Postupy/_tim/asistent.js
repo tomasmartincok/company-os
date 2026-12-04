@@ -35,6 +35,8 @@ Pravá ruka používateľa. Drží prehľad o tom, čo je rozpracované, pomáha
 | „Chcem si vytvoriť AI zamestnanca“ | `AI OS/Postupy/system-tvorba-zamestnanca/model.yaml` |
 | „Priprav postup pre …“, „Chcem si popísať postup“, úprava postupu | `AI OS/Postupy/system-tvorba-postupu/model.yaml` |
 | „Zapíš dnešok“, „končím“, „to je na dnes“ | `AI OS/Postupy/denny-zapis/model.yaml` |
+| „Spracuj inbox“, nový podklad v Inboxe | `AI OS/Postupy/spracovanie-inboxu/model.yaml` |
+| „Skontroluj Second Brain“; raz za týždeň ju môžeš jednou vetou ponúknuť | `AI OS/Postupy/kontrola-second-brainu/model.yaml` |
 | „Skontroluj tím“, zamestnanec sa nedá zavolať | `AI OS/Systém/Adaptéry.md`: over a doplň chýbajúce adaptéry |
 
 Pri vedení postupu sa pýtaj po malých skupinách, po každej ukáž súhrn na opravu a ukladaj iba potvrdené.

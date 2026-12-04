@@ -9,6 +9,7 @@ Beží v aplikácii **Codex** (ChatGPT na počítači) alebo **Claude Code**. Vo
 - **Oliver, hlavný asistent:** prevedie vás nastavením, pomáha plánovať, vytvára nové postupy a AI zamestnancov.
 - **Nina, copywriterka:** píše a kontroluje texty podľa vašej značky, krátkymi vetami a bez vymyslených faktov. Zavoláte ju `/nina` v Claude Code alebo `@Nina` v Codexe.
 - **Postup Denný zápis s mapou:** poviete „Zapíš dnešok“ a asistent navrhne krátky zápis, čomu ste sa venovali.
+- **Second Brain ako LLM Wiki:** poviete „Spracuj inbox“ a asistent nové podklady zaradí, doplní im hlavičku a prepojí ich so súvisiacimi súbormi. Na „Skontroluj Second Brain“ nájde chýbajúce hlavičky, nefunkčné odkazy a duplicity a opraví iba schválené.
 - **Profily** o vás a vašej firme, **pracovnú tabuľu** a **denník**, aby ste v novom rozhovore pokračovali tam, kde ste skončili.
 - **Manuál** v prehliadači so záložkami Prehľad, AI tím a Postupy: štruktúra tímu, ako koho zavolať a postupy v kategóriách, každý s textom aj mapou.
 - **Pravidlá pre AI** v jednom čitateľnom súbore `AGENTS.md`, ktorý si môžete upraviť.
