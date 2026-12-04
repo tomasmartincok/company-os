@@ -2,14 +2,15 @@ schemaVersion: 1
 process:
   id: system-tvorba-zamestnanca
   title: Vytvorenie AI zamestnanca
-  version: "1.3"
-  updated: "2026-12-01"
+  category: Nastavenie systému
+  version: "1.4"
+  updated: "2026-12-04"
   owner: Používateľ
   trigger: Používateľ chce AI zamestnanca pre konkrétnu oblasť alebo opakovanú úlohu.
   input: Oblasť, požadovaný výsledok a doplnené profily.
   output: >-
     AI OS/Tím/<id>/SKILL.md, adaptéry pre Claude Code a Codex, riadok v tabuľke
-    tímu a overené zavolanie v novom rozhovore.
+    tímu, zamestnanec v manuáli a overené zavolanie v novom rozhovore.
   description: >-
     Asistent z rozhovoru pripraví profil jedného zamestnanca s jednou jasnou
     zodpovednosťou. Profil hovorí, čo robí, podľa akých pravidiel, z čoho vychádza
@@ -61,7 +62,8 @@ nodes:
       Pýtať sa na meno zamestnanca, zdroje, z ktorých vychádza, jeho schopnosti
       a pravidlá kvality, činnosti, ktoré má vedieť, nástroje, spôsob kontroly
       výsledku, miesto výstupov a hranice. Opýtať sa, či ho používateľ chce
-      spúšťať aj ako samostatného subagenta. Vychádzať z podkladov v Inboxe a
+      spúšťať aj ako samostatného subagenta a komu bude podliehať; spravidla
+      hlavnému asistentovi. Vychádzať z podkladov v Inboxe a
       Znalostiach. Ako vzor ukázať copywriterku Ninu v AI OS/Tím/nina/SKILL.md.
       Ak už existuje postup, ktorý má zamestnanec vykonávať, odkázať naň v
       Činnostiach. Chýbajúce údaje nevymýšľať. Ak sa oblasť prekrýva s
@@ -98,10 +100,13 @@ nodes:
     owner: Asistent
     detail: >-
       Uložiť AI OS/Tím/<id>/SKILL.md. Pridať riadok do tabuľky Tím v AGENTS.md
-      a do AI OS/Tím/README.md.
+      a do AI OS/Tím/README.md. Podľa časti Kópia pre manuál v
+      AI OS/Systém/Adaptéry.md zapísať AI OS/Postupy/_tim/<id>.js a doplniť ID
+      do AI OS/Postupy/_tim/register.js.
     evidence:
       - SKILL.md existuje a name je zhodné s názvom priečinka
       - Zamestnanec je v oboch prehľadoch tímu
+      - Zamestnanec je v AI OS/Manuál.html v časti AI tím
     branches:
       - label: Vytvoriť adaptéry
         target: adaptery

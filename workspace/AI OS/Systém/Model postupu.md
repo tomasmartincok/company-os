@@ -2,7 +2,7 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-04"
 owner: "neurčený"
 source: "company-os 0.4.0"
 ai-generated: true
@@ -31,6 +31,7 @@ schemaVersion: 1
 process:
   id: priprava-ponuky
   title: Príprava cenovej ponuky
+  category: Obchod     # voliteľné; skupina, v ktorej sa postup zobrazí v manuáli
   version: "1.0"
   updated: "2026-11-23"
   owner: Meno človeka, ktorý za postup zodpovedá

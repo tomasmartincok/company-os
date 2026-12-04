@@ -2,7 +2,7 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-12-01"
+updated: "2026-12-04"
 owner: "neurčený"
 source: "company-os 0.4.0"
 ai-generated: true
@@ -63,7 +63,7 @@ Podrobné prompty na skopírovanie sú v `AI OS/Ukážky/Pracovný list.md`.
 | Oliver | hlavný asistent: nastavenie, plánovanie, nové postupy a zamestnanci, denný zápis | `/asistent` | `@Oliver` alebo `$asistent` |
 | Nina | copywriterka: píše a kontroluje texty | `/nina` | `@Nina` alebo `$nina` |
 
-Každý zamestnanec je jeden súbor `AI OS/Tím/<id>/SKILL.md`; tam ho aj upravujete. Zamestnanca, ktorý má pracovať samostatne ako subagent, zavoláte v Claude Code cez `@` a výber `nina (agent)`, v Codexe vetou „Spusti subagenta nina a daj mu …“. Fungovať to bude aj tak, že ho oslovíte menom: „Nina, …“.
+Každý zamestnanec je jeden súbor `AI OS/Tím/<id>/SKILL.md`; tam ho aj upravujete. Celý tím spolu s postupmi vidíte v `AI OS/Manuál.html`. Zamestnanca, ktorý má pracovať samostatne ako subagent, zavoláte v Claude Code cez `@` a výber `nina (agent)`, v Codexe vetou „Spusti subagenta nina a daj mu …“. Fungovať to bude aj tak, že ho oslovíte menom: „Nina, …“.
 
 Nový zamestnanec sa v ponuke objaví v novom rozhovore. Ak ho nevidíte, napíšte „Skontroluj tím“. Podrobnosti sú v `AI OS/Systém/Adaptéry.md`.
 

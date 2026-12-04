@@ -5,6 +5,7 @@ metadata:
   display_name: "Nina"
   role: "Copywriterka"
   delegation: "allowed"
+  reports_to: "asistent"
   type: "skill"
   status: "active"
   created: "2026-12-01"

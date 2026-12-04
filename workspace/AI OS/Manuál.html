@@ -8,12 +8,18 @@
 </head>
 <body>
 <header class="top">
-  <h1>Procesný manuál</h1>
-  <p>Vaše pracovné postupy ako text a mapa. Otvára sa priamo z tohto priečinka, bez internetu.</p>
+  <div class="bar">
+    <a class="brand" href="#prehlad"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Procesný manuál</a>
+    <nav id="karty" aria-label="Hlavná navigácia">
+      <a href="#prehlad" data-tab="prehlad">Prehľad</a>
+      <a href="#tim" data-tab="tim">AI tím</a>
+      <a href="#postupy" data-tab="postupy">Postupy</a>
+    </nav>
+  </div>
 </header>
 <div class="layout">
-  <nav id="zoznam" aria-label="Zoznam postupov"></nav>
-  <main id="obsah"><p class="empty">Načítavam postupy…</p></main>
+  <nav id="zoznam" aria-label="Kategórie postupov" hidden></nav>
+  <main id="obsah"><p class="empty">Načítavam manuál…</p></main>
 </div>
 <noscript><p style="padding:1.5rem">Na zobrazenie manuálu povoľte v prehliadači JavaScript. Postupy si môžete prečítať aj priamo v súboroch AI OS/Postupy/&lt;názov&gt;/model.yaml.</p></noscript>
 <script src="Postupy/_citacka/js-yaml.min.js"></script>
@@ -21,5 +27,6 @@
 <script src="Postupy/_citacka/engine.js"></script>
 <script src="Postupy/_citacka/reader.js"></script>
 <script src="Postupy/register.js"></script>
+<script src="Postupy/_tim/register.js"></script>
 </body>
 </html>

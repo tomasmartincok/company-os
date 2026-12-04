@@ -3,8 +3,9 @@ schemaVersion: 1
 process:
   id: system-tvorba-postupu
   title: Vytvorenie pracovného postupu
-  version: "1.0"
-  updated: "2026-11-23"
+  category: Nastavenie systému
+  version: "1.1"
+  updated: "2026-12-04"
   owner: Používateľ
   trigger: Používateľ chce opísať opakovanú úlohu pre zamestnanca alebo upraviť existujúci postup.
   input: Zamestnanec, konkrétna opakovaná úloha a jej podklady.
@@ -38,7 +39,8 @@ nodes:
     owner: Asistent
     detail: >-
       Ukázať návrh krokov. Musí obsahovať aspoň jeden krok, kde rozhoduje človek,
-      a vetvu pre prípad, že chýba podklad.
+      a vetvu pre prípad, že chýba podklad. Navrhnúť kategóriu, v ktorej sa
+      postup zobrazí v manuáli; prednostne niektorú už použitú.
     branches:
       - label: Ukázať návrh
         target: potvrdenie

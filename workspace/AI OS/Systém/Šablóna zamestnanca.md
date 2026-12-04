@@ -2,7 +2,7 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-12-01"
+updated: "2026-12-04"
 owner: "neurčený"
 source: "company-os 0.4.0"
 ai-generated: true
@@ -41,6 +41,7 @@ metadata:
   display_name: "<Meno>"
   role: "<funkcia v 2 až 5 slovách>"
   delegation: "allowed"
+  reports_to: "asistent"
   type: "skill"
   status: "active"
   created: "RRRR-MM-DD"
@@ -90,6 +91,7 @@ Potvrdené trvalé pravidlá z opráv výsledkov, každé s dátumom.
 | `display_name` | meno, ktoré používateľ vidí v ponuke |
 | `role` | krátka funkcia, zobrazí sa pod menom |
 | `delegation` | `allowed`: dá sa spustiť aj ako samostatný subagent; `disabled`: pracuje iba priamo v rozhovore |
+| `reports_to` | ID zamestnanca, ktorému podlieha a od ktorého dostáva prácu; spravidla `asistent`. Hlavný asistent toto pole nemá, podlieha priamo vám. Manuál podľa neho kreslí štruktúru tímu. |
 
 ## Po uložení profilu
 

@@ -1,5 +1,5 @@
-// Nástroj správcu: overí modely postupov a AI zamestnancov v workspace/, obnoví kópie model.js
-// a adaptéry zamestnancov (.claude, .agents, .codex) a zostaví ZIP pre účastníkov.
+// Nástroj správcu: overí modely postupov a AI zamestnancov v workspace/, obnoví kópie model.js,
+// kópie profilov pre manuál (AI OS/Postupy/_tim) a adaptéry zamestnancov (.claude, .agents, .codex) a zostaví ZIP pre účastníkov.
 // Účastník Node nepotrebuje; stiahne hotový ZIP. Adaptéry u neho vytvára AI podľa tých istých
 // šablón v AI OS/Systém/Adaptéry.md, preto generátor číta šablóny priamo z tohto návodu.
 //   node scripts/build-workspace.mjs           obnoví model.js, adaptéry a zostaví outputs/company-os.zip
@@ -67,7 +67,7 @@ export async function roles() {
     const head = text.match(/^---\n([\s\S]*?)\n---\n/) || fail(`${e.name}/SKILL.md: chýba hlavička.`);
     const meta = jsyaml.load(head[1], {schema: jsyaml.CORE_SCHEMA});
     const m = meta.metadata || {};
-    const role = {id: meta.name, description: meta.description, name: m.display_name, role: m.role, delegation: m.delegation};
+    const role = {id: meta.name, description: meta.description, name: m.display_name, role: m.role, delegation: m.delegation, reportsTo: m.reports_to};
     if (role.id !== e.name) fail(`${e.name}/SKILL.md: name ${role.id} sa nezhoduje s priečinkom.`);
     if (!ID.test(role.id) || role.id.length > 64) fail(`${e.name}: neplatné ID.`);
     if (typeof role.description !== 'string' || !role.description || role.description.length > 1024) fail(`${e.name}: description musí mať 1 až 1024 znakov.`);
@@ -76,6 +76,16 @@ export async function roles() {
     for (const k of Object.keys(meta)) if (!['name', 'description', 'metadata', 'license', 'compatibility', 'allowed-tools'].includes(k)) fail(`${e.name}/SKILL.md: pole ${k} nepatrí do hlavičky, daj ho pod metadata.`);
     for (const [k, v] of Object.entries(m)) if (typeof v !== 'string') fail(`${e.name}/SKILL.md: metadata.${k} musí byť text v úvodzovkách.`);
     out.push(role);
+  }
+  const ids = new Set(out.map(r => r.id));
+  for (const r of out) {
+    if (r.reportsTo === undefined) continue;
+    if (!ids.has(r.reportsTo) || r.reportsTo === r.id) fail(`${r.id}/SKILL.md: reports_to ${r.reportsTo} nie je iný zamestnanec v AI OS/Tím.`);
+    const seen = new Set([r.id]);
+    for (let up = r.reportsTo; up; up = out.find(x => x.id === up).reportsTo) {
+      if (seen.has(up)) fail(`${r.id}/SKILL.md: reports_to tvorí kruh.`);
+      seen.add(up);
+    }
   }
   return out;
 }
@@ -90,6 +100,38 @@ export async function expectedAdapters() {
     files.set(fill(t.target), body);
   }
   return files;
+}
+
+/* Manuál.html číta zamestnancov z presných kópií SKILL.md v AI OS/Postupy/_tim (cesta bez diakritiky). */
+const TEAM_COPY = path.join(procs, '_tim');
+export const wrapProfile = (id, text) => `CompanyOS.profile("${id}", function () {/*\n${text}*/});\n`;
+export const teamRegister = ids => '/* Zoznam AI tímu v manuáli. Jeden riadok na zamestnanca; názov je zhodný s priečinkom v AI OS/Tím. */\n'
+  + 'CompanyOS.team([\n' + ids.map(id => `  "${id}"`).join(',\n') + '\n]);\n';
+
+export async function checkTeam({write = false} = {}) {
+  const ids = (await roles()).map(r => r.id);
+  const regFile = path.join(TEAM_COPY, 'register.js');
+  const current = await fs.readFile(regFile, 'utf8').catch(() => null);
+  const listed = current ? [...current.matchAll(/"([a-z0-9-]+)"/g)].map(m => m[1]) : [];
+  if (write) {
+    await fs.mkdir(TEAM_COPY, {recursive: true});
+    const ordered = [...listed.filter(id => ids.includes(id)), ...ids.filter(id => !listed.includes(id)).sort((a, b) => (a === 'asistent' ? -1 : b === 'asistent' ? 1 : a < b ? -1 : 1))];
+    await fs.writeFile(regFile, teamRegister(ordered));
+  } else {
+    if (!current) fail('Chýba AI OS/Postupy/_tim/register.js. Spusti build.');
+    if (new Set(listed).size !== listed.length || [...listed].sort().join() !== [...ids].sort().join()) fail(`_tim/register.js (${listed.join(', ')}) nesedí s tímom (${ids.join(', ')}).`);
+  }
+  const present = (await fs.readdir(TEAM_COPY).catch(() => [])).filter(f => f !== 'register.js' && f !== '.DS_Store');
+  const stale = present.filter(f => !ids.includes(f.replace(/\.js$/, '')) || !f.endsWith('.js'));
+  if (stale.length) fail(`Kópie profilov bez zamestnanca: ${stale.join(', ')}. Zmaž ich.`);
+  for (const id of ids) {
+    const text = await fs.readFile(path.join(team, id, 'SKILL.md'), 'utf8');
+    if (text.includes('*/') || text.includes('\r')) fail(`${id}/SKILL.md nesmie obsahovať */ ani znak CR.`);
+    const target = path.join(TEAM_COPY, `${id}.js`), expected = wrapProfile(id, text);
+    if (write) await fs.writeFile(target, expected);
+    else if (await fs.readFile(target, 'utf8').catch(() => null) !== expected) fail(`_tim/${id}.js nie je presná kópia AI OS/Tím/${id}/SKILL.md.`);
+  }
+  return ids;
 }
 
 const ADAPTER_DIRS = ['.claude', '.agents', '.codex'];
@@ -146,15 +188,16 @@ export function zip(files) {
 export async function build({check = false, pack = true} = {}) {
   const ids = await checkModels({write: !check});
   const adapters = await checkAdapters({write: !check});
+  const teamIds = await checkTeam({write: !check});
   const files = (await tree(root)).map(f => ({name: `${TOP}/${f.name}`, data: f.data}));
   const keys = new Set();
   for (const f of files) { const k = f.name.toLowerCase(); if (keys.has(k)) fail(`Kolízia názvov: ${f.name}`); keys.add(k); }
-  if (check || !pack) return {status: 'PASS', processes: ids, adapters, files: files.length, writes: check ? 0 : undefined};
+  if (check || !pack) return {status: 'PASS', processes: ids, team: teamIds, adapters, files: files.length, writes: check ? 0 : undefined};
   const out = path.join(repo, 'outputs', 'company-os.zip');
   await fs.mkdir(path.dirname(out), {recursive: true});
   const bytes = zip(files);
   await fs.writeFile(out, bytes);
-  return {status: 'PASS', processes: ids, adapters, files: files.length, output: out, bytes: bytes.length};
+  return {status: 'PASS', processes: ids, team: teamIds, adapters, files: files.length, output: out, bytes: bytes.length};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

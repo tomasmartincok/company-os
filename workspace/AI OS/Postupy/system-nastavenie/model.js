@@ -3,6 +3,7 @@ schemaVersion: 1
 process:
   id: system-nastavenie
   title: Nastavenie pracovného systému
+  category: Nastavenie systému
   version: "1.3"
   updated: "2026-12-01"
   owner: Používateľ

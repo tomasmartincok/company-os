@@ -39,6 +39,15 @@ Pribalené knižnice: js-yaml 4.1.0 (MIT) a Mermaid 11.12.0 (MIT), licencie v `_
 | Nina, copywriterka (skill aj subagent) | `workspace/AI OS/Tím/nina/SKILL.md` | hotový odborný zamestnanec na vyskúšanie a vzor pre fázu 3 |
 | Postup Denný zápis | `workspace/AI OS/Postupy/denny-zapis/model.yaml` | jednoduchá mapa s rozhodnutím človeka; vzor pre fázu 2 |
 
+## Manuál: AI tím a kategórie (0.5.0)
+
+- Profily zamestnancov sa do manuálu dostávajú ako kópie `AI OS/Postupy/_tim/<id>.js` (`CompanyOS.profile`) so zoznamom `_tim/register.js` (`CompanyOS.team`). Skript ich vytvára, `--check` stráži presnú zhodu so `SKILL.md`; u účastníka ich obnovuje asistent podľa `AI OS/Systém/Adaptéry.md`, časť Kópia pre manuál.
+- `metadata.reports_to` v `SKILL.md` určuje nadriadeného v schéme tímu; skript odmietne neexistujúce ID aj kruh. Bez poľa zamestnanec podlieha priamo používateľovi.
+- `process.category` v `model.yaml` je voliteľná skupina v záložke Postupy; „Nastavenie systému“ a nezaradené sú na konci.
+- Vzhľad podľa farieb TOMARCO (#000032, #E6415A, #9BA5B4), bez tieňov, ostré rohy. Písmo Helvetica Neue so systémovou náhradou; FT Activica sa nepribaľuje.
+
+Overené 4. 12. 2026 na macOS: build, 14 testov, vykreslenie všetkých záložiek v Chrome a v testovacej inštalácii. Windows neoverené.
+
 ## Stav overenia (0.4.0, 1. 12. 2026, macOS)
 
 | Čo | Výsledok |
