@@ -2,12 +2,12 @@
 
 Pracovný systém firmy alebo jednotlivca v obyčajných súboroch, tzv. second brain. AI asistent si z neho číta, kto ste, čo robíte a ako to chcete mať, takže mu to nemusíte v každom rozhovore vysvetľovať znova.
 
-Beží v aplikácii **Codex** (ChatGPT na počítači) alebo **Claude Code**. Voliteľne ho otvoríte aj v Obsidiane.
+Beží v aplikácii **Codex** (ChatGPT na počítači), **Claude Code** alebo **Google Antigravity**. Voliteľne ho otvoríte aj v Obsidiane.
 
 ## Čo dostanete hneď po inštalácii
 
 - **Oliver, hlavný asistent:** prevedie vás nastavením, pomáha plánovať, vytvára nové postupy a AI zamestnancov.
-- **Nina, copywriterka:** píše a kontroluje texty podľa vašej značky, krátkymi vetami a bez vymyslených faktov. Zavoláte ju `/nina` v Claude Code alebo `@Nina` v Codexe.
+- **Nina, copywriterka:** píše a kontroluje texty podľa vašej značky, krátkymi vetami a bez vymyslených faktov. Zavoláte ju `/nina` v Claude Code a Antigravity alebo `@Nina` v Codexe.
 - **Postup Denný zápis s mapou:** poviete „Zapíš dnešok“ a asistent navrhne krátky zápis, čomu ste sa venovali.
 - **Second Brain ako LLM Wiki:** poviete „Spracuj inbox“ a asistent nové podklady zaradí, doplní im hlavičku a prepojí ich so súvisiacimi súbormi. Na „Skontroluj Second Brain“ nájde chýbajúce hlavičky, nefunkčné odkazy a duplicity a opraví iba schválené.
 - **Profily** o vás a vašej firme, **pracovnú tabuľu** a **denník**, aby ste v novom rozhovore pokračovali tam, kde ste skončili.
@@ -18,11 +18,11 @@ Beží v aplikácii **Codex** (ChatGPT na počítači) alebo **Claude Code**. Vo
 
 | | |
 |---|---|
-| Aplikácia | Codex (aplikácia ChatGPT na počítači) alebo Claude Code (desktopová aplikácia Claude, záložka Code) |
-| Účet | ChatGPT alebo Claude s predplatným, ktoré zahŕňa Codex, resp. Claude Code; overte si to pred workshopom |
+| Aplikácia | Codex (aplikácia ChatGPT na počítači), Claude Code (desktopová aplikácia Claude, záložka Code) alebo Google Antigravity |
+| Účet | ChatGPT, Claude alebo Google s predplatným, ktoré zahŕňa Codex, Claude Code, resp. Antigravity (napríklad Google AI Pro); overte si to pred workshopom |
 | Počítač | macOS alebo Windows |
 
-ChatGPT ani Claude **na webe** nestačia: nevidia priečinok vo vašom počítači, takže doň nevedia nič zapísať.
+ChatGPT, Claude ani Gemini **na webe** či v bežnej aplikácii nestačia: nevidia priečinok vo vašom počítači, takže doň nevedia nič zapísať.
 
 ## Inštalácia
 
@@ -41,7 +41,7 @@ ChatGPT ani Claude **na webe** nestačia: nevidia priečinok vo vašom počíta�
 ### Ručne
 
 1. Stiahnite [company-os.zip](https://github.com/tomasmartincok/company-os/releases/latest/download/company-os.zip) a rozbaľte ho. Vznikne priečinok `Moja firma`; môžete ho premenovať a presunúť. Presúvajte vždy celý priečinok: obsahuje aj skryté priečinky `.claude`, `.agents` a `.codex`, bez ktorých sa asistenti nedajú zavolať.
-2. Otvorte ho ako projekt v Codexe alebo Claude Code a napíšte **„Začnime nastavenie.“**
+2. Otvorte ho ako projekt v Codexe, Claude Code alebo Antigravity a napíšte **„Začnime nastavenie.“**
 
 Ak už máte podklady (popis práce, profil firmy, komunikačný manuál, staršie poznámky), skopírujte ich do priečinka `Inbox`. Asistent ich použije pri nastavení.
 
@@ -63,6 +63,7 @@ Po každej fáze asistent sám ponúkne ďalšiu. Podrobné prompty sú v prieč
 | Claude Code | `/asistent` | `/nina`; ako samostatný subagent `@` a výber `nina (agent)` |
 | Codex v aplikácii ChatGPT | `@Oliver` | `@Nina` |
 | Codex CLI alebo IDE | `$asistent` | `$nina` |
+| Google Antigravity | `/asistent` | `/nina` |
 | hocikde | „Oliver, …“ | „Nina, …“ |
 
 Príkazy sa objavia v **novom rozhovore** otvorenom v tomto priečinku.

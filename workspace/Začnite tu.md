@@ -2,7 +2,7 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-12-04"
+updated: "2026-12-07"
 owner: "neurčený"
 source: "company-os 0.4.0"
 ai-generated: true
@@ -15,7 +15,7 @@ tags: ["guide", "🤖"]
 
 Tento priečinok je váš pracovný systém. AI asistent si z neho číta, kto ste, čo robíte a ako to chcete mať. Vďaka tomu mu to nemusíte v každom rozhovore vysvetľovať znova.
 
-Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGPT na počítači alebo Codex CLI) alebo **Claude Code**. V Codexe pri prvom otvorení potvrďte, že priečinku dôverujete.
+Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGPT na počítači alebo Codex CLI) alebo **Claude Code**, prípadne v **Google Antigravity**. V Codexe pri prvom otvorení potvrďte, že priečinku dôverujete.
 
 ## Tri fázy
 
@@ -27,7 +27,7 @@ Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGP
 
 ### Vyskúšajte, čo už je pripravené (10 minút)
 
-- [ ] **Copywriterka Nina:** napíšte `/nina` (Claude Code) alebo `@Nina` či `$nina` (Codex) a vložte vlastný text, napríklad: „Prepíš tento príspevok ľudsky a skráť ho: …“
+- [ ] **Copywriterka Nina:** napíšte `/nina` (Claude Code, Antigravity) alebo `@Nina` či `$nina` (Codex) a vložte vlastný text, napríklad: „Prepíš tento príspevok ľudsky a skráť ho: …“
 - [ ] **Denný zápis:** napíšte „Zapíš dnešok.“ Asistent navrhne krátky zápis, vy ho potvrdíte a uloží sa do `Denník`.
 - [ ] **Inbox:** vložte do `Inbox` ľubovoľný podklad a napíšte „Spracuj inbox.“ Asistent ho zaradí a prepojí so súvisiacimi súbormi.
 - [ ] Otvorte `AI OS/Manuál.html` dvojklikom a pozrite si mapu postupu „Denný zápis“. V časti Prehľad sú všetky vety, ktoré môžete použiť.
@@ -59,7 +59,7 @@ Podrobné prompty na skopírovanie sú v `AI OS/Ukážky/Pracovný list.md`.
 
 ## Váš AI tím
 
-| Meno | Čo robí | Claude Code | Codex |
+| Meno | Čo robí | Claude Code a Antigravity | Codex |
 |---|---|---|---|
 | Oliver | hlavný asistent: nastavenie, plánovanie, nové postupy a zamestnanci, denný zápis | `/asistent` | `@Oliver` alebo `$asistent` |
 | Nina | copywriterka: píše a kontroluje texty | `/nina` | `@Nina` alebo `$nina` |

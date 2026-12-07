@@ -92,3 +92,15 @@ Izolované prostredie bez používateľských pokynov, agentov a pamäte (Codex 
 Opravené po teste: upozornenia na povolenia v Pracovnom liste a README, Claude Code chráni `.claude/`, prekryv nového zamestnanca s Ninou, menej zápisov na Pracovnú tabuľu.
 
 **Pozor pri ukážke na počítači správcu:** globálne pokyny (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`) a používateľskí agenti s rovnakým menom (napríklad vlastná `nina`) sa v teste miešajú s company-os. Na ukážku použite čistý používateľský účet alebo počítač bez nich.
+
+### Test v Google Antigravity (7. 12. 2026, release 0.6.0, macOS)
+
+Rozbalený balík 0.6.0 otvorený ako nový projekt v Antigravity, model Gemini, jeden fiktívny podklad v `Inbox`.
+
+| Čo | Výsledok |
+|---|---|
+| Menu `/` ponúka `nina` z `.agents/skills` | PASS, aj s popisom z adaptéra |
+| „Spracuj inbox.“ bez príkazu | PASS, agent sám načítal `spracovanie-inboxu` |
+| Rozhodovací krok „Rozhodnete vy“ | PASS, pri nejasnom zaradení navrhol 3 miesta a nič nezapísal |
+| Zápis po rozhodnutí, `/asistent`, inštalácia agentom | neoverené |
+| Windows, limity Google AI Pro | neoverené |
