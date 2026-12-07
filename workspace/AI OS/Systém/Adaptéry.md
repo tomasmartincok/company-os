@@ -2,7 +2,7 @@
 type: "guide"
 status: "active"
 created: "2026-11-30"
-updated: "2026-12-04"
+updated: "2026-12-07"
 owner: "neurčený"
 source: "company-os 0.4.0"
 ai-generated: true
@@ -23,6 +23,7 @@ Zamestnanec je definovaný na jedinom mieste: `AI OS/Tím/<id>/SKILL.md`. Aby ho
 | Claude Code, ako subagent | `@` a výber `<id> (agent)`, alebo `@agent-<id>` a zadanie | `.claude/agents/<id>.md` |
 | Codex v aplikácii ChatGPT | `@` a výber zamestnanca podľa mena | `.agents/skills/<id>/SKILL.md` a `agents/openai.yaml` |
 | Codex CLI a IDE | `$<id>` alebo `/skills` | `.agents/skills/<id>/SKILL.md` |
+| Google Antigravity | `/<id>` a zadanie | `.agents/skills/<id>/SKILL.md`; ten istý adaptér ako pre Codex |
 | Codex, ako subagent | „Spusti subagenta `<id>` a daj mu …“ | `.codex/agents/<id>.toml`; priečinok musí byť v Codexe označený ako dôveryhodný |
 | Každá aplikácia | oslovenie menom: „Copywriter, skontroluj…“ | žiadny; funguje cez tabuľku Tím v `AGENTS.md` |
 

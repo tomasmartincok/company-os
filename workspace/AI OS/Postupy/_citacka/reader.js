@@ -260,7 +260,7 @@
         el('h2', { text: 'Ako zavolať zamestnanca' }),
         el('p', { class: 'muted', text: 'Znak pred menom závisí od aplikácie a od toho, či má zamestnanec pracovať s vami, alebo samostatne.' }),
         el('div', { class: 'sym-list' }, [
-          row('/', 'Claude Code', '/' + s.id, 'Zamestnanec pracuje s vami priamo v tomto rozhovore.'),
+          row('/', 'Claude Code a Antigravity', '/' + s.id, 'Zamestnanec pracuje s vami priamo v tomto rozhovore.'),
           row('$', 'Codex', '$' + s.id, 'To isté v Codexe. Codex používa dolár namiesto lomky.'),
           row('@', 'Codex v ChatGPT', '@' + s.name, 'Napíšete @ a zamestnanca vyberiete z ponuky podľa mena. Výsledok je rovnaký ako pri $.'),
           row('@agent', 'Claude Code', '@agent-' + s.id, 'Pošlete ho pracovať samostatne ako subagenta. Úlohu urobí bokom a vráti hotový výsledok. Iba zamestnanci, ktorí to majú povolené.', true)
