@@ -4,8 +4,8 @@ process:
   id: system-tvorba-postupu
   title: Vytvorenie pracovného postupu
   category: Nastavenie systému
-  version: "1.2"
-  updated: "2026-12-04"
+  version: "1.3"
+  updated: "2026-12-25"
   owner: Používateľ
   say: Chcem si popísať postup pre …
   trigger: Používateľ chce opísať opakovanú úlohu pre zamestnanca alebo upraviť existujúci postup.
@@ -88,7 +88,7 @@ nodes:
     owner: Asistent
     detail: >-
       Do profilu zamestnanca doplniť odkaz na model postupu. Aktualizovať Pracovnú
-      tabuľu a Denník.
+      tabuľu a ponúknuť denný zápis podľa postupu denny-zapis.
     evidence:
       - Profil zamestnanca odkazuje na postup
     branches:

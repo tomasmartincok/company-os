@@ -22,7 +22,7 @@ Beží v aplikácii **Codex** (ChatGPT na počítači), **Claude Code** alebo **
 | Účet | ChatGPT, Claude alebo Google s predplatným, ktoré zahŕňa Codex, Claude Code, resp. Antigravity (napríklad Google AI Pro); overte si to pred workshopom |
 | Počítač | macOS alebo Windows |
 
-ChatGPT, Claude ani Gemini **na webe** či v bežnej aplikácii nestačia: nevidia priečinok vo vašom počítači, takže doň nevedia nič zapísať.
+ChatGPT, Claude ani Gemini **v prehliadači** či v bežnom chate nestačia: nevidia priečinok vo vašom počítači, takže doň nevedia nič zapísať. Potrebujete Codex, záložku Code v aplikácii Claude alebo Antigravity.
 
 ## Inštalácia
 
@@ -33,10 +33,10 @@ ChatGPT, Claude ani Gemini **na webe** či v bežnej aplikácii nestačia: nevid
 3. Napíšte:
 
    ```text
-   Nainštaluj mi company-os do tohto priečinka podľa INSTALL.md v https://github.com/tomasmartincok/company-os
+   Nainštaluj mi company-os do tohto priečinka. Stiahni súbor https://raw.githubusercontent.com/tomasmartincok/company-os/main/INSTALL.md, prečítaj ho celý a postupuj presne podľa neho.
    ```
 
-4. Agent stiahne systém, overí ho a rovno pokračuje nastavením. Aplikácia sa vás opýta na povolenie stiahnuť súbor a zapisovať. Codex sa navyše osobitne pýta na zápis do skrytých priečinkov `.agents` a `.codex`. Povoľte to, bez nich sa zamestnanci nebudú dať zavolať.
+4. Agent napíše, do ktorého priečinka inštaluje. Skontrolujte, že je to ten váš. Potom stiahne systém, overí ho a rovno pokračuje nastavením. Aplikácia sa vás opýta na povolenie stiahnuť súbor a zapisovať. Codex sa navyše osobitne pýta na zápis do skrytých priečinkov `.agents` a `.codex`. Povoľte to, bez nich sa zamestnanci nebudú dať zavolať.
 
 ### Ručne
 
@@ -73,8 +73,10 @@ Príkazy sa objavia v **novom rozhovore** otvorenom v tomto priečinku.
 | Problém | Riešenie |
 |---|---|
 | Agent hovorí, že nemá prístup k súborom | ste v ChatGPT alebo Claude na webe. Otvorte priečinok v Codexe alebo Claude Code. |
+| Po inštalácii je váš priečinok prázdny | rozhovor nebol otvorený vo vašom priečinku a systém sa nainštaloval inde. Opýtajte sa agenta: „Do ktorého priečinka si inštaloval?“ Potom otvorte ako projekt svoj priečinok a inštalačnú vetu vložte znova. |
+| V novom rozhovore asistent o vás nič nevie alebo nepozná Olivera | rozhovor nie je otvorený vo vašom priečinku. Opýtajte sa: „V akom priečinku pracuješ?“ Ak to nie je ten váš, vyberte ho v aplikácii a otvorte nový rozhovor. |
 | Nový zamestnanec sa nedá zavolať príkazom | pri jeho vytváraní ste nepovolili zápis do `.claude`, `.agents` alebo `.codex`. Napíšte „Skontroluj tím“ a povolenie potvrďte. |
-| `/nina` alebo `@Nina` sa neobjaví | otvorte nový rozhovor v koreni priečinka (tam, kde je `AGENTS.md`). Ak to nepomôže, reštartujte aplikáciu a napíšte „Skontroluj tím“. |
+| `/nina` alebo `@Nina` sa neobjaví | otvorte nový rozhovor v koreni priečinka (tam, kde je `AGENTS.md`). Ak to nepomôže, reštartujte aplikáciu a napíšte „Skontroluj tím“. Oslovenie menom („Nina, …“) funguje vždy. |
 | Codex hlási `unknown agent_type` | priečinku nie je udelená dôvera. Pri otvorení potvrďte, že mu dôverujete. |
 | V priečinku chýba `.agents` alebo `.codex` po inštalácii v Codexe | nepotvrdili ste povolenie zápisu do skrytých priečinkov. Napíšte agentovi: „Dokonči kopírovanie .agents a .codex podľa INSTALL.md.“ a povolenie potvrďte. |
 | Po presune chýbajú asistenti | presunuli ste priečinok bez skrytých priečinkov `.claude`, `.agents`, `.codex`. Presuňte celý priečinok. |

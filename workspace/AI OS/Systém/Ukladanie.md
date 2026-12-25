@@ -2,9 +2,9 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-25"
 owner: "neurčený"
-source: "company-os 0.4.0"
+source: "company-os 0.6.2"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -30,7 +30,7 @@ tags: ["guide", "🤖"]
 
 ## Denník
 
-Po pracovnom výsledku pridaj do `Denník/RRRR-MM-DD.md` krátky blok: čo sa urobilo (s odkazom), čo sa rozhodlo, čo je ďalší krok. Staršie bloky nemeň. Ak súbor neexistuje, vytvor ho s hlavičkou typu `daily`.
+Do `Denník/RRRR-MM-DD.md` zapisuj iba podľa postupu `denny-zapis`: keď o to používateľ požiada alebo keď zápis na konci práce ponúkneš a on ho potvrdí. Blok je krátky: čo sa urobilo (s odkazom), čo sa rozhodlo, čo je ďalší krok. Staršie bloky nemeň. Ak súbor neexistuje, vytvor ho s hlavičkou typu `daily`.
 
 ## Pracovná tabuľa
 

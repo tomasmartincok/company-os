@@ -4,8 +4,8 @@ process:
   id: system-tvorba-zamestnanca
   title: Vytvorenie AI zamestnanca
   category: Nastavenie systému
-  version: "1.5"
-  updated: "2026-12-04"
+  version: "1.6"
+  updated: "2026-12-25"
   owner: Používateľ
   say: Chcem si vytvoriť AI zamestnanca pre …
   trigger: Používateľ chce AI zamestnanca pre konkrétnu oblasť alebo opakovanú úlohu.
@@ -174,7 +174,8 @@ nodes:
     title: Zapísať stav
     owner: Asistent
     detail: >-
-      Aktualizovať Pracovnú tabuľu a Denník. Ak zavolanie nefungovalo, nechať na
+      Aktualizovať Pracovnú tabuľu a ponúknuť denný zápis podľa postupu
+      denny-zapis. Ak zavolanie nefungovalo, nechať na
       tabuli úlohu s tým, čo chýba.
     branches:
       - label: Hotovo

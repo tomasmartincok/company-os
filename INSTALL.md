@@ -20,9 +20,12 @@ Cieľ je **aktuálny pracovný priečinok projektu**, v ktorom je rozhovor otvor
 | Stav aktuálneho priečinka | Čo urobíš |
 |---|---|
 | prázdny (nevadí iba `.DS_Store`) | inštaluj sem |
-| už obsahuje company-os (`AGENTS.md` a `AI OS/Tím/asistent/SKILL.md`) | nič neinštaluj, pokračuj krokom 6 |
+| už obsahuje company-os (`AGENTS.md` a `AI OS/Tím/asistent/SKILL.md`) | nič neprepisuj. Over ho podľa kroku 5. Ak niečo chýba (napríklad `.agents` alebo `.codex`), doplň zo ZIPu podľa kroku 4 iba chýbajúce súbory. Potom pokračuj krokom 6. |
+| priečinok, ktorý rozhovoru pridelila aplikácia sama, nie používateľ (napríklad `Documents/Codex/<dátum>/…` pri rozhovore bez projektu) | neinštaluj sem. Povedz používateľovi úplnú cestu a vysvetli, že rozhovor nie je otvorený v jeho priečinku. Nech svoj priečinok otvorí v aplikácii ako projekt a vloží tam rovnakú vetu znova. |
 | obsahuje iné súbory | nerozbaľuj sem. Navrhni, že vytvoríš podpriečinok `Moja firma` a nainštaluješ doň; potom bude treba otvoriť ako projekt práve ten. Ak sú v aktuálnom priečinku podklady používateľa, po inštalácii ich podľa kroku 3 skopíruješ do Inboxu. |
 | domovský priečinok, Plocha, Dokumenty alebo koreň disku | nerozbaľuj sem. Navrhni podpriečinok `Moja firma` ako v predchádzajúcom riadku. |
+
+Skôr než začneš sťahovať, napíš používateľovi úplnú cestu cieľa: „Inštalujem do: <úplná cesta>.“ Uveď ju v tej istej správe ako otázku z kroku 3, aby ju videl skôr, než odpovie. Ak povie, že to nie je jeho priečinok, zastav sa a postupuj podľa posledného riadku tabuľky.
 
 ## 3. Podklady používateľa
 
@@ -53,7 +56,7 @@ V cieli musia byť: `AGENTS.md`, `CLAUDE.md`, `Začnite tu.md`, `O mne.md`, `Pre
 
 ## 6. Pokračuj nastavením
 
-**Ak je cieľ aktuálny priečinok projektu:** povedz používateľovi jednou vetou, že inštalácia je hotová. Potom prečítaj `AGENTS.md` a `AI OS/Tím/asistent/SKILL.md` v cieli a od tejto chvíle pracuj ako hlavný asistent Oliver: ponúkni nastavenie podľa `AI OS/Postupy/system-nastavenie/model.yaml` („Môžeme začať nastavenie?“). Nastavenie prebehne v tomto rozhovore.
+**Ak je cieľ aktuálny priečinok projektu:** povedz používateľovi jednou vetou, že inštalácia je hotová, a zopakuj úplnú cestu priečinka. Potom prečítaj `AGENTS.md` a `AI OS/Tím/asistent/SKILL.md` v cieli a od tejto chvíle pracuj ako hlavný asistent Oliver: ponúkni nastavenie podľa `AI OS/Postupy/system-nastavenie/model.yaml` („Môžeme začať nastavenie?“). Nastavenie prebehne v tomto rozhovore.
 
 **Ak je cieľ podpriečinok:** povedz používateľovi, kde je, a nech v aplikácii otvorí **nový rozhovor s týmto priečinkom ako projektom** a napíše „Začnime nastavenie.“
 
@@ -61,7 +64,8 @@ V oboch prípadoch pripomeň:
 
 1. V Codexe pri otázke potvrdiť, že priečinku dôveruje. Bez toho nepôjdu subagenti.
 2. Príkazy `/asistent`, `/nina` (Claude Code) a `@Oliver`, `@Nina` (Codex) sa objavia až v **novom rozhovore** otvorenom v tomto priečinku. Vyskúšajú ich po nastavení.
-3. Ďalej ho vedie súbor `Začnite tu.md`.
+3. Každý ďalší rozhovor otvára v tomto priečinku. Inak asistent nepozná jeho údaje ani tím.
+4. Ďalej ho vedie súbor `Začnite tu.md`.
 
 **Netvrď, že volanie asistentov funguje, kým to používateľ v novom rozhovore nevyskúšal.** Za dôkaz nestačí, že súbory existujú.
 

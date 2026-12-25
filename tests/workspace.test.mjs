@@ -93,6 +93,20 @@ test('paths the browser loads are ASCII and AGENTS.md carries no setup instructi
   assert.doesNotMatch(agents, /Node|Git\b|checksum|hash|manifest|inštaláci/iu);
 });
 
+test('every shipped file carries the version from VERSION', async () => {
+  const version = (await fs.readFile(path.resolve(root, '..', 'VERSION'), 'utf8')).trim();
+  assert.match(version, /^\d+\.\d+\.\d+$/);
+  assert.equal((await build({check: true})).version, version);
+  let stamped = 0;
+  for (const name of (await walk(root)).filter(f => f.endsWith('.md') || f.includes('/_tim/'))) {
+    for (const [, found] of (await fs.readFile(path.join(root, name), 'utf8')).matchAll(/source: "company-os ([^"]*)"/g)) {
+      assert.equal(found, version, name);
+      stamped += 1;
+    }
+  }
+  assert.ok(stamped > 0);
+});
+
 test('zip marks names as UTF-8', () => {
   const bytes = zip([{name: 'Moja firma/Začnite tu.md', data: Buffer.from('x')}]);
   assert.equal(bytes.readUInt16LE(6) & 0x0800, 0x0800);
