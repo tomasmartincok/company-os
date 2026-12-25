@@ -134,6 +134,20 @@ export async function checkTeam({write = false} = {}) {
   return ids;
 }
 
+/* Verzia balíka má jediný zdroj: súbor VERSION v koreni repozitára. Dodané súbory ju nesú v poli source. */
+const STAMP = /^(\s*source: )"company-os [^"\n]*"$/gm;
+export async function checkVersion({write = false} = {}) {
+  const version = (await fs.readFile(path.join(repo, 'VERSION'), 'utf8')).trim();
+  if (!/^\d+\.\d+\.\d+$/.test(version)) fail(`VERSION: neplatná verzia „${version}“.`);
+  for (const f of (await tree(root)).filter(f => f.name.endsWith('.md'))) {
+    const text = f.data.toString('utf8'), stamped = text.replace(STAMP, `$1"company-os ${version}"`);
+    if (stamped === text) continue;
+    if (write) await fs.writeFile(path.join(root, ...f.name.split('/')), stamped);
+    else fail(`${f.name}: pole source nesie inú verziu než VERSION (${version}). Spusti build.`);
+  }
+  return version;
+}
+
 const ADAPTER_DIRS = ['.claude', '.agents', '.codex'];
 
 export async function checkAdapters({write = false} = {}) {
@@ -186,18 +200,19 @@ export function zip(files) {
 }
 
 export async function build({check = false, pack = true} = {}) {
+  const version = await checkVersion({write: !check});
   const ids = await checkModels({write: !check});
   const adapters = await checkAdapters({write: !check});
   const teamIds = await checkTeam({write: !check});
   const files = (await tree(root)).map(f => ({name: `${TOP}/${f.name}`, data: f.data}));
   const keys = new Set();
   for (const f of files) { const k = f.name.toLowerCase(); if (keys.has(k)) fail(`Kolízia názvov: ${f.name}`); keys.add(k); }
-  if (check || !pack) return {status: 'PASS', processes: ids, team: teamIds, adapters, files: files.length, writes: check ? 0 : undefined};
+  if (check || !pack) return {status: 'PASS', version, processes: ids, team: teamIds, adapters, files: files.length, writes: check ? 0 : undefined};
   const out = path.join(repo, 'outputs', 'company-os.zip');
   await fs.mkdir(path.dirname(out), {recursive: true});
   const bytes = zip(files);
   await fs.writeFile(out, bytes);
-  return {status: 'PASS', processes: ids, team: teamIds, adapters, files: files.length, output: out, bytes: bytes.length};
+  return {status: 'PASS', version, processes: ids, team: teamIds, adapters, files: files.length, output: out, bytes: bytes.length};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

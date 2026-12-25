@@ -2,9 +2,9 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-12-01"
+updated: "2026-12-25"
 owner: "neurčený"
-source: "company-os 0.4.0"
+source: "company-os 0.6.2"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -22,12 +22,12 @@ Workshop má tri fázy: nastavenie, popis postupu a vlastný AI zamestnanec. Pro
 Vytvorte prázdny priečinok, napríklad `Dokumenty/Moja firma`, otvorte ho ako projekt v Codexe alebo Claude Code a napíšte:
 
 ```text
-Nainštaluj mi company-os do tohto priečinka podľa INSTALL.md v https://github.com/tomasmartincok/company-os
+Nainštaluj mi company-os do tohto priečinka. Stiahni súbor https://raw.githubusercontent.com/tomasmartincok/company-os/main/INSTALL.md, prečítaj ho celý a postupuj presne podľa neho.
 ```
 
 **Povolenia:** aplikácia sa opýta, či smie sťahovať a zapisovať. Codex sa navyše osobitne pýta na skryté priečinky `.agents` a `.codex`. Všetko povoľte; bez skrytých priečinkov sa zamestnanci nedajú zavolať príkazom.
 
-**Overte:** v priečinku je `Začnite tu.md`, `AGENTS.md` a priečinok `AI OS`. Ak agent hlási problém, ZIP stiahnite a rozbaľte ručne podľa README na GitHube.
+**Overte:** agent napísal cestu k vášmu priečinku a v ňom je `Začnite tu.md`, `AGENTS.md` a priečinok `AI OS`. Ak je váš priečinok prázdny, rozhovor nebol otvorený v ňom; otvorte ho ako projekt a vetu vložte znova. Ak agent hlási problém, ZIP stiahnite a rozbaľte ručne podľa README na GitHube.
 
 ## Fáza 1: Nastavenie
 
@@ -46,6 +46,8 @@ Otvorte nový rozhovor v tom istom priečinku.
 ```text
 Čo o mne a mojej firme vieš?
 ```
+
+Ak nevie nič, rozhovor nie je otvorený vo vašom priečinku. Vyberte ho v aplikácii a skúste to znova.
 
 ### 3. Vyskúšajte Ninu a denný zápis
 

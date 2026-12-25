@@ -6,11 +6,14 @@
 |---|---|
 | `INSTALL.md` | jediný postup inštalácie pre AI agenta, ktorý dostane odkaz na repozitár |
 | `workspace/` | pracovný priestor, ktorý dostane účastník. Obyčajné súbory, upravujú sa priamo. Obsahuje aj skryté `.claude/`, `.agents/` a `.codex/` s adaptérmi Olivera a Niny. |
-| `scripts/build-workspace.mjs` | overí modely postupov a AI zamestnancov, obnoví `model.js` a adaptéry a zostaví `outputs/company-os.zip` |
+| `VERSION` | jediný zdroj čísla verzie. Build ho zapíše do poľa `source` v hlavičkách dodaných súborov; `--check` stráži zhodu. |
+| `scripts/build-workspace.mjs` | overí modely postupov a AI zamestnancov, zapíše verziu, obnoví `model.js` a adaptéry a zostaví `outputs/company-os.zip` |
 | `tests/workspace.test.mjs` | kontrola workspace: modely, odkazy, hlavičky, tím a adaptéry |
 | `legacy/` | archív verzie 0.2, prototypu a pôvodnej špecifikácie; nepoužíva sa a netestuje |
 
 ## Vydanie
+
+Najprv zvýšte číslo v súbore `VERSION`. Potom:
 
 ```sh
 node scripts/build-workspace.mjs
@@ -40,6 +43,16 @@ Pribalené knižnice: js-yaml 4.1.0 (MIT) a Mermaid 11.12.0 (MIT), licencie v `_
 | Postup Denný zápis | `workspace/AI OS/Postupy/denny-zapis/model.yaml` | jednoduchá mapa s rozhodnutím človeka; vzor pre fázu 2 |
 | Postup Spracovanie inboxu | `workspace/AI OS/Postupy/spracovanie-inboxu/model.yaml` | zaradenie, metadáta a prepojenie nových podkladov (LLM Wiki) |
 | Postup Kontrola Second Brainu | `workspace/AI OS/Postupy/kontrola-second-brainu/model.yaml` | lint: hlavičky, odkazy, duplicity, protichodné údaje; opravy po súhlase |
+
+## Opravy z review (0.6.2)
+
+- `INSTALL.md`: agent pred sťahovaním napíše úplnú cestu cieľa a na konci ju zopakuje. Do priečinka, ktorý rozhovoru pridelila aplikácia sama (napríklad `Documents/Codex/<dátum>/…`), neinštaluje. Dôvod: na workshope skončila inštalácia mimo priečinka účastníka. Existujúcu inštaláciu iba overí a doplní chýbajúce súbory, nič neprepisuje.
+- Inštalačná veta odkazuje na surový súbor `INSTALL.md` a žiada prečítať ho celý. Načítanie stránky repozitára cez webový nástroj vracalo skrátenú parafrázu bez adresy ZIPu.
+- Denník má jedno pravidlo: zapisuje sa podľa postupu `denny-zapis`, na požiadanie alebo po prijatej ponuke, vždy po potvrdení. Zosúladené v `AGENTS.md`, `AI OS/Systém/Ukladanie.md` a v postupoch Tvorba postupu (1.3) a Tvorba zamestnanca (1.6). Na začiatku rozhovoru asistent číta aj najnovší denný zápis.
+- README, Začnite tu a Pracovný list: ako spoznať rozhovor otvorený mimo priečinka a čo s tým.
+- Verzia: súbor `VERSION` a pole `source` v hlavičkách (predtým všade 0.4.0).
+
+Overené 25. 12. 2026 na macOS: build, `--check` a testy. Správanie agenta podľa nového `INSTALL.md` v aplikáciách neoverené.
 
 ## LLM Wiki a vety (0.6.0)
 

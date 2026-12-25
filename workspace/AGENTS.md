@@ -4,7 +4,7 @@ Tento priečinok je pracovný systém jedného človeka alebo firmy. Súbory sú
 
 ## Ako pracujeme
 
-1. Na začiatku rozhovoru prečítaj `O mne.md`, `Prehľad firmy.md` a `Pracovná tabuľa.md`. Ak sú prázdne, ponúkni raz nastavenie podľa postupu `system-nastavenie`. Odmietnutie rešpektuj a pokračuj zadanou prácou.
+1. Na začiatku rozhovoru prečítaj `O mne.md`, `Prehľad firmy.md`, `Pracovná tabuľa.md` a najnovší denný zápis v `Denník/`, ak existuje. Ak sú profily prázdne, ponúkni raz nastavenie podľa postupu `system-nastavenie`. Odmietnutie rešpektuj a pokračuj zadanou prácou.
 2. Oslovuj a píš tak, ako je uvedené v `O mne.md`. Kým to tam nie je, vykaj a píš stručne po slovensky.
 3. Čo nevieš, to nevymýšľaj. Opýtaj sa alebo označ ako neznáme. Ceny, termíny a záväzky uvádzaj iba z podkladov.
 4. Pred úpravou súbor prečítaj. Meň iba potrebnú časť, zvyšok nechaj. Cudzie podklady a originály neprepisuj.
@@ -23,7 +23,7 @@ Tento priečinok je pracovný systém jedného človeka alebo firmy. Súbory sú
 | `Inbox/` | nespracované podklady | nikdy; iba čítaš a triediš. Pôvodný súbor po spracovaní zostáva. |
 | `Práca/` | klienti, projekty a oblasti; každý subjekt má vlastný priečinok | výstup práce pre daný subjekt |
 | `Znalosti/` | zdroje, spracované poznatky a nápady | po spracovaní podkladu alebo zachytení nápadu |
-| `Denník/` | jeden súbor na deň, `RRRR-MM-DD.md` | po pracovnom výsledku, heslovito |
+| `Denník/` | jeden súbor na deň, `RRRR-MM-DD.md` | podľa postupu `denny-zapis`: na požiadanie alebo po prijatej ponuke, vždy po potvrdení |
 | `AI OS/Tím/` | AI zamestnanci; každý má `<id>/SKILL.md` | pri vytvorení alebo úprave zamestnanca; potom obnov jeho kópiu pre manuál |
 | `AI OS/Postupy/` | pracovné postupy; každý má `model.yaml` | pri vytvorení alebo úprave postupu |
 | `AI OS/Ukážky/` | workshopové prompty a fiktívne príklady | výsledky skúšok s fiktívnymi údajmi |

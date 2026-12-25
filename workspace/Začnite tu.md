@@ -2,9 +2,9 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-12-07"
+updated: "2026-12-25"
 owner: "neurčený"
-source: "company-os 0.4.0"
+source: "company-os 0.6.2"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -23,7 +23,7 @@ Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGP
 
 - [ ] Ak máte podklady (popis práce, profil firmy, komunikačný manuál), vložte ich do priečinka `Inbox`.
 - [ ] Napíšte: **„Začnime nastavenie.“** Asistent Oliver sa vás opýta na vás a vašu prácu a odpovede uloží.
-- [ ] Otvorte **nový rozhovor** a opýtajte sa: „Čo o mne a mojej firme vieš?“ Odpovie z uložených súborov.
+- [ ] Otvorte **nový rozhovor v tomto priečinku** a opýtajte sa: „Čo o mne a mojej firme vieš?“ Odpovie z uložených súborov. Ak nevie nič, rozhovor nie je otvorený vo vašom priečinku; vyberte ho v aplikácii a skúste to znova.
 
 ### Vyskúšajte, čo už je pripravené (10 minút)
 
