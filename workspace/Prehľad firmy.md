@@ -4,7 +4,7 @@ status: "draft"
 created: "2026-11-23"
 updated: "2026-11-23"
 owner: "neurčený"
-source: "company-os 0.9.0"
+source: "company-os 0.10.0"
 ai-generated: true
 tags: ["company", "🤖"]
 ---

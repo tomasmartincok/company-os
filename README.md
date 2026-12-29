@@ -4,9 +4,33 @@ Pracovný systém firmy alebo jednotlivca v obyčajných súboroch, tzv. second 
 
 Beží v aplikácii **Codex** (ChatGPT na počítači), **Claude Code** alebo **Google Antigravity**. Voliteľne ho otvoríte aj v Obsidiane.
 
-## Čo sa mení vo verzii 0.9.0
+## Company OS 0.10.0 pre marketing
 
-**Už používate 0.6.0, 0.6.1, 0.6.2, 0.7.0, 0.7.1 alebo 0.8.0?** Otvorte [návod na aktualizáciu](UPDATE.md). Najprv uvidíte zoznam zmien. Po súhlase vznikne záloha a nová pracovná kópia. Pôvodný priečinok zostane zachovaný.
+Chcete získať viac dopytov cez Facebook, ale neviete, o čom písať? **Timea** navrhne témy, rozloží ich v čase a pred zverejnením skontroluje hotové príspevky. **Nina** pripraví texty podľa komunikačného manuálu vašej značky. Ak ho ešte nemáte, pomôže vám vytvoriť prvý profil.
+
+[Stiahnuť Company OS](https://github.com/tomasmartincok/company-os/releases/latest/download/company-os.zip) · [Prvá inštalácia](#inštalácia) · [Aktualizácia z 0.9.0 a starších podporovaných verzií](UPDATE.md)
+
+### Vyskúšajte si to v jednom rozhovore
+
+> Timea, chcem cez Facebook získať dopyty. Navrhni tri témy na budúci týždeň podľa nášho manuálu. Pri každej vysvetli, prečo by mohla zákazníka zaujať.
+
+Vyberte si tému a pokračujte napríklad takto.
+
+> Schvaľujem druhú tému. Nina, priprav krátky príspevok na Facebook. Na záver vyzvi čitateľa, aby nám napísal správu.
+
+V rozbalenom `AI OS/Manuál.html` v časti **Postupy → Marketing** nájdete 18 zručností a samostatný postup na vyhodnotenie obsahu. Z exportu alebo snímky štatistík vám Timea pomôže zistiť, čo sa oplatí zopakovať.
+
+- **Timea** vedie stratégiu, prieskum, plán tém, zadania pre tím a grafiku, kontrolu pred zverejnením a vyhodnotenie.
+- **Nina** pripravuje manuál, príspevky, texty z fotiek a článkov, verzie pre siete, úpravy textov, blog, newsletter, web, texty pre Google Ads a odpovede zákazníkom. Má aj 36 šablón.
+- Začnite s rýchlym profilom značky. Postupne ho môžete rozšíriť na štandardný a kompletný manuál. Pri viacerých značkách si každá zachová vlastný hlas, pravidlá a históriu.
+
+**Publikujete ručne.** Účty nemusíte prepájať. Balík nevykonáva externé operácie, nespúšťa reklamy a negeneruje obrázky. Pri chýbajúcom prístupe k webu, obrázku alebo štatistikám asistent pomenuje obmedzenie.
+
+[Prehľad marketingových postupov](workspace/AI%20OS/Systém/Marketingové%20postupy.md) · [Pravidlá práce so značkami](workspace/AI%20OS/Systém/Marketing.md)
+
+## Čo priniesla verzia 0.9.0
+
+**Už používate 0.6.0, 0.6.1, 0.6.2, 0.7.0, 0.7.1, 0.8.0 alebo 0.9.0?** Otvorte [návod na aktualizáciu](UPDATE.md). Najprv uvidíte zoznam zmien. Po súhlase vznikne záloha a nová pracovná kópia. Pôvodný priečinok zostane zachovaný.
 
 V offline manuáli pribudli **Mapa firmy** a **Automatizácia**. Na vyskúšanie otvorte rozbalený súbor `AI OS/Manuál.html` a zvoľte ukážkovú firmu. Je oddelená od vašich údajov.
 
@@ -51,10 +75,11 @@ Tieto úlohy spúšťate v rozhovore nad súbormi, ku ktorým má asistent prís
 
 - **Oliver, hlavný asistent:** prevedie vás nastavením, pomáha plánovať, vytvára nové postupy a AI zamestnancov.
 - **Nina, copywriterka:** píše a kontroluje texty podľa vašej značky, krátkymi vetami a bez vymyslených faktov. Zavoláte ju `/nina` v Claude Code a Antigravity alebo `@Nina` v Codexe.
+- **Timea, marketing.** Navrhne, na čo sa zamerať, pripraví plán a vyhodnotí výsledky z dodaných údajov.
 - **Postup Denný zápis s mapou:** poviete „Zapíš dnešok“ a asistent navrhne krátky zápis, čomu ste sa venovali.
 - **Second Brain ako LLM Wiki:** poviete „Spracuj inbox“ a asistent nové podklady zaradí, doplní im hlavičku a prepojí ich so súvisiacimi súbormi. Na „Skontroluj Second Brain“ nájde chýbajúce hlavičky, nefunkčné odkazy a duplicity a opraví iba schválené.
 - **Profily** o vás a vašej firme, **pracovnú tabuľu** a **denník**, aby ste v novom rozhovore pokračovali tam, kde ste skončili.
-- **Manuál** v prehliadači so záložkami Prehľad, AI tím a Postupy: štruktúra tímu, ako koho zavolať a postupy v kategóriách, každý s textom aj mapou.
+- **Manuál** v prehliadači so záložkami Prehľad, AI tím, Postupy, Mapa firmy a Automatizácia: štruktúra tímu, ako koho zavolať a postupy v kategóriách, každý s textom aj mapou.
 - **Pravidlá pre AI** v jednom čitateľnom súbore `AGENTS.md`, ktorý si môžete upraviť.
 
 ## Čo potrebujete
@@ -101,13 +126,13 @@ Po každej fáze asistent sám ponúkne ďalšiu. Podrobné prompty sú v prieč
 
 ## Ako zavoláte AI zamestnanca
 
-| Aplikácia | Oliver | Nina |
-|---|---|---|
-| Claude Code | `/asistent` | `/nina`; ako samostatný subagent `@` a výber `nina (agent)` |
-| Codex v aplikácii ChatGPT | `@Oliver` | `@Nina` |
-| Codex CLI alebo IDE | `$asistent` | `$nina` |
-| Google Antigravity | `/asistent` | `/nina` |
-| hocikde | „Oliver, …“ | „Nina, …“ |
+| Aplikácia | Oliver | Nina | Timea |
+|---|---|---|---|
+| Claude Code | `/asistent` | `/nina`; ako samostatný subagent `@` a výber `nina (agent)` | `/timea` |
+| Codex v aplikácii ChatGPT | `@Oliver` | `@Nina` | `@Timea` |
+| Codex CLI alebo IDE | `$asistent` | `$nina` | `$timea` |
+| Google Antigravity | `/asistent` | `/nina` | `/timea` |
+| hocikde | „Oliver, …“ | „Nina, …“ | „Timea, …“ |
 
 Príkazy sa objavia v **novom rozhovore** otvorenom v tomto priečinku.
 

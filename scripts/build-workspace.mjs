@@ -207,6 +207,14 @@ export async function build({check = false, pack = true} = {}) {
   const adapters = await checkAdapters({write: !check});
   const teamIds = await checkTeam({write: !check});
   const files = (await tree(root)).map(f => ({name: `${TOP}/${f.name}`, data: f.data}));
+  // Never package a user's brand manual, imported material, project or daily note.
+  if (pack && !check) {
+    for (const f of files) {
+      const key = f.name.slice(TOP.length + 1);
+      if (/^(Znalosti|Práca|Denník|Inbox)\/(?!README\.md$)/u.test(key))
+        fail('Distribučný balík obsahuje pracovné údaje mimo základných prehľadov.');
+    }
+  }
   const keys = new Set();
   for (const f of files) { const k = f.name.toLowerCase(); if (keys.has(k)) fail(`Kolízia názvov: ${f.name}`); keys.add(k); }
   if (check || !pack) return {status: 'PASS', version, processes: ids, team: teamIds, adapters, files: files.length, writes: check ? 0 : undefined};

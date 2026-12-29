@@ -130,7 +130,8 @@ a.org-card:hover { border-color: var(--coral); color: var(--ink); }
 .person-hero h1 { margin: 0 0 .2rem; font-size: 2rem; }
 .two-col { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2rem; align-items: start; }
 @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
-.profile { max-width: 70ch; }
+.profile { max-width: 70ch; min-width: 0; }
+.profile code { white-space: normal; overflow-wrap: anywhere; }
 .profile h2 { margin: 2rem 0 .5rem; font-size: 1.2rem; }
 .profile h2:first-child { margin-top: 0; }
 .profile h3 { margin: 1.4rem 0 .4rem; font-size: 1.02rem; }
@@ -219,3 +220,9 @@ ul.notes { margin: 0; padding-left: 1.1rem; max-width: 78ch; }
 .company-source button { font:inherit; font-weight:600; color:var(--ink); background:var(--panel); border:1px solid var(--line); padding:.5rem .85rem; border-radius:6px; cursor:pointer; }
 .company-source button:hover { border-color:var(--coral); }
 @media (max-width:640px) { #karty { width:100%; gap:0; } #karty a {padding:0 .55rem; font-size:.875rem;} .bar {padding-top:.75rem;} }
+
+.ad-check { margin-block: 1rem; }
+.ad-check summary { font-weight: 700; cursor: pointer; }
+.ad-check label { display: block; margin-top: .75rem; }
+.ad-check textarea { display: block; width: 100%; padding: .6rem; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: 6px; resize: vertical; }
+.ad-check .ad-long { color: var(--err); font-weight: bold; }

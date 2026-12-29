@@ -4,7 +4,7 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.9.0"
+source: "company-os 0.10.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -23,6 +23,10 @@ Obidva varianty používajú rovnaký formát. Pri tvorbe sa riaďte [[AI OS/Pos
 - **Pokročilý postup** má samostatné vetvy. Pri objednávke skontrolujte dostupnosť. Pri skladovej položke pripravte návrh termínu, pri chýbajúcej vyžiadajte termín od zodpovednej osoby. Pred odoslaním overte položky aj termín a vyžiadajte si schválenie presného obsahu a príjemcu.
 
 V oboch prípadoch vyplňte `process.input` a `process.output`, kroky zapíšte do `nodes` a do `evidence` uveďte, ako výsledok overiť. Ak kontrola zlyhá, zastavte ďalšiu prácu a vráťte sa ku kroku, kde chyba vznikla.
+
+## Dodané marketingové postupy
+
+Voliteľné `marketing.employee` označuje ID zamestnanca, ktorému patrí dodaný marketingový postup aj pri zachovanom staršom profile. Pri zmene priradenia zosúlaď ID, vlastníka, profil a kópie. Tento údaj nedáva oprávnenia. Vlastný postup vytvorený podľa vzoru má vlastné ID a priradenie podľa jeho profilu. Do firemnej mapy sa dodané postupy zaradia až po doplnení vlastného kontextu alebo hodnotenia.
 
 ## Väzby a meranie
 

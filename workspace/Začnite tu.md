@@ -4,7 +4,7 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.9.0"
+source: "company-os 0.10.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -16,6 +16,15 @@ tags: ["guide", "🤖"]
 Tento priečinok je váš pracovný systém. AI asistent si z neho číta, kto ste, čo robíte a ako to chcete mať. Vďaka tomu mu to nemusíte v každom rozhovore vysvetľovať znova.
 
 Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGPT na počítači alebo Codex CLI) alebo **Claude Code**, prípadne v **Google Antigravity**. V Codexe pri prvom otvorení potvrďte, že priečinku dôverujete.
+
+## Prvý marketingový výstup
+
+1. **Nina** pomôže s hlasom značky. Skúste „Nina, over, či máme komunikačný manuál. Ak chýba, vytvorme rýchly profil. Pýtaj sa postupne.“ Môžete pokračovať aj so štandardným alebo kompletným manuálom. Ak pracujete pre viac značiek, povedzte pre ktorú.
+2. **Timea** pripraví plán. Napíšte „Timea, chcem získať dopyty cez Facebook. Navrhni tri témy na budúci týždeň podľa nášho manuálu. Over, či sa neopakujeme.“ Bez histórie vás upozorní, čo nedokáže preveriť.
+3. Vyberte tému. „Schvaľujem druhú tému. Nina, priprav návrh pre Facebook. Zatiaľ ho neukladaj.“ Skontrolujte fakty a tón. Pri oprave povedzte, či ide o výnimku alebo pravidlo do budúcnosti.
+4. „Timea, skontroluj tento návrh pred zverejnením.“ Výsledok si prejdite a zverejnite ho ručne. Po zverejnení môžete požiadať o zápis do histórie so zdrojom a neskôr porovnať výsledky z exportu alebo snímky.
+
+V `AI OS/Manuál.html` otvorte **Postupy → Marketing**. Nájdete tam 18 zručností a vyhodnotenie obsahu. Účet na sociálnej sieti nemusíte prepájať. Žiadny postup automaticky neposiela správy, neplánuje na účte, nezverejňuje ani nespúšťa reklamu.
 
 ## Ako zistiť, čo sa oplatí automatizovať
 
@@ -104,6 +113,7 @@ Po nastavení alebo aktualizácii otvorte nový chat v tom istom priečinku a na
 |---|---|---|---|
 | Oliver | hlavný asistent: nastavenie, plánovanie, nové postupy a zamestnanci, denný zápis | `/asistent` | `@Oliver` alebo `$asistent` |
 | Nina | copywriterka: píše a kontroluje texty | `/nina` | `@Nina` alebo `$nina` |
+| Timea | marketing, plány, kontrola a výsledky | `/timea` | `@Timea` alebo `$timea` |
 
 Každý zamestnanec je jeden súbor `AI OS/Tím/<id>/SKILL.md`; tam ho aj upravujete. Celý tím spolu s postupmi vidíte v `AI OS/Manuál.html`. Zamestnanca, ktorý má pracovať samostatne ako subagent, zavoláte v Claude Code cez `@` a výber `nina (agent)`, v Codexe vetou „Spusti subagenta nina a daj mu …“. Fungovať to bude aj tak, že ho oslovíte menom: „Nina, …“.
 

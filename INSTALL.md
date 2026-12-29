@@ -6,7 +6,7 @@ Pri výslovnej žiadosti o aktualizáciu existujúcej firmy prejdite na [samosta
 
 ## Čo je cieľ
 
-Používateľ má na disku jeden priečinok s obsahom súboru `company-os.zip` z posledného vydania. Je otvorený ako projekt v Codexe alebo Claude Code a hlavný asistent Oliver ho hneď prevedie nastavením. Vlastnú štruktúru priečinkov **nevymýšľaš**: nevytváraš číslované priečinky, `ZACNI_TU.md`, priečinok pre AI asistentov ani kópie pravidiel. Všetko potrebné je v ZIPe, vrátane copywriterky Niny a postupu Denný zápis.
+Používateľ má na disku jeden priečinok s obsahom súboru `company-os.zip` z posledného vydania. Je otvorený ako projekt v Codexe alebo Claude Code a hlavný asistent Oliver ho hneď prevedie nastavením. Vlastnú štruktúru priečinkov **nevymýšľaš**: nevytváraš číslované priečinky, `ZACNI_TU.md`, priečinok pre AI asistentov ani kópie pravidiel. Všetko potrebné je v ZIPe, vrátane Timey pre marketing, copywriterky Niny a postupu Denný zápis.
 
 ## 1. Over, kde pracuješ
 
@@ -54,7 +54,7 @@ Pracuj v dočasnom priečinku **mimo cieľa** (napríklad systémový dočasný 
 
 ## 5. Over výsledok
 
-V cieli musia byť: `AGENTS.md`, `CLAUDE.md`, `Začnite tu.md`, `O mne.md`, `Prehľad firmy.md`, `Pracovná tabuľa.md`, priečinky `AI OS`, `Inbox`, `Práca`, `Znalosti`, `Denník` a súbory `.claude/skills/asistent/SKILL.md`, `.claude/skills/nina/SKILL.md`, `.agents/skills/asistent/SKILL.md`, `.agents/skills/nina/SKILL.md` a `.codex/agents/nina.toml`. Ak niečo chýba, povedz čo a nepokračuj.
+V cieli musia byť: `AGENTS.md`, `CLAUDE.md`, `Začnite tu.md`, `O mne.md`, `Prehľad firmy.md`, `Pracovná tabuľa.md`, priečinky `AI OS`, `Inbox`, `Práca`, `Znalosti`, `Denník` a súbory `.claude/skills/asistent/SKILL.md`, `.claude/skills/nina/SKILL.md`, `.agents/skills/asistent/SKILL.md`, `.agents/skills/nina/SKILL.md` a `.codex/agents/nina.toml`. Over aj `.agents/skills/timea/SKILL.md`, `.claude/skills/timea/SKILL.md`, `.claude/agents/timea.md`, `.codex/agents/timea.toml`, `AI OS/Tím/timea/SKILL.md` a `AI OS/Systém/Marketing.md`. Ak niečo chýba, povedz čo a nepokračuj.
 
 ## 6. Pokračuj nastavením
 
@@ -65,7 +65,7 @@ V cieli musia byť: `AGENTS.md`, `CLAUDE.md`, `Začnite tu.md`, `O mne.md`, `Pre
 V oboch prípadoch pripomeň:
 
 1. V Codexe pri otázke potvrdiť, že priečinku dôveruje. Bez toho nepôjdu subagenti.
-2. Príkazy `/asistent`, `/nina` (Claude Code) a `@Oliver`, `@Nina` (Codex) sa objavia až v **novom rozhovore** otvorenom v tomto priečinku. Vyskúšajú ich po nastavení.
+2. Príkazy `/asistent`, `/nina`, `/timea` (Claude Code) a `@Oliver`, `@Nina`, `@Timea` (Codex) sa objavia až v **novom rozhovore** otvorenom v tomto priečinku. Vyskúšajú ich po nastavení.
 3. Každý ďalší rozhovor otvára v tomto priečinku. Inak asistent nepozná jeho údaje ani tím.
 4. Ďalej ho vedie súbor `Začnite tu.md`.
 

@@ -147,7 +147,11 @@
   }
   function processesOf(id) {
     const p = people.get(id);
-    return p && p.body ? order.filter(pid => p.body.includes('AI OS/Postupy/' + pid + '/')) : [];
+    // Upgrades preserve personalised profiles, including older ones without the new links.
+    return p && p.body ? order.filter(pid => {
+      const employee = entries.get(pid)?.model?.marketing?.employee;
+      return employee ? employee === id : p.body.includes('AI OS/Postupy/' + pid + '/');
+    }) : [];
   }
   function staffOf(pid) { return team.filter(id => processesOf(id).includes(pid)); }
   const processLink = id => (['mapa','automatizacia','tim','postupy','prehlad','proces'].includes(id) ? '#proces/' : '#') + id;
@@ -227,7 +231,7 @@
       el('strong',{text:demoMode?'Ukážková firma · fiktívne údaje':'Moja firma'}),toggle
     ]));
     try {
-      const models=order.map(id=>entries.get(id).model).filter(m=>m && (!systemIds.has(m.process.id)||m.context||m.automation));
+      const models=order.map(id=>entries.get(id).model).filter(m=>m && ((!systemIds.has(m.process.id) && !m.marketing?.employee)||m.context||m.automation));
       const graph=demoMode ? CompanyDemo() : CompanyAnalysis.build(models,cards||[],team.map(person).filter(p=>p.ok));
       if (!demoMode && !cards) main.append(el('div',{class:'error',text:catalogError||'Chýba register mapy. Overte Postupy/_mapa/register.js.'}));
       if (!demoMode) for (const id of order) if (entries.get(id).error) graph.issues.push('Nedostupný postup '+id);
@@ -522,6 +526,28 @@
     return rows.length ? el('dl', { class: 'step-details' }, rows) : null;
   }
 
+  function adLengths() {
+    const field = (label, limit) => {
+      const area = el('textarea', { rows: 3, spellcheck: 'false', autocomplete: 'off' });
+      const result = el('div', { role: 'status', class: 'small' });
+      area.addEventListener('input', () => {
+        const counts = area.value.split(/\r?\n/).map(line => Array.from(line.normalize('NFC')).length);
+        const invalid = counts.some(count => count > limit);
+        area.setAttribute('aria-invalid', String(invalid));
+        result.replaceChildren(...counts.flatMap((count, i) => count ? [
+          el('div', { class: count > limit ? 'ad-long' : '', text: 'Riadok ' + (i+1) + ' · ' + count + '/' + limit +
+            (count > limit ? ' · Skráťte o ' + (count-limit) : '') })
+        ] : []));
+      });
+      return el('div', {}, [el('label', {}, [label, area]), result]);
+    };
+    return el('details', {class:'card pad ad-check'}, [
+      el('summary', {text:'Skontrolovať dĺžku reklamných textov'}),
+      el('p', {class:'small muted', text:'Vložte jeden text na riadok. Počítame aj medzery. Počítadlo je orientačné pre slovenčinu, texty nikam neposiela ani neukladá. Konečné limity overte v reklamnom účte.'}),
+      field('Nadpisy do 30 znakov', 30), field('Popisy do 90 znakov', 90)
+    ]);
+  }
+
   function renderProcess(id) {
     const e = entries.get(id), cat = categoryOf(id);
     const main = shell('postupy', processSide(cat, id));
@@ -541,6 +567,7 @@
       ])
     );
 
+    if (id === 'google-ads-texty') main.append(adLengths());
     const viewport = el('div', { class: 'viewport fit' }, el('div', { class: 'diagram' }));
     const scaleLabel = el('span', { class: 'scale', text: '' });
     const btn = (label, title) => el('button', { type: 'button', title: title || label, text: label });

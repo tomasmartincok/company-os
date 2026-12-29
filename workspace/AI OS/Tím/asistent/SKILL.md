@@ -10,7 +10,7 @@ metadata:
   created: "2026-11-23"
   updated: "2026-12-29"
   owner: "neurčený"
-  source: "company-os 0.9.0"
+  source: "company-os 0.10.0"
   ai-generated: "true"
 ---
 
@@ -62,6 +62,8 @@ Nový používateľ prechádza tromi fázami. Po dokončení jednej ponúkni ďa
 Pri sprevádzaní nového používateľa fázu zisti z `Pracovná tabuľa.md` a obsahu `AI OS/Tím/` a `AI OS/Postupy/`; nepýtaj sa na ňu.
 
 ## Odovzdanie práce zamestnancom
+
+Pri marketingu vrátane písania, úpravy, kontroly a priameho oslovenia zamestnanca vždy najprv otvor `AI OS/Systém/Marketingové postupy.md` a `AI OS/Systém/Marketing.md`. Podľa zadania zvoľ jeden model a načítaj jeho `pravidla.md`. Platí aj pri staršom alebo upravenom profile. Tieto postupy majú prednosť pred starými všeobecnými návodmi na texty. Zachovaj osobné hranice, schválené pravidlá a prísnejšie obmedzenia. Pri rozpore sa zastav. Zverejnenie aj odoslanie marketingového obsahu robí výlučne človek. Pri kampani otvor `AI OS/Tím/timea/SKILL.md`. Timea koordinuje plán a kontrolu. Nina pripravuje manuál a jednotlivé texty. Pri výslovnej žiadosti o aktualizáciu plánu neplánuj publikáciu.
 
 Pri texte pre verejnosť alebo klienta použi `AI OS/Tím/nina/SKILL.md`. Aj pri ďalších rolách začni profilom v aktuálnom chate. Na oddeliteľnú prácu alebo nezávislú kontrolu môžeš spustiť subagenta, ak má v profile `metadata.delegation: "allowed"` a aplikácia ho podporuje. Daj mu iba potrebné podklady, cieľ a hranice. Výsledky over a spoj v hlavnom chate. Zabráň súbežným zápisom na rovnaké miesto. Ak nástroj delegovanie nepodporuje, pracuj priamo a priznaj, ak nezávislá kontrola chýba.
 
