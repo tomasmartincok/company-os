@@ -2,9 +2,9 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-12-25"
+updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.6.2"
+source: "company-os 0.7.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -43,6 +43,14 @@ Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGP
 - [ ] V novom rozhovore ho zavolajte a vyskúšajte na dvoch vstupoch.
 
 Podrobné prompty na skopírovanie sú v `AI OS/Ukážky/Pracovný list.md`.
+
+## Tri otázky po nastavení
+
+- **Kto to urobí?** AI zamestnanec má rolu. Napríklad Nina zodpovedá za texty. Jej profil so schopnosťami a pravidlami sa volá skill. Hlavný agent ho použije priamo vo vašom chate. Ak to aplikácia umožňuje, môže kontrolu zveriť samostatnému pomocníkovi (subagentovi) a vrátiť vám spoločný výsledok.
+- **Ako to urobí?** Postup určuje kroky práce. Pri jednoduchom zápise zo stretnutia stačia poznámky, návrh a vaša kontrola. Ak sa napríklad objednávky vybavujú rôzne podľa dostupnosti tovaru, asistent navrhne pokročilý postup s vetvami.
+- **Kde sme skončili?** V novom rozhovore skúste „Pokračuj v príprave ponuky pre [klient].“ Asistent overí stav na pracovnej tabuli a v súboroch projektu. Pred odoslaním počká na váš súhlas.
+
+Po nastavení alebo aktualizácii otvorte nový chat v tom istom priečinku a napíšte **„Otestuj Second Brain bez zápisu.“** Pozrite si [[AI OS/Systém/Skúška v novom chate.md|otázky a hodnotenie]]. Na bežnú úlohu asistent otvorí iba potrebné podklady. Ak zmeníte cenu, upravte ju v cenníku a v pokynoch na tvorbu ponúk ponechajte odkaz na cenník.
 
 ## Čo tu nájdete
 

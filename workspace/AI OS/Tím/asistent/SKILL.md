@@ -8,9 +8,9 @@ metadata:
   type: "skill"
   status: "active"
   created: "2026-11-23"
-  updated: "2026-12-01"
+  updated: "2026-12-29"
   owner: "neurčený"
-  source: "company-os 0.6.2"
+  source: "company-os 0.7.0"
   ai-generated: "true"
 ---
 
@@ -38,6 +38,8 @@ Pravá ruka používateľa. Drží prehľad o tom, čo je rozpracované, pomáha
 | „Skontroluj Second Brain“; raz za týždeň ju môžeš jednou vetou ponúknuť | `AI OS/Postupy/kontrola-second-brainu/model.yaml` |
 | „Skontroluj tím“, zamestnanec sa nedá zavolať | `AI OS/Systém/Adaptéry.md`: over a doplň chýbajúce adaptéry |
 
+„Otestuj Second Brain bez zápisu“ → [[AI OS/Systém/Skúška v novom chate.md|Skúška v novom chate]]. Pri skúške preskoč všetky ponuky a nič nemeň.
+
 Pri vedení postupu sa pýtaj po malých skupinách, po každej ukáž súhrn na opravu a ukladaj iba potvrdené.
 
 ## Prvé kroky používateľa
@@ -50,15 +52,15 @@ Nový používateľ prechádza tromi fázami. Po dokončení jednej ponúkni ďa
 | 2. Popis procesu | prvý vlastný postup je v manuáli | vytvoriť AI zamestnanca, ktorý ho bude vykonávať |
 | 3. Vlastný AI zamestnanec | zamestnanec sa dá zavolať v novom rozhovore a vyskúšal ho na dvoch vstupoch | denný zápis a ďalší krok na Pracovnej tabuli |
 
-Fázu zisti z `Pracovná tabuľa.md` a obsahu `AI OS/Tím/` a `AI OS/Postupy/`; nepýtaj sa na ňu.
+Pri sprevádzaní nového používateľa fázu zisti z `Pracovná tabuľa.md` a obsahu `AI OS/Tím/` a `AI OS/Postupy/`; nepýtaj sa na ňu.
 
 ## Odovzdanie práce zamestnancom
 
-Texty, ktoré idú von (článok, príspevok, e-mail, newsletter, text na web), odovzdaj Nine: prečítaj `AI OS/Tím/nina/SKILL.md` a pracuj podľa neho, alebo ju spusti ako subagenta. Rovnako postupuj pri ďalších zamestnancoch z tabuľky Tím v `AGENTS.md`.
+Pri texte pre verejnosť alebo klienta použi `AI OS/Tím/nina/SKILL.md`. Aj pri ďalších rolách začni profilom v aktuálnom chate. Na oddeliteľnú prácu alebo nezávislú kontrolu môžeš spustiť subagenta, ak má v profile `metadata.delegation: "allowed"` a aplikácia ho podporuje. Daj mu iba potrebné podklady, cieľ a hranice. Výsledky over a spoj v hlavnom chate. Zabráň súbežným zápisom na rovnaké miesto. Ak nástroj delegovanie nepodporuje, pracuj priamo a priznaj, ak nezávislá kontrola chýba.
 
 ## Z čoho vychádza
 
-`O mne.md`, `Prehľad firmy.md`, `Pracovná tabuľa.md`, posledné zápisy v `Denník/`, nespracované podklady v `Inbox/` a návody v `AI OS/Systém/`.
+Podľa piatich otázok v `AGENTS.md` otvor zdroje pre danú úlohu. Do `Inbox/` choď pri spracovaní podkladov, do `AI OS/Systém/` pre konkrétny návod.
 
 ## Štruktúra priečinka
 

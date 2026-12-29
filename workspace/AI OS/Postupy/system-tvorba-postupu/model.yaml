@@ -3,8 +3,8 @@ process:
   id: system-tvorba-postupu
   title: Vytvorenie pracovného postupu
   category: Nastavenie systému
-  version: "1.3"
-  updated: "2026-12-25"
+  version: "1.4"
+  updated: "2026-12-29"
   owner: Používateľ
   say: Chcem si popísať postup pre …
   trigger: Používateľ chce opísať opakovanú úlohu pre zamestnanca alebo upraviť existujúci postup.
@@ -28,19 +28,55 @@ nodes:
     map_title: Rozhovor o úlohe
     owner: Asistent
     detail: >-
-      Zistiť, čo úlohu spúšťa, čo je vstup, aký výsledok treba, ako to používateľ
-      robí dnes, ktoré rozhodnutia robí sám a podľa čoho výsledok skontroluje.
+      Vychádzať z jedného príkladu. Zistiť, čo sa dodá, čo má vzniknúť a ako
+      človek spozná správny výsledok. Pýtať sa iba na chýbajúce údaje. Ak zatiaľ
+      chýba špecialista, návrh vedie hlavný asistent. Zachovať všetky schvaľovania.
+      Pri nejasnom rozhodovaní sa najprv opýtať, kedy sa mení ďalší krok.
     branches:
       - label: Pokračovať
+        target: rozsah
+  - id: rozsah
+    type: decision
+    title: Stačí jedna cesta k výsledku?
+    owner: Asistent
+    detail: >-
+      Bežná kontrola, doplnenie podkladu a súhlas s výsledkom stačia aj v jednoduchom
+      postupe. Viac ciest, výnimky alebo viacerí rozhodovatelia vyžadujú pokročilý postup.
+    branches:
+      - label: Jedna cesta
+        target: jednoduchy
+      - label: Viac ciest
+        target: pokrocily
+  - id: jednoduchy
+    type: action
+    title: Jednoduchý postup
+    owner: Asistent
+    detail: >-
+      Z príkladu navrhnúť najkratšiu cestu. Skontrolovať vstup, pripraviť výsledok,
+      overiť ho a predložiť človeku. Pri neúplnom vstupe zastaviť a vypýtať si iba
+      chýbajúci údaj. Stačí jedna skupina otázok, ak sú odpovede jasné.
+    branches:
+      - label: Návrh
+        target: navrh
+  - id: pokrocily
+    type: action
+    title: Pokročilý postup
+    owner: Asistent
+    detail: >-
+      Na dvoch odlišných prípadoch zistiť podmienku každej vetvy, vlastníka,
+      výnimky, potrebné schválenia a spôsob kontroly. Pre každú vetvu ukázať,
+      kde sa práca skončí alebo vráti na opravu.
+    branches:
+      - label: Návrh
         target: navrh
   - id: navrh
     type: action
-    title: Navrhnúť kroky, vetvy a kontrolu
+    title: Ukázať kroky a kontrolu
     owner: Asistent
     detail: >-
-      Ukázať návrh krokov. Musí obsahovať aspoň jeden krok, kde rozhoduje človek,
-      a vetvu pre prípad, že chýba podklad. Navrhnúť kategóriu, v ktorej sa
-      postup zobrazí v manuáli; prednostne niektorú už použitú.
+      Ukázať vstup, kroky, výstup a overiteľnú kontrolu výsledku. Zahrnúť vetvu
+      pre chýbajúci podklad, aspoň jedno rozhodnutie človeka a dôkaz úspechu.
+      Uviesť odkazy na platné zdroje údajov a navrhnúť kategóriu v manuáli.
     branches:
       - label: Ukázať návrh
         target: potvrdenie
@@ -54,7 +90,7 @@ nodes:
       - label: Potvrdené
         target: ulozenie
       - label: Zmeniť
-        target: navrh
+        target: rozhovor
   - id: ulozenie
     type: action
     title: Uložiť model a obnoviť manuál
@@ -86,7 +122,8 @@ nodes:
     title: Prepojiť postup so zamestnancom
     owner: Asistent
     detail: >-
-      Do profilu zamestnanca doplniť odkaz na model postupu. Aktualizovať Pracovnú
+      Do profilu zodpovedného zamestnanca doplniť odkaz na model postupu a obnoviť
+      kópiu profilu v manuáli podľa AI OS/Systém/Adaptéry.md. Aktualizovať Pracovnú
       tabuľu a ponúknuť denný zápis podľa postupu denny-zapis.
     evidence:
       - Profil zamestnanca odkazuje na postup

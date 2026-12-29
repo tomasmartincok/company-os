@@ -4,6 +4,16 @@ Pracovný systém firmy alebo jednotlivca v obyčajných súboroch, tzv. second 
 
 Beží v aplikácii **Codex** (ChatGPT na počítači), **Claude Code** alebo **Google Antigravity**. Voliteľne ho otvoríte aj v Obsidiane.
 
+## Čo sa mení vo verzii 0.7.0
+
+**Už používate 0.6.x?** Otvorte [návod na aktualizáciu](UPDATE.md). Najprv uvidíte zoznam zmien. Po súhlase vznikne záloha a nová pracovná kópia. Pôvodný priečinok zostane zachovaný.
+
+- Asistent vyberá podklady podľa piatich otázok. Pri rozdielnych cenách ukáže oba zdroje a počká na rozhodnutie.
+- Zamestnanec určuje zodpovednosť, postup opisuje kroky. Profil v súbore `SKILL.md` funguje priamo v chate. Samostatnú prácu môžete delegovať, ak to aplikácia aj profil umožňujú.
+- Na zápis zo stretnutia stačí jednoduchý postup. Pre objednávku s výnimkami použite pokročilý. Oba obsahujú kontrolu výsledku aj rozhodnutie človeka.
+- V novom rozhovore skúste „Pokračuj v poslednej úlohe.“ Asistent má overiť posledný krok, podklady aj chýbajúce schválenia.
+- „Otestuj Second Brain bez zápisu.“ preverí šesť situácií a ukáže, čo treba doplniť.
+
 ## Čo dostanete hneď po inštalácii
 
 - **Oliver, hlavný asistent:** prevedie vás nastavením, pomáha plánovať, vytvára nové postupy a AI zamestnancov.
