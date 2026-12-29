@@ -44,6 +44,12 @@ Pribalené knižnice: js-yaml 4.1.0 (MIT) a Mermaid 11.12.0 (MIT), licencie v `_
 | Postup Spracovanie inboxu | `workspace/AI OS/Postupy/spracovanie-inboxu/model.yaml` | zaradenie, metadáta a prepojenie nových podkladov (LLM Wiki) |
 | Postup Kontrola Second Brainu | `workspace/AI OS/Postupy/kontrola-second-brainu/model.yaml` | lint: hlavičky, odkazy, duplicity, protichodné údaje; opravy po súhlase |
 
+## Každodenná práca (0.8.0)
+
+Zdroje krokov zostávajú v `model.yaml`. V schéme 1 sú `inputs`, `references`, `outputs` voliteľné zoznamy neprázdnych textov a `on_failure` je voliteľný text. Vetvenie určuje výlučne `branches`. Testy v `tests/contracts.test.mjs` a `tests/everyday.test.mjs` dopĺňajú kontroly starých modelov, registra a presných kópií.
+
+Po zostavení spustite v novom pracovnom priestore `python3 -B tests/pilot.py`. Vytvorí izolovanú firmu s 500 poznámkami v `outputs/pilot/`. Existujúci pilot neprepíše. V novom rozhovore nad priečinkom Moja firma overte otázky z `otazky.txt` aj ďalší krok každej z desiatich otvorených úloh. Až potom porovnajte s `outputs/ocakavane.json`. Porovnanie objemu textu je model výberu za sedem dní vrátane otvorených úloh, nie meranie tokenov. Všetky skúšobné údaje sú mimo distribúcie.
+
 ## Opravy postupov (0.7.1)
 
 `tests/process-paths.test.mjs` prechádza vetvy modelov vrátane odloženia, zrušenia zápisu a neskoršieho priradenia profilu. Odklad podkladu sa eviduje oddelene. Kontrola Second Brainu zohľadňuje aj staré odklady. Úvodné nastavenie rešpektuje odmietnutie zápisu do Denníka. Opravy sa týkajú dodaných modelov. Aktualizátor zachová používateľský Inbox vrátane starých riadkov.
@@ -122,13 +128,13 @@ Rozbalený balík 0.6.0 otvorený ako nový projekt v Antigravity, model Gemini,
 | Zápis po rozhodnutí, `/asistent`, inštalácia agentom | neoverené |
 | Windows, limity Google AI Pro | neoverené |
 
-## Overenie prechodu zo série 0.6 a verzie 0.7.0
+## Overenie prechodu zo sérií 0.6 a 0.7
 
 Z koreňa čistého checkoutu po zostavení ZIPu spustite s Python 3.10+ a GitHub CLI:
 
 ```sh
 mkdir -p outputs/bases
-for v in 0.6.0 0.6.1 0.6.2 0.7.0; do
+for v in 0.6.0 0.6.1 0.6.2 0.7.0 0.7.1; do
   gh release download "v$v" -p company-os.zip -O "outputs/bases/$v.zip"
 done
 python3 -B scripts/package-update.py outputs/bases

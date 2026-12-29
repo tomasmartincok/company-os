@@ -87,7 +87,7 @@ a.card:hover { border-color: var(--ink); color: var(--ink); }
 #znaky .small { margin: 1rem 0 0; }
 .say-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.25rem; padding: .8rem 1.1rem; border-bottom: 1px solid var(--line-2); }
 .say-row:last-child { border-bottom: 0; }
-.say-q { flex: 0 0 22rem; color: var(--coral); }
+.say-q { flex: 0 1 22rem; overflow-wrap: anywhere; color: var(--coral); }
 .say-a { flex: 1 1 16rem; }
 .note { display: flex; gap: .9rem; align-items: flex-start; padding: 1.1rem 1.25rem; border: 1px dashed var(--mist); font-size: .92rem; color: var(--ink-2); }
 .note .icon { color: var(--muted); margin-top: 2px; }
@@ -200,7 +200,14 @@ ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; 
 .step h3 { margin: .15rem 0 .4rem; font-size: 1.05rem; }
 .step p { margin: .4rem 0; max-width: 78ch; }
 .badges { display: flex; flex-wrap: wrap; gap: .35rem; }
-.evidence { color: var(--muted); font-size: .92rem; }
+.step-details { margin: .75rem 0; font-size: .92rem; overflow-wrap: anywhere; }
+.step-details div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: .25rem .75rem; border-top: 1px solid var(--line); padding: .5rem 0; }
+.step-details dt { font-weight: 600; }
+.step-details dd { grid-column: 2; margin: 0; color: var(--ink-2); }
+@media (max-width: 640px) {
+  .step-details div { grid-template-columns: minmax(0, 1fr); }
+  .step-details dd { grid-column: 1; }
+}
 ul.branches { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .92rem; }
 ul.notes { margin: 0; padding-left: 1.1rem; max-width: 78ch; }
 

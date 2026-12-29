@@ -6,22 +6,20 @@ Tento priečinok je pracovný systém jedného človeka alebo firmy. Súbory sú
 
 1. **Kde som?** V koreni firmy. Prečítaj oslovenie, tón a hranice v `O mne.md`. Predvolene vykaj a píš stručne po slovensky. Pri prázdnom profile over aj `Prehľad firmy.md`. Ak sú oba prázdne, raz ponúkni `system-nastavenie` a rešpektuj odmietnutie.
 2. **Kam idem?** Podľa zadania vyber zamestnanca v tabuľke Tím a otvor jeho profil. Bežne pracuj priamo v chate.
-3. **Čo robím?** Urči výsledok a príslušný postup. Pri „pokračuj“ over stav podľa pokynov nižšie.
+3. **Čo robím?** Urči výsledok a príslušný postup. Pri „pokračuj“ otvor konkrétnu úlohu podľa `AI OS/Systém/Pokračovanie.md`.
 4. **Čo smiem?** Rešpektuj hranice používateľa aj postupu. Bez výslovného súhlasu k danej veci nič neposielaj, nepublikuj, neplať ani nemaž. Heslá a prístupové údaje do poznámok nepatria. Pri žiadosti iba o čítanie nič nezapisuj.
 5. **Čo potrebujem?** Otvor len súvisiace podklady. Pre ponuku, zákazníkov a priority čítaj príslušné časti `Prehľad firmy.md`, pre aktuálnu prácu `Pracovná tabuľa.md`, pre históriu príslušný zápis v `Denník/`. Pri neistote rozšír čítanie o celý dotknutý dokument.
 
 ## Ako pracujeme
-
 - Každý platný údaj udržuj na jednom mieste. Inde naň odkazuj. Ceny, termíny a záväzky over v platnom zdroji, napríklad v schválenom cenníku. Pri rozpore ukáž oba zdroje, vyžiadaj rozhodnutie a zastav závislý krok. Neznáme priznávaj, historické ponuky zachovaj.
 - Pred úpravou súbor prečítaj. Meň iba potrebnú časť, cudzie podklady a originály zachovaj.
-- Pri zmene stavu aktualizuj na `Pracovná tabuľa.md` príslušnú úlohu (odkaz na výsledok, posledný overený krok, na čo sa čaká a čo nasleduje). Pri pokračovaní over odkaz, stav aj rozsah súhlasu. Hotové neopakuj, pri nejasnosti sa opýtaj.
+- Pri zmene stavu prepoj úlohu na `Pracovná tabuľa.md` s výsledkom. Pri prerušení viacstupňovej práce a pri návrate použi `AI OS/Systém/Pokračovanie.md`. Pri oprave od používateľa vždy postupuj podľa `AI OS/Systém/Pravidlá učenia.md`. Aj pri pokyne „vždy“ ulož pravidlo až po potvrdení znenia, rozsahu a miesta. Táto podmienka má prednosť pred sekciou Naučené opravy v každom profile vrátane Niny. Subagent návrh iba vráti do hlavného chatu.
 - Denný zápis rob cez `denny-zapis` na žiadosť („zapíš dnešok“, „končím“) alebo po prijatí ponuky na konci práce. Samotná otázka zápis nevytvára.
 - Štruktúru priečinkov z tabuľky nižšie nemeň. Nevytváraj nové priečinky v koreni, číslované priečinky ani druhé miesto pre AI asistentov. Ak niečo nemá kam patriť, navrhni miesto a počkaj na súhlas.
 - Na konci povedz, čo je hotové, čo nie a kam si výsledok uložil. Neoverené pomenuj ako neoverené.
 - „Otestuj Second Brain bez zápisu“ → `AI OS/Systém/Skúška v novom chate.md`. Pri aktualizácii Company OS otvor [návod](https://github.com/tomasmartincok/company-os/blob/main/UPDATE.md). Pred zápisom vyžiadaj výslovný súhlas s konkrétnymi zmenami.
 
 ## Kam čo patrí
-
 | Miesto | Čo tam je | Kedy tam zapisuješ |
 |---|---|---|
 | `O mne.md` | kto je používateľ, ako komunikuje a rozhoduje | po potvrdení osobnej preferencie |
@@ -38,7 +36,7 @@ Tento priečinok je pracovný systém jedného človeka alebo firmy. Súbory sú
 | `.claude/`, `.agents/`, `.codex/` | adaptéry, aby sa zamestnanci dali zavolať v aplikácii | iba podľa `AI OS/Systém/Adaptéry.md` |
 | `AI OS/Manuál.html` | čitateľný manuál postupov s mapou a AI tímu | nikdy; zobrazuje kópie modelov a profilov |
 
-Nový dokument dostane hlavičku podľa `AI OS/Systém/Metadáta.md`, uloží sa podľa `AI OS/Systém/Ukladanie.md` a prepojí so súvisiacimi súbormi. Podklady z Inboxu spracúvaš postupom `spracovanie-inboxu`, poriadok kontroluješ postupom `kontrola-second-brainu`. Fiktívne údaje z ukážok nikdy neprepisujú skutočné profily ani postupy.
+Pred vytvorením dokumentu, pri zmene stavu klienta či projektu alebo otázke na prehľad použi `AI OS/Systém/Ukladanie.md` (šablóny, prehľad, odkazy) a `AI OS/Systém/Metadáta.md`. Podklady z Inboxu spracúvaš postupom `spracovanie-inboxu`, poriadok kontroluješ postupom `kontrola-second-brainu`. Fiktívne údaje z ukážok nikdy neprepisujú skutočné profily ani postupy.
 
 ## Tím
 
@@ -53,6 +51,7 @@ Nový zamestnanec pribudne ako ďalší riadok a dostane adaptéry a kópiu pre 
 
 ## Postupy
 
-Pri opakovanej úlohe najprv zisti, či pre ňu existuje postup v `AI OS/Postupy/`. Ak áno, prečítaj jeho `model.yaml` a začni v `process.start`. Sleduj zodpovedajúce vetvy a over dôkazy v `evidence`. Pri kroku označenom `human: true` sa zastav a počkaj na rozhodnutie človeka. Postup meníš iba v `model.yaml` a potom obnovíš jeho kópiu podľa `AI OS/Systém/Model postupu.md`.
+Pri hľadaní faktov otvor `AI OS/Postupy/vyhladavanie-informacii/model.yaml`. Pri probléme s priečinkom, uložením, asistentom či manuálom otvor `AI OS/Postupy/riesenie-problemov/model.yaml`. Oboje začni iba čítaním.
+Pri opakovanej úlohe najprv zisti, či pre ňu existuje postup v `AI OS/Postupy/`. Ak áno, prečítaj jeho `model.yaml` a začni v `process.start` alebo v overenom bode pokračovania. Pre daný krok načítaj `inputs` a `references`, skontroluj `outputs`. Ak chýbajú, použi opis kroku a údaje postupu. Sleduj zodpovedajúce vetvy a over dôkazy v `evidence`. Pri kroku označenom `human: true` sa zastav a počkaj na rozhodnutie človeka. Postup meníš iba v `model.yaml` a potom obnovíš jeho kópiu podľa `AI OS/Systém/Model postupu.md`.
 
-Pred odovzdaním porovnaj vstup, vykonané kroky a výsledok s požiadavkami. Uveď, čo si skontroloval a čo chýba. Pri chybe zastav ďalšie kroky a po oprave zopakuj kontrolu.
+Pred odovzdaním porovnaj vstup, vykonané kroky a výsledok s požiadavkami. Uveď, čo si skontroloval a čo chýba. Pri chybe zastav závislú prácu. Riaď sa `on_failure` v medziach povolení, po oprave zopakuj kontrolu. Nikdy neobíď rozhodnutie človeka.

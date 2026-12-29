@@ -31,6 +31,12 @@
       for (const key of ['title', 'owner', 'detail']) if (!text(node[key])) fail('Kroku „' + node.id + '“ chýba pole ' + key + '.');
       if (known && !known.has(node.owner)) fail('Vlastník kroku „' + node.id + '“ („' + node.owner + '“) nie je v zozname owners.');
       if (node.map_title !== undefined && !text(node.map_title)) fail('map_title kroku „' + node.id + '“ musí byť text.');
+      for (const key of ['inputs', 'references', 'outputs']) {
+        if (node[key] !== undefined && (!texts(node[key]) || !node[key].length)) {
+          fail('Pole ' + key + ' kroku „' + node.id + '“ musí obsahovať zoznam s aspoň jedným neprázdnym textom.');
+        }
+      }
+      if (node.on_failure !== undefined && !text(node.on_failure)) fail('Pole on_failure kroku „' + node.id + '“ musí byť neprázdny text.');
       if (node.evidence !== undefined && !texts(node.evidence)) fail('evidence kroku „' + node.id + '“ musí byť zoznam textov.');
       if (node.human !== undefined && typeof node.human !== 'boolean') fail('human kroku „' + node.id + '“ musí byť true alebo false.');
       const branches = node.branches === undefined ? [] : node.branches;
@@ -80,6 +86,8 @@
     const steps = model.nodes.map((n, i) => ({
       id: n.id, number: i + 1, type: n.type, title: n.title, mapTitle: n.map_title || n.title, owner: n.owner,
       detail: n.detail, evidence: n.evidence || [], human: n.human === true,
+      inputs: n.inputs || [], references: n.references || [], outputs: n.outputs || [],
+      onFailure: n.on_failure || '',
       branches: (n.branches || []).map(b => ({ label: b.label, target: b.target, targetNumber: order.get(b.target) + 1, isReturn: order.get(b.target) <= i }))
     }));
     const gid = id => 'step_' + id;

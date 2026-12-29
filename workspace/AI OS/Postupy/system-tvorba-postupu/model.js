@@ -4,7 +4,7 @@ process:
   id: system-tvorba-postupu
   title: Vytvorenie pracovného postupu
   category: Nastavenie systému
-  version: "1.5"
+  version: "1.6"
   updated: "2026-12-29"
   owner: Používateľ
   say: Chcem si popísať postup pre …
@@ -77,7 +77,14 @@ nodes:
     detail: >-
       Ukázať vstup, kroky, výstup a overiteľnú kontrolu výsledku. Zahrnúť vetvu
       pre chýbajúci podklad, aspoň jedno rozhodnutie človeka a dôkaz úspechu.
-      Uviesť odkazy na platné zdroje údajov a navrhnúť kategóriu v manuáli.
+      Pri každom kroku rozlíšiť vstupy zákazky, stále podklady, miesto výstupu,
+      dôkaz a reakciu na chybu. Použiť len potrebné polia podľa Modelu postupu.
+      Pri chýbajúcej ceste sa opýtať, kde je zdroj. Navrhnúť kategóriu v manuáli.
+    inputs: ["Potvrdený príklad a pravidlá používateľa"]
+    references: ["AI OS/Systém/Model postupu.md"]
+    outputs: ["Návrh krokov v rozhovore"]
+    evidence: ["Pri každom kroku je jasný zdroj, výsledok a spôsob overenia"]
+    on_failure: Vypýtať chýbajúci podklad a návrh predložiť znova.
     branches:
       - label: Ukázať návrh
         target: potvrdenie

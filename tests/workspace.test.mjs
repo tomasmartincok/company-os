@@ -20,7 +20,7 @@ test('workspace models are valid, registered and model.js copies are exact', asy
   const result = await build({check: true});
   assert.equal(result.status, 'PASS');
   assert.equal(result.writes, 0);
-  assert.deepEqual(result.processes, ['denny-zapis', 'kontrola-second-brainu', 'spracovanie-inboxu', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca']);
+  assert.deepEqual(result.processes, ['denny-zapis', 'kontrola-second-brainu', 'riesenie-problemov', 'spracovanie-inboxu', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca', 'vyhladavanie-informacii']);
   assert.deepEqual(result.team, ['asistent', 'nina']);
 });
 
@@ -40,7 +40,7 @@ test('the manual shows the team from exact copies of every SKILL.md', async () =
 });
 
 test('every process has a category and the manual has tabs for overview, team and processes', async () => {
-  for (const id of ['denny-zapis', 'kontrola-second-brainu', 'spracovanie-inboxu', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca']) {
+  for (const id of ['denny-zapis', 'kontrola-second-brainu', 'riesenie-problemov', 'spracovanie-inboxu', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca', 'vyhladavanie-informacii']) {
     const yaml = await fs.readFile(path.join(root, 'AI OS', 'Postupy', id, 'model.yaml'), 'utf8');
     assert.match(yaml, /^  category: \S/m, `${id}: chýba category`);
   }
@@ -80,7 +80,7 @@ test('every note has full metadata and every wiki link resolves from the root', 
     for (const key of ['type', 'status', 'created', 'updated', 'owner', 'source', 'ai-generated', 'tags']) assert.match(head[1], new RegExp(`^${key}: `, 'm'), `${name}: ${key}`);
     for (const [, target] of text.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').matchAll(/\[\[([^\]|#]+)/g)) {
       assert.ok(!target.startsWith('.'), `${name}: relatívny odkaz ${target}`);
-      assert.ok(set.has(target.normalize('NFC')), `${name}: odkaz na neexistujúci súbor ${target}`);
+      assert.ok(set.has(target.replace(/\\$/, '').normalize('NFC')), `${name}: odkaz na neexistujúci súbor ${target}`);
     }
   }
 });

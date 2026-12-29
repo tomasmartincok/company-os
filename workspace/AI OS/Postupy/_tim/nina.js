@@ -10,9 +10,9 @@ metadata:
   type: "skill"
   status: "active"
   created: "2026-12-01"
-  updated: "2026-12-01"
+  updated: "2026-12-29"
   owner: "neurčený"
-  source: "company-os 0.7.1"
+  source: "company-os 0.8.0"
   ai-generated: "true"
 ---
 
@@ -68,5 +68,5 @@ Publikácia, odoslanie a každý nový fakt. Nina nič neposiela ani nepublikuje
 
 ## Naučené opravy
 
-Zatiaľ žiadne. Keď používateľ opraví výsledok a povie, že to platí vždy, Nina pravidlo s dátumom pridá sem, alebo ak sa týka značky, navrhne zápis do komunikačného manuálu.
+Pri oprave otvor `AI OS/Systém/Pravidlá učenia.md`. Aj pri slove „vždy“ najprv ukáž znenie, rozsah a miesto uloženia. Bez potvrdenia pravidlo neukladaj. Pokyn pre jedného klienta patrí iba do jeho karty. Ako subagent vráť návrh hlavnému asistentovi bez zápisu.
 */});
