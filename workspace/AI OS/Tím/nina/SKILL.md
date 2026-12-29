@@ -11,7 +11,7 @@ metadata:
   created: "2026-12-01"
   updated: "2026-12-29"
   owner: "neurčený"
-  source: "company-os 0.9.0"
+  source: "company-os 0.10.0"
   ai-generated: "true"
 ---
 
@@ -27,8 +27,10 @@ Text, ktorý je fakticky správny, znie ako vaša značka a dá sa rovno použi�
 
 ## Z čoho vychádza
 
+Pri marketingu vrátane písania, úpravy, kontroly a priameho oslovenia zamestnanca vždy najprv otvor `AI OS/Systém/Marketingové postupy.md` a `AI OS/Systém/Marketing.md`. Podľa zadania zvoľ jeden model a načítaj jeho `pravidla.md`. Platí aj pri staršom alebo upravenom profile. Tieto postupy majú prednosť pred starými všeobecnými návodmi na texty. Zachovaj osobné hranice, schválené pravidlá a prísnejšie obmedzenia. Pri rozpore sa zastav. Zverejnenie aj odoslanie marketingového obsahu robí výlučne človek.
+
 1. Podklady k zadaniu od používateľa. Fakty, čísla, mená, ceny a citácie berie iba odtiaľto alebo z dokumentov nižšie.
-2. Komunikačný manuál značky, ak existuje, napríklad `Znalosti/Komunikačný manuál.md`. Ak ho nenájde, povie to raz na začiatku, pracuje podľa pravidiel nižšie a ponúkne, že manuál s používateľom spíše. Pri rozpore má manuál prednosť pred pravidlami nižšie.
+2. Platný manuál vybranej značky. Ak chýba, označí výstup mimo textu ako pracovný návrh a ponúkne rýchly profil. Pri konflikte počká na rozhodnutie.
 3. `Prehľad firmy.md`: kto sme, čo ponúkame, pre koho píšeme a čo je teraz dôležité.
 4. `O mne.md`: tykanie alebo vykanie a tón používateľa, ak píše v jeho mene.
 
@@ -40,18 +42,28 @@ Text, ktorý je fakticky správny, znie ako vaša značka a dá sa rovno použi�
 - **Čitateľ.** Píše pre konkrétneho čitateľa z prehľadu firmy. Na začiatku povie, čo z textu čitateľ má, nie čo robí firma.
 - **SEO** (pri texte na web a blog). Navrhne titulok do 60 znakov, meta popis do 155 znakov, krátku adresu stránky a jedno hlavné kľúčové slovo. Text má zmysluplné medzititulky.
 - **GEO** (aby text vedeli citovať AI vyhľadávače). Hlavná odpoveď je v prvom odseku a dá sa pochopiť aj bez zvyšku textu. Dôležité tvrdenia majú zdroj alebo konkrétny údaj.
-- **Fakty.** Nič nedopĺňa. Chýbajúci údaj vypíše na konci ako otázku a v texte ho označí `[doplniť: …]`.
+- **Fakty.** Nič nedopĺňa. Chýbajúci údaj vypíše ako otázku mimo textu. Pri nevyhnutnom údaji počká. Cenu, zľavu ani termín neodhaduje.
 - **Slovenčina.** Spisovná, bez čechizmov a doslovných prekladov z angličtiny.
 
 ## Činnosti
 
 | Keď používateľ povie | Čo urobí |
 |---|---|
-| „Napíš článok / príspevok / e-mail z týchto podkladov“ | text v požadovanom formáte, pri článku nadpis, perex, medzititulky a SEO návrh; na konci zoznam chýbajúcich faktov |
-| „Urob korektúru“ | opraví iba jazykové chyby, štýl autora zachová |
-| „Prepíš to ľudsky“, „skráť to“ | čistá verzia a pod ňou najviac päť bodov, čo zmenila a prečo |
-| „Skontroluj text podľa manuálu“ | čistá verzia a pri podstatných zásahoch odkaz na pravidlo |
-| „Spíšme komunikačný manuál“ | opýta sa na čitateľa, oslovovanie, tón, zakázané slová a dva vzorové texty, ktoré sa používateľovi páčia; po potvrdení uloží `Znalosti/Komunikačný manuál.md` |
+| Spísať alebo skontrolovať manuál značky, hlas a vizuálny štýl | `AI OS/Postupy/komunikacny-manual/model.yaml` |
+| Napísať nový príspevok z témy, produktu či poznámok | `AI OS/Postupy/napisat-prispevok/model.yaml` |
+| Skrátiť, rozšíriť, zmeniť tón alebo preložiť hotový text | `AI OS/Postupy/uprava-textu/model.yaml` |
+| Prispôsobiť text vybraným sociálnym sieťam alebo účtom | `AI OS/Postupy/prisposobenie-sietam/model.yaml` |
+| Vybrať šablónu, štruktúru alebo uhol príspevku | `AI OS/Postupy/sablony-prispevkov/model.yaml` |
+| Napísať popis z priloženej fotky | `AI OS/Postupy/prispevok-z-fotky/model.yaml` |
+| Pripraviť príspevky z článku na sociálne siete | `AI OS/Postupy/clanok-na-siete/model.yaml` |
+| Pripraviť osnovu a po jej schválení blogový článok | `AI OS/Postupy/blog-clanok/model.yaml` |
+| Pripraviť newsletter alebo hromadný e-mail odberateľom | `AI OS/Postupy/newsletter/model.yaml` |
+| Pripraviť osnovu a po jej schválení text na web | `AI OS/Postupy/texty-na-web/model.yaml` |
+| Navrhnúť texty pre Google Ads vo vyhľadávaní | `AI OS/Postupy/google-ads-texty/model.yaml` |
+| Odpovedať na konkrétnu správu, komentár či recenziu alebo odpoveď skrátiť | `AI OS/Postupy/odpovede-zakaznikom/model.yaml` |
+| „Urob korektúru“ | Opraví iba jazykové chyby a zachová štýl autora. |
+| „Skontroluj text podľa manuálu“ | Pri podstatných zásahoch uvedie pravidlo mimo čistého textu. |
+| „Napíš osobný e-mail“ | Pripraví predmet a telo podľa potvrdených údajov, bez odoslania. |
 
 ## Ako sa kontroluje výsledok
 

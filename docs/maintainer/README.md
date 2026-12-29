@@ -132,13 +132,13 @@ Rozbalený balík 0.6.0 otvorený ako nový projekt v Antigravity, model Gemini,
 | Zápis po rozhodnutí, `/asistent`, inštalácia agentom | neoverené |
 | Windows, limity Google AI Pro | neoverené |
 
-## Overenie prechodu zo sérií 0.6 až 0.8
+## Overenie prechodu zo sérií 0.6 až 0.9
 
 Z koreňa čistého checkoutu po zostavení ZIPu spustite s Python 3.10+ a GitHub CLI:
 
 ```sh
 mkdir -p outputs/bases
-for v in 0.6.0 0.6.1 0.6.2 0.7.0 0.7.1 0.8.0; do
+for v in 0.6.0 0.6.1 0.6.2 0.7.0 0.7.1 0.8.0 0.9.0; do
   gh release download "v$v" -p company-os.zip -O "outputs/bases/$v.zip"
 done
 python3 -B scripts/package-update.py outputs/bases
@@ -148,3 +148,11 @@ node --test tests/*.test.mjs
 ```
 
 Priložte outputs/company-os.zip, outputs/update.py a outputs/SHA256SUMS z toho istého zostavenia. Zdroj scripts/update.py bez vložených odtlačkov nie je distribučná verzia. Pri novom vydaní doplňte pôvodné ZIPy, odtlačky, podporované cesty, skúšky a odkazy v UPDATE.md. Staršie značky source nemusia zodpovedať vydaniu, použite originálne prílohy.
+
+## Marketing vo verzii 0.10.0
+
+[Scenáre a výsledky skúšky marketingu](marketing-0.10.0.md)
+
+Vstupné pokyny sú v AGENTS.md aj v adaptéroch. `AI OS/Systém/Marketingové postupy.md` vyberá jeden model. `Marketing.md` určuje pravidlá práce so značkami. Každý z 19 modelov v kategórii Marketing odkazuje na vlastný súbor `pravidla.md`. Pole `marketing.employee` drží priradenie v manuáli aj po aktualizácii používateľa s upraveným profilom. Pri zmene vlastníka zosúlaďte model, odkazy profilov a výber postupu. Zložky so značkami a históriou patria až do lokálnej firmy.
+
+Po zostavení spustite `node --test tests/*.test.mjs`. Na kontrolu aktualizácie potrebujete pôvodné ZIPy v `outputs/bases` pomenované podľa verzie, napríklad `0.9.0.zip`. Overené odtlačky sú v `scripts/package-update.py`. Spustite `python3 -B scripts/package-update.py outputs/bases` a `python3 -B tests/update_test.py`. Vydávajte iba `company-os.zip`, vytvorený `update.py` a `SHA256SUMS`. Zopakujte testy aj so stiahnutými prílohami.

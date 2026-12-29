@@ -15,6 +15,10 @@ PERSONAL = {"O mne.md", "Pracovná tabuľa.md", "Prehľad firmy.md"}
 PROTECTED = ("Práca/", "Znalosti/", "Inbox/", "Denník/")
 GUIDE = "AGENTS.md"
 REGISTER = "AI OS/Postupy/register.js"
+TEAM = "AI OS/Postupy/_tim/register.js"
+INDEX = "AI OS/Tím/README.md"
+ASSISTANT = "AI OS/Tím/asistent/SKILL.md"
+TIMEA = "AI OS/Tím/timea/SKILL.md"
 
 
 def sha(data):
@@ -61,41 +65,142 @@ def release():
 
 
 def team_merge(data, original, new, files):
-    # Only accept extra team rows when removing them reconstructs the exact original.
+    # Only merge well-defined edits when reverting them reconstructs the exact original.
+    # An employee setup personalises the work row, which does not change in 0.10.0.
+    prefix = "| `Práca/` |".encode()
+    shipped_row = next(line for line in new.splitlines(True) if line.startswith(prefix))
+    work_row = None
     extra, kept = [], []
     for line in data.splitlines(keepends=True):
         match = re.fullmatch(rb"\|[^\r\n]*\x60AI OS/T\xc3\xadm/([a-z0-9-]+)/SKILL.md\x60 *\|\r?\n", line)
-        if match and match[1] not in (b"asistent", b"nina"):
+        if line.startswith(prefix) and line != shipped_row:
+            if work_row or not line.rstrip().endswith(b"|"):
+                return None
+            work_row = line
+            kept.append(shipped_row)
+        elif match and match[1] not in (b"asistent", b"nina"):
             if not files.get(f"AI OS/Tím/{match[1].decode()}/SKILL.md"):
                 return None
             extra.append(line)
         else:
             kept.append(line)
-    if not extra or sha(b"".join(kept)) != original:
+    if sha(b"".join(kept)) != original:
         return None
-    lines = new.splitlines(keepends=True)
-    index = next(i for i, line in enumerate(lines) if b"/nina/SKILL.md" in line and line.startswith(b"|"))
+    lines = new.replace(shipped_row, work_row or shipped_row).splitlines(keepends=True)
+    index = next(i for i, line in enumerate(lines) if b"/timea/SKILL.md" in line and line.startswith(b"|"))
     lines[index + 1:index + 1] = extra
     return b"".join(lines)
 
 
-def process_ids(data):
+def team_index(data, new):
+    # The local index may contain additional employee links and user notes.
+    lines = data.splitlines(keepends=True)
+    anchors = [i for i, line in enumerate(lines) if line.startswith(b"|") and b"/nina/SKILL.md" in line]
+    if len(anchors) != 1 or b"/timea/SKILL.md" in data:
+        raise ValueError(f"Konflikt. Skontrolujte tabuľku tímu v {INDEX}.")
+    row = next(line for line in new.splitlines(True) if line.startswith(b"|") and b"/timea/SKILL.md" in line)
+    lines.insert(anchors[0] + 1, row)
+    return b"".join(lines)
+
+
+def register_ids(data, key):
     # Accept only the documented list. Never evaluate a user's JavaScript.
+    method = b"team" if key == TEAM else b"register"
     match = re.fullmatch(
-        rb'\s*(?:/\*[^*]*\*/\s*)?CompanyOS\.register\(\[\s*'
+        rb'\s*(?:/\*[^*]*\*/\s*)?CompanyOS\.' + method + rb'\(\[\s*'
         rb'("[a-z][a-z0-9-]*"(?:\s*,\s*"[a-z][a-z0-9-]*")*)\s*\]\);\s*', data)
     if not match:
-        raise ValueError(f"Neznámy formát {REGISTER}. Zosúlaďte register v kópii.")
+        raise ValueError(f"Neznámy formát {key}. Zosúlaďte register v kópii.")
     ids = re.findall(r'"([^"]+)"', match[1].decode("ascii"))
     if len(set(ids)) != len(ids):
-        raise ValueError(f"Duplicitný postup v {REGISTER}.")
+        raise ValueError(f"Duplicitný záznam v {key}.")
     return ids, match.end(1)
+
+
+def adapter_templates(data):
+    # Same language and placeholders as build-workspace.mjs. Never run local code.
+    templates = re.findall(r"^```adapter:(vzdy|delegovanie) (\S+)\n([\s\S]*?)^```$",
+                           data.decode("utf-8"), re.MULTILINE)
+    if len(templates) != 5:
+        raise ValueError("Neznámy formát šablón adaptérov.")
+    return {(kind, path): body for kind, path, body in templates}
+
+
+def upgrade_adapters(root, base, files, incoming, profiles):
+    template_file = "AI OS/Systém/Adaptéry.md"
+    if files.get(template_file) != base[template_file]:
+        raise ValueError(f"Konflikt. Skontrolujte pôvodné šablóny v {template_file}.")
+    old = adapter_templates((root / template_file).read_bytes())
+    new = adapter_templates(incoming[template_file])
+    changes = {}
+    for profile in profiles:
+        if not profile.endswith("/SKILL.md"):
+            continue
+        name = profile.split("/")[2]
+        head = (root / profile).read_text(encoding="utf-8").split("\n---\n", 1)[0]
+
+        def field(key):
+            # Only the scalar form documented in the profile template is supported.
+            values = re.findall(r"^" + key + r"""[ \t]*:[ \t]*(["']?)([^"\\\r\n]+?)\1[ \t]*$""", head, re.M)
+            if len(values) != 1:
+                raise ValueError(f"Konflikt. Skontrolujte {key.strip()} v {profile}.")
+            return values[0][1]
+
+        if field("name") != name or field("  delegation") not in ("allowed", "disabled"):
+            raise ValueError(f"Konflikt. Overte ID a delegovanie v {profile}.")
+        fields = {"id": name, "name": field("  display_name"),
+                  "role": field("  role"), "description": field("description")}
+
+        def render(body):
+            return re.sub(r"{{(id|name|role|description)}}", lambda m: fields[m[1]], body).encode()
+
+        for kind, path in old:
+            key = path.replace("{{id}}", name)
+            if kind == "delegovanie" and field("  delegation") == "disabled":
+                if key in files:
+                    raise ValueError(f"Konflikt. Profil nepovoľuje delegovanie: {key}")
+                continue
+            before = render(old[kind, path])
+            after = render(new[kind, path])
+            if files.get(key) != sha(before):
+                raise ValueError(f"Konflikt. Zosúlaďte adaptér {key} s profilom {profile} v kópii.")
+            if after != before:
+                changes[key] = after
+    return changes
+
+
+def merge_profiles(root, base, files, incoming):
+    original = (root / TEAM).read_bytes()
+    ids, offset = register_ids(original, TEAM)
+    shipped, _ = register_ids(incoming[TEAM], TEAM)
+    folders = {k.split("/")[2] for k, digest in files.items() if digest is None
+               and re.fullmatch(r"AI OS/Tím/[^/]+", k)}
+    if "timea" in ids or "timea" in folders or "AI OS/Postupy/_tim/timea.js" in files:
+        raise ValueError("Konflikt. ID timea už existuje. Zosúlaďte ho v samostatnej kópii.")
+    if not set(shipped) - {"timea"} <= set(ids) or set(ids) != folders:
+        raise ValueError(f"{TEAM} nesúhlasí s profilmi v AI OS/Tím.")
+    preserved = set()
+    for name in ids:
+        profile = f"AI OS/Tím/{name}/SKILL.md"
+        mirror = f"AI OS/Postupy/_tim/{name}.js"
+        if not files.get(profile) or not files.get(mirror):
+            raise ValueError(f"Chýba profil alebo kópia: {profile}, {mirror}")
+        if files[profile] == base.get(profile) and files[mirror] == base.get(mirror):
+            continue
+        body = (root / profile).read_bytes()
+        expected = f'CompanyOS.profile("{name}", function () {{/*\n'.encode() + body + b'*/});\n'
+        if not body.strip() or b"*/" in body or files[mirror] != sha(expected):
+            raise ValueError(f"Konflikt. Pred prechodom zosúlaďte v kópii {profile} a {mirror}.")
+        preserved.update((profile, mirror))
+        print("Zachovám profil aj jeho kópiu:", profile)
+    merged = original[:offset] + b',\n  "timea"' + original[offset:]
+    return (incoming[TEAM] if sha(original) == base[TEAM] else merged), preserved
 
 
 def process_merge(root, base, files, incoming):
     original = (root / REGISTER).read_bytes()
-    local, offset = process_ids(original)
-    shipped, _ = process_ids(incoming[REGISTER])
+    local, offset = register_ids(original, REGISTER)
+    shipped, _ = register_ids(incoming[REGISTER], REGISTER)
     old = {k.split("/")[2] for k in base if re.fullmatch(r"AI OS/Postupy/[^/]+/model\.yaml", k)}
     additions = [name for name in shipped if name not in old]
     for name in additions:
@@ -126,10 +231,10 @@ def process_merge(root, base, files, incoming):
 
 
 def plan(root, files, incoming):
-    anchors = [GUIDE, "AI OS/Tím/asistent/SKILL.md", REGISTER]
+    anchors = [GUIDE, ASSISTANT, REGISTER, TEAM]
     if not all(files.get(key) for key in anchors):
         raise ValueError("Otvorte koreň pôvodného Company OS.")
-    if files.get("AI OS/Tím/asistent/SKILL.md") == sha(incoming["AI OS/Tím/asistent/SKILL.md"]):
+    if files[ASSISTANT] == sha(incoming[ASSISTANT]) or files.get(TIMEA) == sha(incoming[TIMEA]):
         raise ValueError("Táto kópia už obsahuje cieľovú verziu.")
     scores = {v: sum(files.get(k) == h for k, h in base.items())
               for v, base in META["baselines"].items()}
@@ -140,18 +245,9 @@ def plan(root, files, incoming):
     print("Zistený základ", version, "→", META["version"])
     changes, conflicts = {}, []
     register = process_merge(root, base, files, incoming)
-    # A user-edited copywriter and its matching manual are one user-owned unit.
-    # The approval gate also lives in AGENTS.md, including for older profiles.
-    profile, mirror = "AI OS/Tím/nina/SKILL.md", "AI OS/Postupy/_tim/nina.js"
-    custom_profile = files.get(profile) != base.get(profile) or files.get(mirror) != base.get(mirror)
-    if custom_profile:
-        if not files.get(profile) or not files.get(mirror):
-            raise ValueError(f"Chýba profil alebo kópia: {profile}, {mirror}")
-        body = (root / profile).read_bytes()
-        expected = b'CompanyOS.profile("nina", function () {/*\n' + body + b'*/});\n'
-        if not body or b"*/" in body or files[mirror] != sha(expected):
-            raise ValueError(f"Konflikt. Pred prechodom zosúlaďte v kópii {profile} a {mirror}.")
-        print("Zachovám upravený profil Niny aj zhodnú kópiu. Skontrolujte pravidlá učenia v AGENTS.md.")
+    team, preserved = merge_profiles(root, base, files, incoming)
+    registers = {REGISTER: register, TEAM: team}
+    changes.update(upgrade_adapters(root, base, files, incoming, preserved))
     # Check every path component, also on case-sensitive disks.
     for key in incoming:
         for folder in Path(key).parents:
@@ -164,11 +260,11 @@ def plan(root, files, incoming):
     names = {key.casefold(): key for key in files}
     for key, data in incoming.items():
         old, current = base.get(key), files.get(key)
-        if key == REGISTER:
-            if current != sha(register):
-                changes[key] = register
+        if key in registers:
+            if current != sha(registers[key]):
+                changes[key] = registers[key]
             continue
-        if custom_profile and key in (profile, mirror):
+        if key in preserved or key in changes:
             continue
         if key in PERSONAL or key.startswith(PROTECTED):
             continue
@@ -180,11 +276,13 @@ def plan(root, files, incoming):
             continue  # unchanged upstream, keep any local customisation
         elif current == old:
             changes[key] = data
+        elif key == INDEX and current:
+            changes[key] = team_index((root / key).read_bytes(), data)
         elif key == GUIDE and current:
             merged = team_merge((root / key).read_bytes(), old, data, files)
             if merged:
                 changes[key] = merged
-                print("Zachovám vlastné riadky tímu v", key)
+                print("Zachovám vlastné riadky v", key)
             else:
                 conflicts.append(key)
         elif old and current and re.search(rb'source: "company-os [0-9.]*"', data):

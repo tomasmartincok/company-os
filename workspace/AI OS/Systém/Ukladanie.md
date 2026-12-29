@@ -4,7 +4,7 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.9.0"
+source: "company-os 0.10.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -29,6 +29,8 @@ Vyhľadaj názov aj známe varianty v príslušnom zozname a skontroluj cieľov�
 V kópii doplň skutočné dátumy, vlastníka, pôvod, názov, polia a odkazy podľa Metadát. Nahraď všetky zástupné texty vrátane značky vydania v source. Neznáme údaje označ „nezistené“ alebo null. Prázdne odkazy vynechaj. Pred uložením over, že údaje patria správnemu subjektu. Skúšky zostávajú v `AI OS/Ukážky/<vetva>/`. Zmeny šablón platia iba pre budúce kópie.
 
 Pri kartách oddelení, rolí, zdrojov, nástrojov a automatizácií použi vzory a umiestnenie podľa [[AI OS/Systém/Kontextová mapa.md|mapy firmy]]. Adresáre vytváraj iba na základe potreby pri schválenom uložení.
+
+Pri marketingovej úlohe najprv otvor [[AI OS/Systém/Marketing.md|pravidlá pre značky]]. Použi existujúce umiestnenie a schválený rozsah. Šablóny manuálu, registra, histórie a výsledkov sú prázdne vzory. Do súborov systému nevkladaj údaje používateľa.
 
 ## Prehľad klientov a projektov
 
