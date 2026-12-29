@@ -3,19 +3,19 @@ process:
   id: denny-zapis
   title: Denný zápis
   category: Každodenná práca
-  version: "1.1"
-  updated: "2026-12-04"
+  version: "1.2"
+  updated: "2026-12-29"
   owner: Používateľ
   say: Zapíš dnešok.
   trigger: >-
     Používateľ povie „zapíš dnešok“, „končím“ alebo „to je na dnes“, alebo
     asistent na konci pracovného rozhovoru ponúkne zápis.
   input: Dnešný rozhovor, zmenené súbory v Práca a Pracovná tabuľa.
-  output: Krátky zápis v Denník/RRRR-MM-DD.md a jeden ďalší krok na Pracovnej tabuli.
+  output: Po potvrdení zápis v Denník/RRRR-MM-DD.md a ďalší krok na Pracovnej tabuli. Pri zrušení bez zmien.
   description: >-
     Na konci dňa vznikne heslovitý zápis, čomu sa človek venoval, čo sa rozhodlo
     a čo je ďalší krok. Po týždňoch z neho vidno, kam išiel čas a čo sa nehýbe.
-  start: datum
+  start: podklady
 owners:
   - Používateľ
   - Asistent
@@ -25,30 +25,6 @@ notes:
   - Do zápisu nepatria heslá, prístupové údaje ani citlivé údaje o klientoch.
   - Čo sa nedá overiť zo súborov alebo rozhovoru, asistent nevymýšľa; opýta sa.
 nodes:
-  - id: datum
-    type: decision
-    title: Existuje už dnešný zápis?
-    map_title: Dnešný zápis už existuje?
-    owner: Asistent
-    detail: >-
-      Zistiť dnešný dátum a pozrieť, či existuje súbor Denník/RRRR-MM-DD.md.
-    branches:
-      - label: Nie
-        target: zalozenie
-      - label: Áno
-        target: podklady
-  - id: zalozenie
-    type: action
-    title: Založiť dnešný súbor
-    owner: Asistent
-    detail: >-
-      Vytvoriť Denník/RRRR-MM-DD.md s hlavičkou podľa AI OS/Systém/Metadáta.md
-      (type daily) a nadpisom s dátumom.
-    evidence:
-      - Súbor má hlavičku a nadpis s dátumom
-    branches:
-      - label: Pokračovať
-        target: podklady
   - id: podklady
     type: action
     title: Zistiť, čo sa dnes robilo
@@ -77,12 +53,43 @@ nodes:
     title: Sedí návrh?
     owner: Používateľ
     human: true
-    detail: Používateľ návrh potvrdí alebo povie, čo zmeniť, pridať či vynechať.
+    detail: Počkať na potvrdenie, úpravu alebo zrušenie. Dovtedy nič nezapisovať ani nezakladať súbor.
     branches:
       - label: Áno
-        target: ulozenie
+        target: datum
       - label: Zmeniť
         target: navrh
+      - label: Zrušiť
+        target: zrusene
+  - id: zrusene
+    type: terminal
+    title: Návrh zrušený
+    owner: Používateľ
+    detail: Denník aj Pracovná tabuľa zostávajú bez zmeny.
+  - id: datum
+    type: decision
+    title: Existuje už dnešný zápis?
+    map_title: Dnešný zápis už existuje?
+    owner: Asistent
+    detail: >-
+      Po potvrdení overiť dátum a pozrieť, či existuje súbor Denník/RRRR-MM-DD.md.
+    branches:
+      - label: Nie
+        target: zalozenie
+      - label: Áno
+        target: ulozenie
+  - id: zalozenie
+    type: action
+    title: Založiť dnešný súbor
+    owner: Asistent
+    detail: >-
+      Vytvoriť Denník/RRRR-MM-DD.md s hlavičkou podľa AI OS/Systém/Metadáta.md
+      (type daily) a nadpisom s dátumom.
+    evidence:
+      - Súbor má hlavičku a nadpis s dátumom
+    branches:
+      - label: Pokračovať
+        target: ulozenie
   - id: ulozenie
     type: action
     title: Uložiť zápis a ďalší krok

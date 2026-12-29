@@ -3,8 +3,8 @@ process:
   id: system-nastavenie
   title: Nastavenie pracovného systému
   category: Nastavenie systému
-  version: "1.4"
-  updated: "2026-12-04"
+  version: "1.5"
+  updated: "2026-12-29"
   owner: Používateľ
   say: Začnime nastavenie.
   trigger: Používateľ povie „Začnime nastavenie“ alebo sú profily prázdne.
@@ -141,10 +141,11 @@ nodes:
     owner: Asistent
     detail: >-
       Na Pracovnej tabuli odškrtnúť hotové prvé kroky a do časti Teraz dať jeden
-      ďalší krok. Pridať krátky zápis do Denníka podľa postupu denny-zapis.
+      ďalší krok. Ponúknuť zápis podľa postupu denny-zapis. Pri odmietnutí
+      pokračovať bez zápisu do Denníka.
     evidence:
       - Tabuľa má jeden ďalší krok
-      - Denník má dnešný zápis
+      - Denník sa zmenil iba po potvrdení návrhu
     branches:
       - label: Hotovo
         target: hotovo

@@ -27,7 +27,7 @@ Tento priečinok je pracovný systém jedného človeka alebo firmy. Súbory sú
 | `O mne.md` | kto je používateľ, ako komunikuje a rozhoduje | po potvrdení osobnej preferencie |
 | `Prehľad firmy.md` | firma alebo pracovné miesto, ponuka, zákazníci, priority, rozhodnutia | po potvrdení faktu alebo rozhodnutia |
 | `Pracovná tabuľa.md` | čo sa robí teraz, na čo sa čaká, čo je hotové | pri každej zmene stavu práce |
-| `Inbox/` | nespracované podklady | nikdy; iba čítaš a triediš. Pôvodný súbor po spracovaní zostáva. |
+| `Inbox/` | nespracované podklady | pri triedení zapisuj iba stav v `Inbox/README.md`. Pôvodné súbory zachovaj. |
 | `Práca/` | klienti, projekty a oblasti; každý subjekt má vlastný priečinok | výstup práce pre daný subjekt |
 | `Znalosti/` | zdroje, spracované poznatky a nápady | po spracovaní podkladu alebo zachytení nápadu |
 | `Denník/` | jeden súbor na deň, `RRRR-MM-DD.md` | podľa postupu `denny-zapis`: na požiadanie alebo po prijatej ponuke, vždy po potvrdení |
