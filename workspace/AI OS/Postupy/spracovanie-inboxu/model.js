@@ -4,7 +4,7 @@ process:
   id: spracovanie-inboxu
   title: Spracovanie inboxu
   category: Každodenná práca
-  version: "1.1"
+  version: "1.2"
   updated: "2026-12-29"
   owner: Používateľ
   say: Spracuj inbox.
@@ -107,6 +107,8 @@ nodes:
     map_title: Uložiť s hlavičkou
     owner: Asistent
     detail: >-
+      Podľa AI OS/Systém/Ukladanie.md pri novom dokumente vybrať príslušnú
+      šablónu a pri zmene karty obnoviť prehľad klientov a projektov.
       Zdroj skopírovať do Znalosti/Zdroje. Zhrnutie alebo záver uložiť do
       Znalosti/Poznatky s poliami sources a certainty. Výstup ku klientovi alebo
       projektu uložiť do jeho priečinka v Práca; úlohu zapísať na Pracovnú
@@ -126,7 +128,7 @@ nodes:
     detail: >-
       Pod nadpis doplniť riadok „Súvisí s“ s najviac piatimi odkazmi na
       existujúce súvisiace dokumenty. V tých dokumentoch doplniť spätný odkaz.
-      Nový dokument pripísať do zoznamu v README.md jeho priečinka. Odkazy písať
+      Záznam prepojiť podľa pravidiel pre zoznamy v Ukladaní. Odkazy písať
       s celou cestou podľa AI OS/Systém/Ukladanie.md.
     evidence:
       - Každý odkaz vedie na existujúci súbor

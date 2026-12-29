@@ -5,5 +5,7 @@ CompanyOS.register([
   "system-tvorba-zamestnanca",
   "system-tvorba-postupu",
   "spracovanie-inboxu",
-  "kontrola-second-brainu"
+  "kontrola-second-brainu",
+  "vyhladavanie-informacii",
+  "riesenie-problemov"
 ]);

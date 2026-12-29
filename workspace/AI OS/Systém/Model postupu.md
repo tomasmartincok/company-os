@@ -4,7 +4,7 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.7.1"
+source: "company-os 0.8.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -23,6 +23,20 @@ Obidva varianty používajú rovnaký formát. Pri tvorbe sa riaďte [[AI OS/Pos
 - **Pokročilý postup** má samostatné vetvy. Pri objednávke skontrolujte dostupnosť. Pri skladovej položke pripravte návrh termínu, pri chýbajúcej vyžiadajte termín od zodpovednej osoby. Pred odoslaním overte položky aj termín a vyžiadajte si schválenie presného obsahu a príjemcu.
 
 V oboch prípadoch vyplňte `process.input` a `process.output`, kroky zapíšte do `nodes` a do `evidence` uveďte, ako výsledok overiť. Ak kontrola zlyhá, zastavte ďalšiu prácu a vráťte sa ku kroku, kde chyba vznikla.
+
+## Podklady konkrétneho kroku
+
+V schéme 1 sú nasledujúce polia na úrovni kroku voliteľné. Vyplň len potrebné. Prvé tri sú zoznamy neprázdnych textov. Uveď cesty od koreňa, názov prílohy alebo konkrétny údaj od človeka. Pri opakovanom postupe uveď, ako vybrať správny súbor pre daného klienta a úlohu. Chýbajúci vstup nikdy nedopĺňaj z iného projektu.
+
+| Pole | Úloha |
+|---|---|
+| `inputs` | Vstupy tejto zákazky alebo výsledok skoršieho kroku |
+| `references` | Stále pravidlá, platný cenník, šablóna |
+| `outputs` | Čo vznikne a kde, prípadne len odpoveď v chate |
+| `evidence` | Ako overiť výsledok pred pokračovaním |
+| `on_failure` | Jedna textová inštrukcia, čo zastaviť a čo treba opraviť. Prechod medzi krokmi vždy určuje vetva v `branches`. |
+
+Ak polia chýbajú, platí pôvodný opis a vstup a výstup celého postupu. Staršie modely netreba prepisovať. Pred pokračovaním po chybe over opravu aj potrebné schválenie.
 
 ## Súbory postupu
 
@@ -44,30 +58,61 @@ process:
   say: Priprav ponuku pre …   # voliteľné; krátka veta, ktorou ho používateľ spustí; manuál ju ukáže v Prehľade
   version: "1.0"
   updated: "2026-11-23"
-  owner: Meno človeka, ktorý za postup zodpovedá
-  trigger: Čo postup spúšťa.
-  input: Čo musí byť k dispozícii.
-  output: Čo má vzniknúť.
-  description: Jedna až dve vety, na čo postup slúži.
-  start: prvy_krok
+  owner: Meno človeka
+  trigger: Používateľ požiada o návrh ponuky.
+  input: Dopyt klienta a platný cenník.
+  output: Návrh ponuky na kontrolu v rozhovore.
+  description: Prepočítať dopyt podľa cenníka a predložiť ho na schválenie.
+  start: vstup
 owners:            # voliteľné; ak je zoznam uvedený, každý vlastník kroku v ňom musí byť
   - Meno človeka
   - Meno zamestnanca
 notes:             # voliteľné; hranice a čo robiť pri chybe
   - Zamestnanec nič neodosiela.
 nodes:
+  - id: vstup
+    type: decision
+    title: Máme dopyt aj platný cenník?
+    owner: Meno zamestnanca
+    detail: Overiť číslo dopytu a platnosť cenníka.
+    branches:
+      - { label: Áno, target: prvy_krok }
+      - { label: Nie, target: chyba }
+  - id: chyba
+    type: terminal
+    title: Čakáme na podklady
+    owner: Meno zamestnanca
+    detail: Vypýtať chýbajúci dokument.
   - id: prvy_krok
     type: action            # action, decision alebo terminal
-    title: Názov kroku
-    map_title: Kratší názov do mapy   # voliteľné
+    title: Prepočítať rozpočet podľa cenníka
+    map_title: Rozpočet   # voliteľné
     owner: Meno zamestnanca
     human: false            # true, ak v kroku rozhoduje alebo koná človek
-    detail: Čo presne sa má urobiť a z čoho.
+    detail: Porovnať položky dopytu s platným cenníkom.
+    inputs: ["Dopyt vybraný podľa čísla zákazky v karte klienta"]
+    references: ["Schválený cenník z odkazu v Prehľad firmy.md"]
+    outputs: ["Návrh rozpočtu v rozhovore"]
+    on_failure: Pri chýbajúcej cene zastaviť kalkuláciu a vypýtať si potvrdenie.
     evidence:               # voliteľné; podľa čoho sa spozná, že je hotovo
-      - Výsledok je uložený pri klientovi
+      - Každá položka má zdroj ceny a súčet bol overený
     branches:
       - label: Pokračovať
-        target: dalsi_krok
+        target: kontrola
+  - id: kontrola
+    type: decision
+    title: Potvrdzujete návrh?
+    owner: Meno človeka
+    human: true
+    detail: Počkať na kontrolu návrhu a súčtu.
+    branches:
+      - { label: Áno, target: hotovo }
+      - { label: Upraviť, target: vstup }
+  - id: hotovo
+    type: terminal
+    title: Návrh je potvrdený
+    owner: Meno zamestnanca
+    detail: Ponechať schválený návrh v rozhovore. Nič neodosielať.
 ```
 
 Pravidlá, ktoré manuál kontroluje:

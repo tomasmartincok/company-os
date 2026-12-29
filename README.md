@@ -4,9 +4,24 @@ Pracovný systém firmy alebo jednotlivca v obyčajných súboroch, tzv. second 
 
 Beží v aplikácii **Codex** (ChatGPT na počítači), **Claude Code** alebo **Google Antigravity**. Voliteľne ho otvoríte aj v Obsidiane.
 
-## Čo sa mení vo verzii 0.7.1
+## Čo sa mení vo verzii 0.8.0
 
-**Už používate 0.6.0, 0.6.1, 0.6.2 alebo 0.7.0?** Otvorte [návod na aktualizáciu](UPDATE.md). Najprv uvidíte zoznam zmien. Po súhlase vznikne záloha a nová pracovná kópia. Pôvodný priečinok zostane zachovaný.
+**Už používate 0.6.0, 0.6.1, 0.6.2, 0.7.0 alebo 0.7.1?** Otvorte [návod na aktualizáciu](UPDATE.md). Najprv uvidíte zoznam zmien. Po súhlase vznikne záloha a nová pracovná kópia. Pôvodný priečinok zostane zachovaný.
+
+### Vyskúšajte na vlastnom projekte
+
+1. **„Založ mi klienta a projekt podľa týchto poznámok.“** Asistent najprv preverí existujúce záznamy. Má šablóny pre klienta, projekt, stretnutie, rozhodnutie, poznatok a nápad.
+2. **„Na koho čakáme?“** Prehľad zostaví z kariet klientov a projektov. Pri uloženej zmene stavu obnoví príslušný riadok v `Práca/README.md`.
+3. **„Kde sme sa dohodli na termíne?“** Vyhľadávanie s dôkazmi ukáže miesto v pôvodnom dokumente, rozdiely aj to, čo chýba.
+4. **„Ulož, kde sme skončili, a počkaj na schválenie.“** Pri návrate v novom chate sa overí konkrétna úloha, posledný výsledok a oprávnenie pokračovať.
+5. **„Pri kalkulácii použi tento cenník a bez ceny zastav.“** Pri jednotlivých krokoch možno uviesť vstupy, pravidlá, výstupy a pokyn pri chybe. Pribudli aj v manuáli. Staršie postupy zostávajú použiteľné.
+6. **„Skontroluj iba tento projekt.“** Vyberte si rýchlu kontrolu zmien, jednu oblasť alebo úplnú kontrolu po dávkach. Asistent uvedie aj vynechané miesta.
+7. **„Nefunguje mi Nina.“** Asistent najskôr overí priečinok a príslušné súbory. Pomoc pri chybách nájdete aj na začiatku dokumentu [Začnite tu](workspace/Začnite%20tu.md).
+8. **„Túto opravu používaj len pre tohto klienta.“** Pred trvalou zmenou si potvrdíte presné pravidlo, jeho rozsah a miesto uloženia.
+
+Tieto úlohy spúšťate v rozhovore nad súbormi, ku ktorým má asistent prístup. Na pozadí nič nebeží. Manuál slúži na prezeranie postupov a tímu.
+
+## Čo priniesla verzia 0.7.1
 
 - Pri odloženom podklade vidíte dôvod aj podmienku návratu. Asistent preverí aj odklady zo starších verzií.
 - Ak skúšku zavolania zamestnanca odložíte, na pracovnej tabuli zostane úloha overiť ho.
@@ -91,9 +106,9 @@ Príkazy sa objavia v **novom rozhovore** otvorenom v tomto priečinku.
 |---|---|
 | Agent hovorí, že nemá prístup k súborom | ste v ChatGPT alebo Claude na webe. Otvorte priečinok v Codexe alebo Claude Code. |
 | Po inštalácii je váš priečinok prázdny | rozhovor nebol otvorený vo vašom priečinku a systém sa nainštaloval inde. Opýtajte sa agenta: „Do ktorého priečinka si inštaloval?“ Potom otvorte ako projekt svoj priečinok a inštalačnú vetu vložte znova. |
-| V novom rozhovore asistent o vás nič nevie alebo nepozná Olivera | rozhovor nie je otvorený vo vašom priečinku. Opýtajte sa: „V akom priečinku pracuješ?“ Ak to nie je ten váš, vyberte ho v aplikácii a otvorte nový rozhovor. |
-| Nový zamestnanec sa nedá zavolať príkazom | pri jeho vytváraní ste nepovolili zápis do `.claude`, `.agents` alebo `.codex`. Napíšte „Skontroluj tím“ a povolenie potvrďte. |
-| `/nina` alebo `@Nina` sa neobjaví | otvorte nový rozhovor v koreni priečinka (tam, kde je `AGENTS.md`). Ak to nepomôže, reštartujte aplikáciu a napíšte „Skontroluj tím“. Oslovenie menom („Nina, …“) funguje vždy. |
+| V novom rozhovore asistent o vás nič nevie alebo nepozná Olivera | overte umiestnenie a vyplnenie profilov. Opýtajte sa: „V akom priečinku pracuješ?“ Ak to nie je ten váš, vyberte ho v aplikácii a otvorte nový rozhovor. |
+| Nový zamestnanec sa nedá zavolať príkazom | overte povolenie na zápis do `.claude`, `.agents` alebo `.codex`. Napíšte „Skontroluj tím“ a povolenie potvrďte. |
+| `/nina` alebo `@Nina` sa neobjaví | otvorte nový rozhovor v koreni priečinka (tam, kde je `AGENTS.md`). Ak to nepomôže, reštartujte aplikáciu a napíšte „Skontroluj tím“. Ak je profil dostupný, skúste aj oslovenie „Nina, …“. |
 | Codex hlási `unknown agent_type` | priečinku nie je udelená dôvera. Pri otvorení potvrďte, že mu dôverujete. |
 | V priečinku chýba `.agents` alebo `.codex` po inštalácii v Codexe | nepotvrdili ste povolenie zápisu do skrytých priečinkov. Napíšte agentovi: „Dokonči kopírovanie .agents a .codex podľa INSTALL.md.“ a povolenie potvrďte. |
 | Po presune chýbajú asistenti | presunuli ste priečinok bez skrytých priečinkov `.claude`, `.agents`, `.codex`. Presuňte celý priečinok. |

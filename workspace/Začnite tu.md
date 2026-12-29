@@ -4,7 +4,7 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.7.1"
+source: "company-os 0.8.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -17,13 +17,24 @@ Tento priečinok je váš pracovný systém. AI asistent si z neho číta, kto s
 
 Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGPT na počítači alebo Codex CLI) alebo **Claude Code**, prípadne v **Google Antigravity**. V Codexe pri prvom otvorení potvrďte, že priečinku dôverujete.
 
+## Keď niečo nefunguje
+
+| Čo vidíte | Čo vyskúšať ako prvé |
+|---|---|
+| Asistent ma nepozná alebo neviem pokračovať | Otvorte ako projekt priečinok, v ktorom vidíte tento dokument, `AGENTS.md` a `O mne.md`. V novom rozhovore zadajte „Otestuj Second Brain bez zápisu.“ |
+| Nina sa nezobrazuje | Skúste „Nefunguje mi Nina. Over jej profil a príkaz bez zmien.“ Ak sú súbory v poriadku, otvorte nový chat. |
+| Neviem nájsť alebo uložiť dokument | „Ukáž mi cestu k projektu [názov] a over, či už tam [dokument] existuje.“ Pri probléme s oprávnením skontrolujte otvorený priečinok a presnú správu aplikácie. |
+| Mapa postupu sa nenačíta | Otvorte lokálny súbor `AI OS/Manuál.html` v prehliadači. Asistentovi pošlite názov postupu a znenie chyby bez súkromných údajov. |
+
+Ak rozhovor nevidí firemné súbory, najprv skontrolujte otvorený projekt. Ďalšiu kópiu firmy nezakladajte.
+
 ## Tri fázy
 
 ### Fáza 1: Nastavenie (asi 20 minút)
 
 - [ ] Ak máte podklady (popis práce, profil firmy, komunikačný manuál), vložte ich do priečinka `Inbox`.
 - [ ] Napíšte: **„Začnime nastavenie.“** Asistent Oliver sa vás opýta na vás a vašu prácu a odpovede uloží.
-- [ ] Otvorte **nový rozhovor v tomto priečinku** a opýtajte sa: „Čo o mne a mojej firme vieš?“ Odpovie z uložených súborov. Ak nevie nič, rozhovor nie je otvorený vo vašom priečinku; vyberte ho v aplikácii a skúste to znova.
+- [ ] Otvorte **nový rozhovor v tomto priečinku** a opýtajte sa: „Čo o mne a mojej firme vieš?“ Odpovie z uložených súborov. Ak nevie nič, overte otvorený priečinok aj obsah profilov podľa časti „Keď niečo nefunguje“.
 
 ### Vyskúšajte, čo už je pripravené (10 minút)
 
@@ -43,6 +54,19 @@ Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGP
 - [ ] V novom rozhovore ho zavolajte a vyskúšajte na dvoch vstupoch.
 
 Podrobné prompty na skopírovanie sú v `AI OS/Ukážky/Pracovný list.md`.
+
+## Prvý projekt bez školiteľa
+
+Skúste postupne tieto vety s vlastnými údajmi. Namiesto textu v hranatých zátvorkách doplňte svoje zadanie.
+
+1. „Založ klienta [meno] a projekt [názov]. Najprv over, či ich už máme.“
+2. „Ulož k nemu tieto poznámky zo stretnutia. Oddeľ dohody, návrhy a úlohy.“
+3. „Kde sme sa dohodli na termíne? Ukáž mi presné miesto v podklade.“
+4. „Priprav návrh ponuky. Zastav sa pred schválením, ulož rozpracovaný stav a nič neposielaj.“
+5. V novom chate skúste „Kde sme s touto ponukou skončili? Ukáž mi, čo ešte chýba.“
+6. „Ukáž mi otvorené projekty a na koho čakáme.“ Neskôr skúste „Rýchlo skontroluj zmeny“, „Skontroluj iba projekt [názov]“ alebo „Skontroluj celý Second Brain po dávkach“.
+
+Keď opravíte výsledok, môžete dodať „iba teraz“ alebo „pre tohto klienta aj nabudúce“. Pred trvalou zmenou vám asistent ukáže pravidlo a miesto uloženia.
 
 ## Tri otázky po nastavení
 

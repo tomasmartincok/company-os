@@ -4,7 +4,7 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-12-04"
 owner: "neurčený"
-source: "company-os 0.7.1"
+source: "company-os 0.8.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -79,7 +79,7 @@ Konkrétne miesto v priečinku `Práca`.
 Čo zamestnanec nikdy neurobí sám.
 
 ## Naučené opravy
-Potvrdené trvalé pravidlá z opráv výsledkov, každé s dátumom.
+Pri oprave otvor `AI OS/Systém/Pravidlá učenia.md`. Až po potvrdení znenia, rozsahu a miesta odkáž na uložené pravidlo s dátumom.
 ```
 
 ## Polia hlavičky

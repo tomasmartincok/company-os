@@ -210,7 +210,7 @@
   /* Vety, ktorými používateľ spúšťa postupy (process.say) a dve vety bez postupu. */
   const SAY_EXTRA = [
     ['Čo o mne vieš?', 'Kontrola, či asistent pozná váš profil. Najlepšie v novom rozhovore.'],
-    ['Skontroluj tím.', 'Overí zamestnancov a doplní, čo chýba, keď sa niekto nedá zavolať.']
+    ['Skontroluj tím.', 'Ak sa zamestnanec nedá zavolať, asistent preverí príčinu a navrhne opravu.']
   ];
   function sayings() {
     const rows = [];
@@ -460,6 +460,23 @@
 
   function meta(label, value) { return value ? el('div', {}, [el('dt', { text: label }), el('dd', { text: value })]) : null; }
 
+  function stepDetails(step) {
+    const rows = [];
+    function row(label, values) {
+      if (!values.length) return;
+      rows.push(el('div', {}, [
+        el('dt', { text: label }),
+        values.map(text => el('dd', { text }))
+      ]));
+    }
+    row('Vstupy', step.inputs);
+    row('Podklady a pravidlá', step.references);
+    row('Výstupy', step.outputs);
+    row('Ako overiť výsledok', step.evidence);
+    if (step.onFailure) row('Pri chybe', [step.onFailure]);
+    return rows.length ? el('dl', { class: 'step-details' }, rows) : null;
+  }
+
   function renderProcess(id) {
     const e = entries.get(id), cat = categoryOf(id);
     const main = shell('postupy', processSide(cat, id));
@@ -503,7 +520,8 @@
         el('div', { class: 'step-body' }, [el('h3', { text: s.title }), el('p', { class: 'badges' }, badges), el('p', { text: s.detail })])
       ]);
       const body = item.lastChild;
-      if (s.evidence.length) body.append(el('p', { class: 'evidence' }, [el('strong', { text: 'Ako spoznám, že je hotovo: ' }), s.evidence.join('; ') + '.']));
+      const details = stepDetails(s);
+      if (details) body.append(details);
       if (s.branches.length) {
         const ul = el('ul', { class: 'branches' });
         for (const b of s.branches) ul.append(el('li', {}, [b.label + ' → ', el('a', { href: '#' + id + '/' + b.target, text: 'krok ' + b.targetNumber })]));

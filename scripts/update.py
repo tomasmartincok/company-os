@@ -14,6 +14,7 @@ META = {}
 PERSONAL = {"O mne.md", "Pracovná tabuľa.md", "Prehľad firmy.md"}
 PROTECTED = ("Práca/", "Znalosti/", "Inbox/", "Denník/")
 GUIDE = "AGENTS.md"
+REGISTER = "AI OS/Postupy/register.js"
 
 
 def sha(data):
@@ -78,8 +79,46 @@ def team_merge(data, original, new, files):
     return b"".join(lines)
 
 
+def process_ids(data):
+    # Accept only the documented list. Never evaluate a user's JavaScript.
+    match = re.fullmatch(
+        rb'\s*(?:/\*[^*]*\*/\s*)?CompanyOS\.register\(\[\s*'
+        rb'("[a-z][a-z0-9-]*"(?:\s*,\s*"[a-z][a-z0-9-]*")*)\s*\]\);\s*', data)
+    if not match:
+        raise ValueError(f"Neznámy formát {REGISTER}. Zosúlaďte register v kópii.")
+    ids = re.findall(r'"([^"]+)"', match[1].decode("ascii"))
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"Duplicitný postup v {REGISTER}.")
+    return ids, match.end(1)
+
+
+def process_merge(root, base, files, incoming):
+    original = (root / REGISTER).read_bytes()
+    local, offset = process_ids(original)
+    shipped, _ = process_ids(incoming[REGISTER])
+    old = {k.split("/")[2] for k in base if re.fullmatch(r"AI OS/Postupy/[^/]+/model\.yaml", k)}
+    additions = [name for name in shipped if name not in old]
+    for name in additions:
+        if name in local or f"AI OS/Postupy/{name}" in files:
+            raise ValueError(f"Konflikt. Vlastný postup má rovnaké ID ako nový postup: {name}")
+    folders = {k.split("/")[2] for k, digest in files.items() if digest is None
+               and re.fullmatch(r"AI OS/Postupy/[^_/][^/]*", k)}
+    if not old.issubset(local) or set(local) != folders:
+        raise ValueError(f"{REGISTER} nesúhlasí s pôvodnými postupmi alebo ich priečinkami.")
+    for name in set(local) - old:
+        for ext in ("yaml", "js"):
+            key = f"AI OS/Postupy/{name}/model.{ext}"
+            if not files.get(key):
+                raise ValueError(f"{REGISTER} odkazuje na neúplný postup. Chýba {key}.")
+    if sha(original) == base[REGISTER]:
+        return incoming[REGISTER]
+    # Keep the original order, comments and spacing, inserting only the new IDs.
+    added = "".join(f',\n  "{name}"' for name in additions).encode("ascii")
+    return original[:offset] + added + original[offset:]
+
+
 def plan(root, files, incoming):
-    anchors = [GUIDE, "AI OS/Tím/asistent/SKILL.md", "AI OS/Postupy/register.js"]
+    anchors = [GUIDE, "AI OS/Tím/asistent/SKILL.md", REGISTER]
     if not all(files.get(key) for key in anchors):
         raise ValueError("Otvorte koreň pôvodného Company OS.")
     if files.get("AI OS/Tím/asistent/SKILL.md") == sha(incoming["AI OS/Tím/asistent/SKILL.md"]):
@@ -92,6 +131,19 @@ def plan(root, files, incoming):
         raise ValueError("Nejednoznačná verzia. Skontrolujte vydanie a lokálne zmeny.")
     print("Zistený základ", version, "→", META["version"])
     changes, conflicts = {}, []
+    register = process_merge(root, base, files, incoming)
+    # A user-edited copywriter and its matching manual are one user-owned unit.
+    # The approval gate also lives in AGENTS.md, including for older profiles.
+    profile, mirror = "AI OS/Tím/nina/SKILL.md", "AI OS/Postupy/_tim/nina.js"
+    custom_profile = files.get(profile) != base.get(profile) or files.get(mirror) != base.get(mirror)
+    if custom_profile:
+        if not files.get(profile) or not files.get(mirror):
+            raise ValueError(f"Chýba profil alebo kópia: {profile}, {mirror}")
+        body = (root / profile).read_bytes()
+        expected = b'CompanyOS.profile("nina", function () {/*\n' + body + b'*/});\n'
+        if not body or b"*/" in body or files[mirror] != sha(expected):
+            raise ValueError(f"Konflikt. Pred prechodom zosúlaďte v kópii {profile} a {mirror}.")
+        print("Zachovám upravený profil Niny aj zhodnú kópiu. Skontrolujte pravidlá učenia v AGENTS.md.")
     # Check every path component, also on case-sensitive disks.
     for key in incoming:
         for folder in Path(key).parents:
@@ -104,6 +156,12 @@ def plan(root, files, incoming):
     names = {key.casefold(): key for key in files}
     for key, data in incoming.items():
         old, current = base.get(key), files.get(key)
+        if key == REGISTER:
+            if current != sha(register):
+                changes[key] = register
+            continue
+        if custom_profile and key in (profile, mirror):
+            continue
         if key in PERSONAL or key.startswith(PROTECTED):
             continue
         if key in files and current == sha(data):

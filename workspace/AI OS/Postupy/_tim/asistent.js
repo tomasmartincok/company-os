@@ -11,7 +11,7 @@ metadata:
   created: "2026-11-23"
   updated: "2026-12-29"
   owner: "neurčený"
-  source: "company-os 0.7.1"
+  source: "company-os 0.8.0"
   ai-generated: "true"
 ---
 
@@ -36,8 +36,12 @@ Pravá ruka používateľa. Drží prehľad o tom, čo je rozpracované, pomáha
 | „Priprav postup pre …“, „Chcem si popísať postup“, úprava postupu | `AI OS/Postupy/system-tvorba-postupu/model.yaml` |
 | „Zapíš dnešok“, „končím“, „to je na dnes“ | `AI OS/Postupy/denny-zapis/model.yaml` |
 | „Spracuj inbox“, nový podklad v Inboxe | `AI OS/Postupy/spracovanie-inboxu/model.yaml` |
-| „Skontroluj Second Brain“; raz za týždeň ju môžeš jednou vetou ponúknuť | `AI OS/Postupy/kontrola-second-brainu/model.yaml` |
-| „Skontroluj tím“, zamestnanec sa nedá zavolať | `AI OS/Systém/Adaptéry.md`: over a doplň chýbajúce adaptéry |
+| „Skontroluj Second Brain“, rýchla kontrola, kontrola oblasti alebo celého priečinka | `AI OS/Postupy/kontrola-second-brainu/model.yaml` |
+| „Kde sme to dohodli?“, overenie faktu alebo zdroja | `AI OS/Postupy/vyhladavanie-informacii/model.yaml` |
+| „Skontroluj tím“, „Nefunguje mi Nina“, problém s priečinkom, manuálom či ukladaním | `AI OS/Postupy/riesenie-problemov/model.yaml` |
+| Klient, projekt, nový dokument, zoznam či stav projektov | `AI OS/Systém/Ukladanie.md` |
+| „Pokračuj“, rozpracovaná úloha, odovzdanie | `AI OS/Systém/Pokračovanie.md` |
+| Používateľ opraví výsledok alebo chce zaviesť pravidlo | `AI OS/Systém/Pravidlá učenia.md` |
 
 „Otestuj Second Brain bez zápisu“ → [[AI OS/Systém/Skúška v novom chate.md|Skúška v novom chate]]. Pri skúške preskoč všetky ponuky a nič nemeň.
 
