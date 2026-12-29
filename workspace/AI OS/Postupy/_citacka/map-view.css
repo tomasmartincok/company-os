@@ -1,0 +1,107 @@
+/* Vzťahy na mape sú HTML prvky. Spojnice sa prispôsobia aj dlhším názvom. */
+.company-map {
+  --wire: var(--mist);
+  --bridge: clamp(2.5rem, 5vw, 4.75rem);
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.company-map h1, .company-map h2, .company-map h3, .company-map p { margin: 0; }
+.company-map .hero h1 { margin-bottom: .35rem; }
+.company-map select, .company-map button {
+  max-width: 100%; min-width: 0; font: inherit; color: var(--ink);
+  text-align: left; cursor: pointer; border: 1px solid var(--line); background: var(--panel);
+  border-radius: 3px; min-height: 44px; line-height: 1.35; padding: .65rem .8rem;
+}
+.company-map button:disabled { cursor: default; color: var(--muted); background: var(--soft); }
+.company-map button:not(:disabled):hover, .company-map select:not(:disabled):hover { border-color: var(--coral); }
+.company-map select:focus-visible, .company-map summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.cm-controls { display: grid; grid-template-columns: 1fr 1fr 1.6fr auto; gap: .75rem; align-items: end; }
+.cm-controls label { display: grid; min-width: 0; gap: .25rem; }
+.cm-caption { font-size: .86rem; font-weight: 600; color: var(--ink-2); }
+.cm-controls select { width: 100%; }
+.cm-status { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+.cm-tip { border-left: 3px solid var(--coral); padding-left: 1rem; font-size: .95rem; }
+.cm-focus {
+  display: grid; align-items: center;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr);
+  gap: var(--bridge); padding: 1.25rem; border: 1px solid var(--line);
+  background: radial-gradient(circle, var(--line) 1px, transparent 1px) center / 16px 16px, var(--bg);
+}
+.cm-center {
+  grid-column: 2; grid-row: 1; background: var(--ink); color: var(--panel);
+  padding: clamp(.85rem, 1.6vw, 1.4rem); border-top: 4px solid var(--coral);
+  border-radius: 3px; z-index: 1;
+}
+.cm-center h2 { font-size: clamp(1.05rem,2vw,1.45rem); margin: .4rem 0 0; }
+.cm-center dl { display: grid; gap: .5rem; margin: 1rem 0 0; line-height: 1.32; }
+.cm-center dt { font-size: .81rem; opacity: .8; }
+.cm-center dd { margin: 0; font-size: .95rem; font-weight: 600; }
+.cm-center p, .cm-links { margin-top: .9rem; font-size: .9rem; }
+.cm-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.cm-links a { color: inherit; }
+.cm-links a:hover { text-decoration-thickness: 2px; }
+.cm-side { display: grid; grid-row: 1; align-content: center; grid-template-columns: minmax(0,1fr); gap: .5rem; }
+.cm-in { grid-column: 1; }
+.cm-out { grid-column: 3; }
+.cm-side h3, .cm-affected h3 { font-size: .95rem; color: var(--ink-2); }
+.cm-side ul { margin: 0; padding: 0; list-style: none; position: relative; }
+.cm-side li { position: relative; padding: .3rem 0; }
+.cm-side li::before, .cm-side li::after, .cm-side ul::before, .cm-side ul::after {
+  content: ''; position: absolute; pointer-events: none;
+}
+.cm-side li::before, .cm-side ul::before {
+  width: calc(var(--bridge) / 2 + 1px); border-top: 2px solid var(--wire); top: 50%;
+}
+.cm-side li::after { top: 0; bottom: 0; border-left: 2px solid var(--wire); }
+.cm-side li:first-child::after { top: 50%; }
+.cm-side li:last-child::after { bottom: 50%; }
+.cm-in li::before { left: 100%; }
+.cm-out li::before { right: 100%; }
+.cm-in li::after, .cm-in ul::before { left: calc(100% + var(--bridge) / 2); }
+.cm-out li::after, .cm-out ul::before { right: calc(100% + var(--bridge) / 2); }
+.cm-side ul::after {
+  border: 5px solid transparent; border-right: 0; border-left: 8px solid var(--ink-2); top: calc(50% - 4px);
+}
+.cm-in ul::after { left: calc(100% + var(--bridge) - 8px); }
+.cm-out ul::after { right: calc(100% + var(--bridge) / 2 + 1px); }
+.cm-side li:hover::before, .cm-side li:focus-within::before { border-color: var(--coral); }
+.cm-side .cm-node { width: 100%; display: grid; gap: .18rem; padding: .65rem .85rem; }
+.cm-kind { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .075em; font-weight: 600; }
+.cm-node .cm-kind, .cm-relation, .cm-blank, .cm-note { color: var(--muted); }
+.cm-relation, .cm-blank, .cm-note { font-size: .875rem; }
+.cm-side .cm-missing { border-style: dashed; border-color: var(--err); }
+.cm-missing .cm-kind { color: var(--err); }
+.cm-side .cm-more { font-size: .9rem; text-align: center; width: 100%; }
+.cm-impact { display: grid; gap: .9rem; }
+.cm-affected { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.cm-affected h3 { margin-bottom: .5rem; }
+.company-map .cm-chip { margin: 0 .4rem .4rem 0; font-size: .9rem; }
+.cm-fold { background: var(--panel); border: 1px solid var(--line); padding: 0 1rem; }
+.cm-fold summary { min-height: 44px; cursor: pointer; padding: .8rem 0; font-weight: 600; }
+.cm-fold[open] { padding-bottom: 1rem; }
+.cm-departments { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+.cm-departments section { border-left: 2px solid var(--line); padding-left: .75rem; }
+.cm-departments .cm-dept, .cm-departments .cm-role { display: grid; width: 100%; line-height: 1.4; }
+.cm-departments .cm-dept { font-weight: 600; background: var(--soft); }
+.cm-departments .cm-role { font-size: .93rem; margin-top: .5rem; }
+.cm-alert { border-inline-start: 3px solid var(--human); }
+.cm-alert ul { padding-left: 1.1rem; margin-bottom: 0; }
+@media (max-width: 800px) {
+  .cm-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cm-controls .cm-back { justify-self: start; }
+  .cm-focus { padding: .9rem; }
+}
+@media (max-width: 700px) {
+  .cm-focus, .cm-affected { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .cm-center, .cm-side { grid-column: auto; grid-row: auto; }
+  .cm-side li::before, .cm-side li::after, .cm-side ul::before, .cm-side ul::after { display: none; }
+  .cm-side { gap: .25rem; }
+  .cm-side h3 { font-size: 1rem; }
+  .cm-center dl { grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); }
+}
+@media (max-width: 440px) {
+  .cm-controls { grid-template-columns: minmax(0,1fr); }
+  .cm-controls .cm-back { width: 100%; text-align: center; }
+}

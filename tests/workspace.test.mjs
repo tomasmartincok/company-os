@@ -20,7 +20,7 @@ test('workspace models are valid, registered and model.js copies are exact', asy
   const result = await build({check: true});
   assert.equal(result.status, 'PASS');
   assert.equal(result.writes, 0);
-  assert.deepEqual(result.processes, ['denny-zapis', 'kontrola-second-brainu', 'riesenie-problemov', 'spracovanie-inboxu', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca', 'vyhladavanie-informacii']);
+  assert.deepEqual(result.processes, ['denny-zapis', 'hodnotenie-automatizacie', 'kontrola-second-brainu', 'mapovanie-firmy', 'navrh-automatizacie', 'riesenie-problemov', 'spracovanie-inboxu', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca', 'vyhladavanie-informacii']);
   assert.deepEqual(result.team, ['asistent', 'nina']);
 });
 
@@ -40,12 +40,12 @@ test('the manual shows the team from exact copies of every SKILL.md', async () =
 });
 
 test('every process has a category and the manual has tabs for overview, team and processes', async () => {
-  for (const id of ['denny-zapis', 'kontrola-second-brainu', 'riesenie-problemov', 'spracovanie-inboxu', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca', 'vyhladavanie-informacii']) {
+  for (const id of ['denny-zapis', 'hodnotenie-automatizacie', 'kontrola-second-brainu', 'mapovanie-firmy', 'navrh-automatizacie', 'riesenie-problemov', 'spracovanie-inboxu', 'system-nastavenie', 'system-tvorba-postupu', 'system-tvorba-zamestnanca', 'vyhladavanie-informacii']) {
     const yaml = await fs.readFile(path.join(root, 'AI OS', 'Postupy', id, 'model.yaml'), 'utf8');
     assert.match(yaml, /^  category: \S/m, `${id}: chýba category`);
   }
   const html = await fs.readFile(path.join(root, 'AI OS', 'Manuál.html'), 'utf8');
-  for (const tab of ['#prehlad', '#tim', '#postupy']) assert.ok(html.includes(`href="${tab}"`), tab);
+  for (const tab of ['#prehlad', '#tim', '#postupy', '#mapa', '#automatizacia']) assert.ok(html.includes(`href="${tab}"`), tab);
   const nina = await fs.readFile(path.join(root, 'AI OS', 'Tím', 'nina', 'SKILL.md'), 'utf8');
   assert.match(nina, /^  reports_to: "asistent"$/m);
 });

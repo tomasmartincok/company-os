@@ -4,7 +4,7 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.8.0"
+source: "company-os 0.9.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -23,6 +23,10 @@ Obidva varianty používajú rovnaký formát. Pri tvorbe sa riaďte [[AI OS/Pos
 - **Pokročilý postup** má samostatné vetvy. Pri objednávke skontrolujte dostupnosť. Pri skladovej položke pripravte návrh termínu, pri chýbajúcej vyžiadajte termín od zodpovednej osoby. Pred odoslaním overte položky aj termín a vyžiadajte si schválenie presného obsahu a príjemcu.
 
 V oboch prípadoch vyplňte `process.input` a `process.output`, kroky zapíšte do `nodes` a do `evidence` uveďte, ako výsledok overiť. Ak kontrola zlyhá, zastavte ďalšiu prácu a vráťte sa ku kroku, kde chyba vznikla.
+
+## Väzby a meranie
+
+Na úrovni celého modelu vedľa `process` a `nodes` možno doplniť `context` podľa [[AI OS/Systém/Kontextová mapa.md|mapy firmy]] a `automation` podľa [[AI OS/Systém/Hodnotenie procesov.md|metodiky]]. ID a odkazy ostávajú stabilné aj po zmene názvu. Pôvodný postup bez týchto polí funguje ďalej. Nedopĺňaj odhady bez označenia. Údaj o úrovni nenahrádza žiadny krok `human: true`.
 
 ## Podklady konkrétneho kroku
 

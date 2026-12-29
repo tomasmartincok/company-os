@@ -18,7 +18,7 @@ const routing = read('AGENTS.md') + read('AI OS/Tím/asistent/SKILL.md');
 test('six distinct, linked templates with typed fields and no real customer data', () => {
   const types = {Klient:'client', Projekt:'project', Stretnutie:'meeting', Rozhodnutie:'decision', Poznatok:'knowledge', Nápad:'idea'};
   const home = 'AI OS/Systém/Šablóny';
-  assert.equal(readdirSync(path.join(root,home)).length, 6);
+  assert.equal(readdirSync(path.join(root,home)).length, 11);
   for (const [name, type] of Object.entries(types)) {
     const file = home + '/' + name + '.md';
     assert.ok(guide('Ukladanie').includes(file));

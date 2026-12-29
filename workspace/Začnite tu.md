@@ -4,7 +4,7 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.8.0"
+source: "company-os 0.9.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -16,6 +16,15 @@ tags: ["guide", "🤖"]
 Tento priečinok je váš pracovný systém. AI asistent si z neho číta, kto ste, čo robíte a ako to chcete mať. Vďaka tomu mu to nemusíte v každom rozhovore vysvetľovať znova.
 
 Priečinok majte otvorený ako projekt v aplikácii **Codex** (aplikácia ChatGPT na počítači alebo Codex CLI) alebo **Claude Code**, prípadne v **Google Antigravity**. V Codexe pri prvom otvorení potvrďte, že priečinku dôverujete.
+
+## Ako zistiť, čo sa oplatí automatizovať
+
+1. Otvorte dvojklikom `AI OS/Manuál.html`, vyberte **Mapa firmy** a zapnite **Vyskúšať ukážkovú firmu**. Nájdite Cenník služieb. Vidíte priamy dosah aj nadväzujúce postupy.
+2. V **Automatizácii** otvorte Prípravu ponuky. Zmeňte čas s AI alebo podiel výnimiek. Skúšobné zmeny sa neukladajú. Prepnite späť na svoju firmu.
+3. V chate napíšte „Oliver, zmapujme našu firmu. Začnime posledným dopytom.“ Ak neviete odpovedať, povedzte „neviem“. Stačí jeden postup. Pri ďalšom použití sa opýtajte „Čo ovplyvní zmena cenníka?“
+4. Skúste „Čo sa oplatí automatizovať ako prvé? Ukáž predpoklady.“ Potom „Priprav plán skúšky bez zásahov do našich aplikácií.“
+
+Mapa sa napĺňa z potvrdených záznamov. Po zmene obnovte otvorený manuál. Hodnotenie môžete preskočiť, všetky ostatné funkcie zostávajú dostupné.
 
 ## Keď niečo nefunguje
 

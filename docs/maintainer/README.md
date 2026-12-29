@@ -44,6 +44,10 @@ Pribalené knižnice: js-yaml 4.1.0 (MIT) a Mermaid 11.12.0 (MIT), licencie v `_
 | Postup Spracovanie inboxu | `workspace/AI OS/Postupy/spracovanie-inboxu/model.yaml` | zaradenie, metadáta a prepojenie nových podkladov (LLM Wiki) |
 | Postup Kontrola Second Brainu | `workspace/AI OS/Postupy/kontrola-second-brainu/model.yaml` | lint: hlavičky, odkazy, duplicity, protichodné údaje; opravy po súhlase |
 
+## Mapa firmy a automatizácia (0.9.0)
+
+`company.js` odvodzuje graf a hodnotenia zo zaregistrovaných modelov, profilov a povolených metadát kariet. `demo.js` vytvára izolovanú ukážku iba po výbere. Distribučný `Postupy/_mapa/register.js` obsahuje len `CompanyOS.catalog([]);`. Pri zostavení nikdy nepoužívajte rozbalenú firmu s reálnymi dátami. Karty a individuálne údaje nepatria do distribúcie. Pri zmene výpočtu zosúlaďte metodiku, testy a popisy v kalkulačke.
+
 ## Každodenná práca (0.8.0)
 
 Zdroje krokov zostávajú v `model.yaml`. V schéme 1 sú `inputs`, `references`, `outputs` voliteľné zoznamy neprázdnych textov a `on_failure` je voliteľný text. Vetvenie určuje výlučne `branches`. Testy v `tests/contracts.test.mjs` a `tests/everyday.test.mjs` dopĺňajú kontroly starých modelov, registra a presných kópií.
@@ -128,13 +132,13 @@ Rozbalený balík 0.6.0 otvorený ako nový projekt v Antigravity, model Gemini,
 | Zápis po rozhodnutí, `/asistent`, inštalácia agentom | neoverené |
 | Windows, limity Google AI Pro | neoverené |
 
-## Overenie prechodu zo sérií 0.6 a 0.7
+## Overenie prechodu zo sérií 0.6 až 0.8
 
 Z koreňa čistého checkoutu po zostavení ZIPu spustite s Python 3.10+ a GitHub CLI:
 
 ```sh
 mkdir -p outputs/bases
-for v in 0.6.0 0.6.1 0.6.2 0.7.0 0.7.1; do
+for v in 0.6.0 0.6.1 0.6.2 0.7.0 0.7.1 0.8.0; do
   gh release download "v$v" -p company-os.zip -O "outputs/bases/$v.zip"
 done
 python3 -B scripts/package-update.py outputs/bases

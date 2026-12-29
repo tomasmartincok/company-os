@@ -1,4 +1,4 @@
-"""Integration checks against the actual 0.6.x and 0.7.x ZIP assets. Run after package-update."""
+"""Integration checks against the published ZIPs from 0.6.0 through 0.8.0. Run after package-update."""
 import hashlib
 import json
 import os
@@ -14,6 +14,9 @@ import zipfile
 OUT = Path(__file__).resolve().parents[1] / "outputs"
 VERSION = (OUT.parent / "VERSION").read_text().strip()
 REGISTER = "AI OS/Postupy/register.js"
+MAP_REGISTER = "AI OS/Postupy/_mapa/register.js"
+MAP_PROCESSES = ["mapovanie-firmy", "hodnotenie-automatizacie", "navrh-automatizacie"]
+MAP_TEMPLATES = ["Oddelenie", "Rola", "Dátový zdroj", "Nástroj", "Automatizácia"]
 
 
 def registered(data):
@@ -60,7 +63,7 @@ class Update(unittest.TestCase):
         }
         inbox = "Inbox/README.md"
         data[inbox] = (self.root / inbox).read_bytes() + "\n| 2026-12-01 | nové.txt | zostáva v Inboxe |\n".encode()
-        if version == "0.7.1":
+        if version in ("0.7.1", "0.8.0"):
             data[inbox] = data[inbox].replace(b"## Spracovan",
                 "| 2026-12-29 | čaká.pdf | čaká na súhlas | 2027-01-03 | otvorený |\n\n## Spracovan".encode())
             data["Inbox/čaká.pdf"] = bytes(range(255))
@@ -70,6 +73,19 @@ class Update(unittest.TestCase):
             data["Znalosti/README.md"] = b"Custom index"
             for i in range(500):
                 data[f"Práca/Klienti/Firma {i % 10}/Projekt {i % 20}/Zápis {i}.md"] = f"Zápis {i}".encode()
+        if version == "0.8.0":
+            # A user-owned template, a tailored shipped template, and two pending tasks.
+            data["AI OS/Systém/Šablóny/Obhliadka.md"] = "# Moja šablóna".encode()
+            template = "AI OS/Systém/Šablóny/Klient.md"
+            data[template] = (self.root / template).read_bytes() + b"\n## Extra fields\n"
+            data["Práca/Firma/Oddelenia/Obchod.md"] = b"Internal-only note"
+            data["Práca/Firma/Dátové zdroje/Cenník.md"] = b"Internal-only prices"
+            for case in ("A", "B"):
+                checkpoint = f"Práca/Klienti/Firma 0/Projekt 0/Ponuka {case}.md"
+                data[checkpoint] = (f"## Pokračovanie\n- Úloha P-{case}\n"
+                                    "- Postup AI OS/Postupy/ponuka/model.yaml v1.2\n"
+                                    "- Čakáme na schválenie. Neodosielať.\n").encode()
+                data["Pracovná tabuľa.md"] += f"\n- [ ] P-{case} [[{checkpoint}]]".encode()
         for file in self.root.rglob("*"):
             key = file.relative_to(self.root).as_posix()
             if file.is_file() and ("nina/" in key or "nina." in key):
@@ -96,7 +112,7 @@ class Update(unittest.TestCase):
         return data
 
     def test_upgrades(self):
-        for v in ("0.6.0", "0.6.1", "0.6.2", "0.7.0", "0.7.1"):
+        for v in ("0.6.0", "0.6.1", "0.6.2", "0.7.0", "0.7.1", "0.8.0"):
             with self.subTest(version=v), tempfile.TemporaryDirectory() as tmp:
                 self.work = Path(tmp)
                 self.root = self.work / self.root.name
@@ -116,7 +132,9 @@ class Update(unittest.TestCase):
                 old_order = registered(data.pop(REGISTER))
                 new_order = registered((self.new / REGISTER).read_bytes())
                 self.assertEqual(new_order[:len(old_order)], old_order)
-                self.assertCountEqual(new_order[len(old_order):], ["vyhladavanie-informacii", "riesenie-problemov"])
+                added = MAP_PROCESSES if v == "0.8.0" else [
+                    "vyhladavanie-informacii", "riesenie-problemov", *MAP_PROCESSES]
+                self.assertCountEqual(new_order[len(old_order):], added)
                 for name, value in data.items():
                     self.assertEqual((self.new / name).read_bytes(), value, name)
                 self.assertTrue((self.new / "Práca/Prázdne").is_dir())
@@ -131,9 +149,9 @@ class Update(unittest.TestCase):
                 with zipfile.ZipFile(OUT / "company-os.zip") as package:
                     for member in package.namelist():
                         if (member.endswith(("/model.yaml", "/model.js", "/AGENTS.md"))
-                                or "/Systém/Šablóny/" in member):
+                                or "/Systém/Šablóny/" in member or member == "Moja firma/" + MAP_REGISTER):
                             rel = member.partition("/")[2]
-                            expected = package.read(member)
+                            expected = data.get(rel, package.read(member))
                             actual = (self.new / rel).read_bytes()
                             if rel == "AGENTS.md":
                                 actual = actual.replace(self.row.encode(), b"")
@@ -166,6 +184,45 @@ class Update(unittest.TestCase):
         with zipfile.ZipFile(OUT / "company-os.zip") as package:
             for name in (REGISTER, "AI OS/Tím/nina/SKILL.md", "AI OS/Postupy/_tim/nina.js", "AI OS/Systém/Šablóny/Projekt.md", "AI OS/Systém/Šablóny/Klient.md"):
                 self.assertEqual((self.new / name).read_bytes(), package.read("Moja firma/" + name))
+
+    def test_clean_080(self):
+        self.install("0.8.0")
+        before = hashes(self.root)
+        self.assertIn(MAP_REGISTER, self.run_update())
+        self.assertIn("OK", self.run_update("--apply"))
+        self.assertEqual(hashes(self.root), before)
+        self.assertEqual(hashes(self.backup), before)
+        with zipfile.ZipFile(OUT / "company-os.zip") as package:
+            templates = [f"AI OS/Systém/Šablóny/{name}.md" for name in MAP_TEMPLATES]
+            for name in (REGISTER, MAP_REGISTER, "AI OS/Manuál.html", *templates):
+                self.assertEqual((self.new / name).read_bytes(), package.read("Moja firma/" + name))
+        self.assertCountEqual(registered((self.new / REGISTER).read_bytes()),
+                              registered((self.root / REGISTER).read_bytes()) + MAP_PROCESSES)
+
+    def test_080_map_and_template_conflicts(self):
+        self.install("0.8.0")
+        for key in [MAP_REGISTER, "AI OS/Systém/Šablóny/Dátový zdroj.md"]:
+            path = self.root / key
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"custom metadata")
+            self.check_conflict(key)
+            path.unlink()
+
+    def test_080_reserved_process_ids(self):
+        self.install("0.8.0")
+        for name in MAP_PROCESSES:
+            with self.subTest(name=name):
+                folder = self.root / "AI OS/Postupy" / name
+                folder.mkdir()
+                self.check_conflict(name)
+                folder.rmdir()
+
+    def test_080_custom_process_mirror_conflict(self):
+        self.install("0.8.0")
+        self.customize("0.8.0")
+        key = "AI OS/Postupy/ponuka/model.js"
+        (self.root / key).write_bytes(b"stale copy")
+        self.check_conflict(key)
 
     def test_071_mismatched_profile_copy_stops_before_writing(self):
         self.install("0.7.1")

@@ -4,9 +4,20 @@ Pracovný systém firmy alebo jednotlivca v obyčajných súboroch, tzv. second 
 
 Beží v aplikácii **Codex** (ChatGPT na počítači), **Claude Code** alebo **Google Antigravity**. Voliteľne ho otvoríte aj v Obsidiane.
 
-## Čo sa mení vo verzii 0.8.0
+## Čo sa mení vo verzii 0.9.0
 
-**Už používate 0.6.0, 0.6.1, 0.6.2, 0.7.0 alebo 0.7.1?** Otvorte [návod na aktualizáciu](UPDATE.md). Najprv uvidíte zoznam zmien. Po súhlase vznikne záloha a nová pracovná kópia. Pôvodný priečinok zostane zachovaný.
+**Už používate 0.6.0, 0.6.1, 0.6.2, 0.7.0, 0.7.1 alebo 0.8.0?** Otvorte [návod na aktualizáciu](UPDATE.md). Najprv uvidíte zoznam zmien. Po súhlase vznikne záloha a nová pracovná kópia. Pôvodný priečinok zostane zachovaný.
+
+V offline manuáli pribudli **Mapa firmy** a **Automatizácia**. Na vyskúšanie otvorte rozbalený súbor `AI OS/Manuál.html` a zvoľte ukážkovú firmu. Je oddelená od vašich údajov.
+
+- Prepojte oddelenia, ľudské roly, AI zamestnancov a postupy. Pri každom zdroji alebo nástroji uvidíte, kto ho spravuje a ktoré postupy ovplyvní zmena.
+- Porovnajte potenciál, riziká, chýbajúce kontroly a zastupovanie. V kalkulačke vyskúšajte tri scenáre vrátane času na kontrolu človekom, výnimiek a nákladov.
+- Povedzte „Oliver, zmapujme jednu opakovanú úlohu.“ Neskôr sa opýtajte „Čo by sme mali automatizovať ako prvé?“ alebo „Navrhni malú skúšku a ako ju vyhodnotíme.“
+- [Ako funguje mapa](workspace/AI%20OS/Systém/Kontextová%20mapa.md) · [Metodika hodnotenia](workspace/AI%20OS/Systém/Hodnotenie%20procesov.md)
+
+Výpočty sú pomôckou pri rozhodovaní. Manuál pracuje so zaznamenanými väzbami, nepripája externé služby ani nevykonáva operácie.
+
+## Čo priniesla verzia 0.8.0
 
 ### Vyskúšajte na vlastnom projekte
 

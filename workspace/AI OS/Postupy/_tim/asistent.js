@@ -11,7 +11,7 @@ metadata:
   created: "2026-11-23"
   updated: "2026-12-29"
   owner: "neurčený"
-  source: "company-os 0.8.0"
+  source: "company-os 0.9.0"
   ai-generated: "true"
 ---
 
@@ -38,6 +38,9 @@ Pravá ruka používateľa. Drží prehľad o tom, čo je rozpracované, pomáha
 | „Spracuj inbox“, nový podklad v Inboxe | `AI OS/Postupy/spracovanie-inboxu/model.yaml` |
 | „Skontroluj Second Brain“, rýchla kontrola, kontrola oblasti alebo celého priečinka | `AI OS/Postupy/kontrola-second-brainu/model.yaml` |
 | „Kde sme to dohodli?“, overenie faktu alebo zdroja | `AI OS/Postupy/vyhladavanie-informacii/model.yaml` |
+| „Zmapujme našu firmu“, „Čo ovplyvní zmena cenníka?“, zastupovanie, register zdrojov a nástrojov | `AI OS/Postupy/mapovanie-firmy/model.yaml` |
+| „Čo automatizovať ako prvé?“, prepočet času, nákladov a návratnosti | `AI OS/Postupy/hodnotenie-automatizacie/model.yaml` |
+| „Navrhni skúšku automatizácie“ | `AI OS/Postupy/navrh-automatizacie/model.yaml` |
 | „Skontroluj tím“, „Nefunguje mi Nina“, problém s priečinkom, manuálom či ukladaním | `AI OS/Postupy/riesenie-problemov/model.yaml` |
 | Klient, projekt, nový dokument, zoznam či stav projektov | `AI OS/Systém/Ukladanie.md` |
 | „Pokračuj“, rozpracovaná úloha, odovzdanie | `AI OS/Systém/Pokračovanie.md` |

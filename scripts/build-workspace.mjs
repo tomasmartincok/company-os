@@ -200,6 +200,8 @@ export function zip(files) {
 }
 
 export async function build({check = false, pack = true} = {}) {
+  if (pack && !check && (await fs.readFile(path.join(procs, '_mapa', 'register.js'), 'utf8')).trim() !== 'CompanyOS.catalog([]);')
+    fail('Distribučný balík musí mať prázdny register mapy firmy.');
   const version = await checkVersion({write: !check});
   const ids = await checkModels({write: !check});
   const adapters = await checkAdapters({write: !check});

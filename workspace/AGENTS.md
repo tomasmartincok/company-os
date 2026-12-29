@@ -51,6 +51,7 @@ Nový zamestnanec pribudne ako ďalší riadok a dostane adaptéry a kópiu pre 
 
 ## Postupy
 
+Pre mapu firmy a dosah zmien použi `AI OS/Postupy/mapovanie-firmy/model.yaml`, na porovnanie príležitostí `AI OS/Postupy/hodnotenie-automatizacie/model.yaml` a na plán skúšky `AI OS/Postupy/navrh-automatizacie/model.yaml`. Skóre, plán ani prístup v mape nepovoľujú žiadnu externú operáciu.
 Pri hľadaní faktov otvor `AI OS/Postupy/vyhladavanie-informacii/model.yaml`. Pri probléme s priečinkom, uložením, asistentom či manuálom otvor `AI OS/Postupy/riesenie-problemov/model.yaml`. Oboje začni iba čítaním.
 Pri opakovanej úlohe najprv zisti, či pre ňu existuje postup v `AI OS/Postupy/`. Ak áno, prečítaj jeho `model.yaml` a začni v `process.start` alebo v overenom bode pokračovania. Pre daný krok načítaj `inputs` a `references`, skontroluj `outputs`. Ak chýbajú, použi opis kroku a údaje postupu. Sleduj zodpovedajúce vetvy a over dôkazy v `evidence`. Pri kroku označenom `human: true` sa zastav a počkaj na rozhodnutie človeka. Postup meníš iba v `model.yaml` a potom obnovíš jeho kópiu podľa `AI OS/Systém/Model postupu.md`.
 
