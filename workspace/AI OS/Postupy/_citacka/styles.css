@@ -26,7 +26,7 @@ header.top { background: var(--panel); border-bottom: 1px solid var(--line); }
 .brand:hover { color: var(--ink); }
 .brand-mark { width: 32px; height: 32px; background: var(--ink); color: var(--panel); border-bottom: 3px solid var(--coral); display: flex; align-items: center; justify-content: center; }
 .brand-mark svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#karty { display: flex; gap: .25rem; align-self: stretch; }
+#karty { display: flex; flex-wrap: wrap; gap: .25rem; align-self: stretch; }
 #karty a { text-decoration: none; display: flex; align-items: center; padding: 0 1rem; min-height: 44px; color: var(--muted); font-weight: 600; font-size: .95rem; border-bottom: 3px solid transparent; }
 #karty a:hover { color: var(--ink); text-decoration: none; }
 #karty a[aria-current] { color: var(--ink); border-bottom-color: var(--coral); }
@@ -57,7 +57,7 @@ a.card:hover { border-color: var(--ink); color: var(--ink); }
 .back { font-size: .9rem; font-weight: 600; margin-bottom: -1rem; text-decoration: none; }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; }
 .section-head h2 { margin: 0; }
-.grid, .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.grid, .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
 .section-head + .grid { margin-top: 1rem; }
 .empty, .source { color: var(--muted); font-size: .9rem; }
 .source { margin-top: 1rem; }
@@ -212,3 +212,10 @@ ul.branches { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .92rem; }
 ul.notes { margin: 0; padding-left: 1.1rem; max-width: 78ch; }
 
 @media print { #karty, nav#zoznam, .toolbar button, .scale { display: none; } .layout.with-side { display: block; } .viewport { max-height: none; overflow: visible; } .side-cards { position: static; } }
+
+/* Prepnutie firmy a izolovanej ukážky */
+.company-source { display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; justify-content:space-between; padding:.75rem 1rem; background:var(--soft); border-radius:8px; }
+.company-source.demo { color:var(--human); background:var(--human-soft); }
+.company-source button { font:inherit; font-weight:600; color:var(--ink); background:var(--panel); border:1px solid var(--line); padding:.5rem .85rem; border-radius:6px; cursor:pointer; }
+.company-source button:hover { border-color:var(--coral); }
+@media (max-width:640px) { #karty { width:100%; gap:0; } #karty a {padding:0 .55rem; font-size:.875rem;} .bar {padding-top:.75rem;} }

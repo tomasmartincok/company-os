@@ -7,5 +7,8 @@ CompanyOS.register([
   "spracovanie-inboxu",
   "kontrola-second-brainu",
   "vyhladavanie-informacii",
-  "riesenie-problemov"
+  "riesenie-problemov",
+  "mapovanie-firmy",
+  "hodnotenie-automatizacie",
+  "navrh-automatizacie"
 ]);

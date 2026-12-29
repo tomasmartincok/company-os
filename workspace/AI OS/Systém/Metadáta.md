@@ -4,7 +4,7 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.8.0"
+source: "company-os 0.9.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -30,7 +30,7 @@ tags: ["note", "🤖"]
 
 | Pole | Hodnota |
 |---|---|
-| `type` | identity, company, board, guide, index, note, daily, client, project, knowledge, idea, meeting, decision, tool, log |
+| `type` | identity, company, board, guide, index, note, daily, client, project, knowledge, idea, meeting, decision, department, role, source, tool, automation, log |
 | `status` | draft, active, archived. Nie je to schválenie výsledku. |
 | `created`, `updated` | dátum v tvare RRRR-MM-DD; `updated` zmeň pri každej úprave |
 | `owner` | meno z `O mne.md`; kým nie je známe, „neurčený“ |

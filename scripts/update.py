@@ -110,6 +110,14 @@ def process_merge(root, base, files, incoming):
             key = f"AI OS/Postupy/{name}/model.{ext}"
             if not files.get(key):
                 raise ValueError(f"{REGISTER} odkazuje na neúplný postup. Chýba {key}.")
+        # A stale copy would make the manual disagree with the preserved process.
+        # Compare as text, without executing the user's JavaScript.
+        folder = root / "AI OS/Postupy" / name
+        body = (folder / "model.yaml").read_text(encoding="utf-8")
+        mirror = (folder / "model.js").read_text(encoding="utf-8")
+        expected = 'CompanyOS.model("' + name + '", function () {/*\n' + body + '*/});\n'
+        if not body.strip() or "*/" in body or mirror != expected:
+            raise ValueError(f"Konflikt. Zosúlaďte model.yaml a AI OS/Postupy/{name}/model.js v kópii.")
     if sha(original) == base[REGISTER]:
         return incoming[REGISTER]
     # Keep the original order, comments and spacing, inserting only the new IDs.

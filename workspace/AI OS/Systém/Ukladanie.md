@@ -4,7 +4,7 @@ status: "active"
 created: "2026-11-23"
 updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.8.0"
+source: "company-os 0.9.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -27,6 +27,8 @@ Vyhľadaj názov aj známe varianty v príslušnom zozname a skontroluj cieľov�
 | [[AI OS/Systém/Šablóny/Nápad.md\|Nápad]] | `Znalosti/Nápady/`, jedna myšlienka na súbor |
 
 V kópii doplň skutočné dátumy, vlastníka, pôvod, názov, polia a odkazy podľa Metadát. Nahraď všetky zástupné texty vrátane značky vydania v source. Neznáme údaje označ „nezistené“ alebo null. Prázdne odkazy vynechaj. Pred uložením over, že údaje patria správnemu subjektu. Skúšky zostávajú v `AI OS/Ukážky/<vetva>/`. Zmeny šablón platia iba pre budúce kópie.
+
+Pri kartách oddelení, rolí, zdrojov, nástrojov a automatizácií použi vzory a umiestnenie podľa [[AI OS/Systém/Kontextová mapa.md|mapy firmy]]. Adresáre vytváraj iba na základe potreby pri schválenom uložení.
 
 ## Prehľad klientov a projektov
 

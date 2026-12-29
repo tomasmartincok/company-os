@@ -52,7 +52,12 @@
     document.head.append(script);
   }
 
+  let cards = null, catalogError = '', demoMode = false;
   window.CompanyOS = {
+    catalog(data) {
+      try { cards = CompanyAnalysis.catalog(data); }
+      catch (error) { catalogError = error.message; }
+    },
     register(ids) {
       if (registered) return;
       registered = true;
@@ -145,6 +150,7 @@
     return p && p.body ? order.filter(pid => p.body.includes('AI OS/Postupy/' + pid + '/')) : [];
   }
   function staffOf(pid) { return team.filter(id => processesOf(id).includes(pid)); }
+  const processLink = id => (['mapa','automatizacia','tim','postupy','prehlad','proces'].includes(id) ? '#proces/' : '#') + id;
   function processTitle(pid) { const e = entries.get(pid); return e && e.model ? e.model.process.title : pid; }
   function categoryOf(pid) { const e = entries.get(pid); return (e && e.model && e.model.process.category) || NONE; }
   /* Vlastné kategórie abecedne, systémové a nezaradené na konci. */
@@ -184,6 +190,8 @@
     if (a === 'tim' && people.has(b)) key = 'tim/' + b;
     else if (a === 'tim') key = 'tim';
     else if (a === 'postupy') key = b ? 'postupy/' + b : 'postupy';
+    else if (a === 'mapa' || a === 'automatizacia') key = a + '/' + (b || '');
+    else if (a === 'proces' && entries.has(b)) key = 'proces/' + b;
     else if (entries.has(a)) key = a;
     else key = 'prehlad';
     if (key !== currentKey) {
@@ -191,12 +199,45 @@
       if (key === 'prehlad') renderOverview();
       else if (key === 'tim') renderTeam();
       else if (key.startsWith('tim/')) renderPerson(b);
-      else if (key.startsWith('postupy')) renderProcesses(b);
+      else if (key === 'postupy' || key.startsWith('postupy/')) renderProcesses(b);
+      else if (a === 'mapa' || a === 'automatizacia') renderCompany(a,b);
+      else if (a === 'proces' && entries.has(b)) renderProcess(b);
       else renderProcess(key);
       if (!(entries.has(a) && b)) scrollTo(0, 0);
     }
     if (a === 'prehlad' && b) { const t = document.getElementById(b); if (t) t.scrollIntoView({ block: 'start' }); }
     if (b && entries.has(key)) activate(b, true);
+    if (a === 'proces' && entries.has(b) && hash.split('/')[2]) activate(hash.split('/')[2], true);
+  }
+
+  const systemIds = new Set(['denny-zapis','system-nastavenie','system-tvorba-zamestnanca',
+    'system-tvorba-postupu','spracovanie-inboxu','kontrola-second-brainu','vyhladavanie-informacii',
+    'riesenie-problemov','mapovanie-firmy','hodnotenie-automatizacie','navrh-automatizacie']);
+  function renderCompany(tab,pid) {
+    const main=shell(tab);
+    document.title=(tab==='mapa'?'Mapa firmy':'Automatizácia')+' · Procesný manuál';
+    const toggle=el('button',{type:'button',text:demoMode?'Späť k mojej firme':'Vyskúšať ukážkovú firmu'});
+    toggle.onclick=()=>{
+      demoMode=!demoMode;
+      currentKey=null;
+      if (location.hash!=='#'+tab) location.hash=tab;
+      else route();
+    };
+    main.replaceChildren(el('div',{class:'company-source'+(demoMode?' demo':'')},[
+      el('strong',{text:demoMode?'Ukážková firma · fiktívne údaje':'Moja firma'}),toggle
+    ]));
+    try {
+      const models=order.map(id=>entries.get(id).model).filter(m=>m && (!systemIds.has(m.process.id)||m.context||m.automation));
+      const graph=demoMode ? CompanyDemo() : CompanyAnalysis.build(models,cards||[],team.map(person).filter(p=>p.ok));
+      if (!demoMode && !cards) main.append(el('div',{class:'error',text:catalogError||'Chýba register mapy. Overte Postupy/_mapa/register.js.'}));
+      if (!demoMode) for (const id of order) if (entries.get(id).error) graph.issues.push('Nedostupný postup '+id);
+      const view=el('div',{class:'company-view'});
+      main.append(view);
+      const render=tab==='mapa'?window.CompanyMapView:window.CompanyAutomationView;
+      render(view,graph,el,pid && ID.test(pid)?'process:'+pid:null);
+    } catch (error) {
+      main.append(el('div',{class:'error',text:'Pohľad sa nepodarilo zostaviť. '+error.message}));
+    }
   }
 
   /* ---------- Prehľad ---------- */
@@ -220,7 +261,7 @@
       if (!p || !p.say) continue;
       rows.push(el('div', { class: 'say-row' }, [
         el('strong', { class: 'say-q', text: '„' + p.say + '“' }),
-        el('span', { class: 'say-a' }, ['Spustí postup ', el('a', { href: '#' + pid, text: p.title })])
+        el('span', { class: 'say-a' }, ['Spustí postup ', el('a', { href: processLink(pid), text: p.title })])
       ]));
     }
     for (const [q, a] of SAY_EXTRA) rows.push(el('div', { class: 'say-row' }, [el('strong', { class: 'say-q', text: '„' + q + '“' }), el('span', { class: 'say-a', text: a })]));
@@ -253,7 +294,11 @@
           'Otvoriť AI tím'),
         tile('#postupy', 'flow', PALETTE[1], 'Postupy',
           order.length ? plural(order.length, 'postup', 'postupy', 'postupov') + ' v ' + plural(cats.length, 'kategórii', 'kategóriách', 'kategóriách') + '. Každý má mapu krokov a vyznačené miesta, kde rozhodujete vy.' : 'Manuál čaká na prvý postup.',
-          'Otvoriť postupy')
+          'Otvoriť postupy'),
+        tile('#mapa', 'flow', PALETTE[2], 'Mapa firmy',
+          'Kto má čo na starosti, odkiaľ prichádzajú údaje a čo ovplyvní zmena.', 'Preskúmať väzby'),
+        tile('#automatizacia', 'info', PALETTE[3], 'Automatizácia',
+          'Porovnajte čas, náklady a riziká. Vyberte si jeden postup na skúšku.', 'Porovnať postupy')
       ]),
       sayings(),
       el('section', { class: 'card pad', id: 'znaky' }, [
@@ -398,7 +443,7 @@
           ]),
           el('div', { class: 'card pad' }, [
             el('h2', { class: 'small-h', text: procs.length ? 'Vedie ' + plural(procs.length, 'postup', 'postupy', 'postupov') : 'Postupy' }),
-            procs.length ? el('ul', { class: 'plain' }, procs.map(pid => el('li', {}, el('a', { href: '#' + pid, text: processTitle(pid) }))))
+            procs.length ? el('ul', { class: 'plain' }, procs.map(pid => el('li', {}, el('a', { href: processLink(pid), text: processTitle(pid) }))))
               : el('p', { class: 'muted small', text: 'Zatiaľ bez vlastného postupu.' }),
             el('p', { class: 'muted small divider', text: p.delegation === 'allowed' ? 'Môže pracovať aj samostatne ako subagent.' : 'Pracuje priamo s vami v rozhovore.' })
           ])
@@ -421,7 +466,7 @@
       for (const c of cats) {
         const ids = order.filter(pid => categoryOf(pid) === c);
         nav.append(link('#postupy/' + slug(c), c, ids.length, activeCat === c && !activePid));
-        if (activeCat === c) for (const pid of ids) nav.append(link('#' + pid, processTitle(pid), undefined, pid === activePid, 'sub' + (entries.get(pid).model ? '' : ' has-error')));
+        if (activeCat === c) for (const pid of ids) nav.append(link(processLink(pid), processTitle(pid), undefined, pid === activePid, 'sub' + (entries.get(pid).model ? '' : ' has-error')));
       }
     };
   }
@@ -430,7 +475,7 @@
     const e = entries.get(pid), p = e.model && e.model.process;
     const humans = e.compiled ? e.compiled.steps.filter(s => s.human).length : 0;
     const staff = staffOf(pid).map(id => person(id).name).join(', ');
-    return el('a', { class: 'row' + (p ? '' : ' has-error'), href: '#' + pid }, [
+    return el('a', { class: 'row' + (p ? '' : ' has-error'), href: processLink(pid) }, [
       el('div', { class: 'row-main' }, [el('strong', { text: processTitle(pid) }), el('span', { class: 'muted', text: p ? p.trigger : 'Model treba opraviť: ' + e.error })]),
       el('div', { class: 'row-meta' }, [
         humans ? el('span', { class: 'pill human', text: 'Rozhoduje človek: ' + humans }) : null,
@@ -524,7 +569,7 @@
       if (details) body.append(details);
       if (s.branches.length) {
         const ul = el('ul', { class: 'branches' });
-        for (const b of s.branches) ul.append(el('li', {}, [b.label + ' → ', el('a', { href: '#' + id + '/' + b.target, text: 'krok ' + b.targetNumber })]));
+        for (const b of s.branches) ul.append(el('li', {}, [b.label + ' → ', el('a', { href: processLink(id) + '/' + b.target, text: 'krok ' + b.targetNumber })]));
         body.append(ul);
       }
       list.append(item);
@@ -553,7 +598,7 @@
         const node = [...holder.querySelectorAll('.node')].find(n => n.id.startsWith('flowchart-step_' + s.id + '-'));
         if (!node) continue;
         const link = document.createElementNS('http://www.w3.org/2000/svg', 'a');
-        link.setAttribute('href', '#' + id + '/' + s.id);
+        link.setAttribute('href', processLink(id) + '/' + s.id);
         link.setAttribute('aria-label', 'Krok ' + s.number + ': ' + s.title);
         link.dataset.step = s.id;
         node.before(link); link.append(node);
@@ -579,7 +624,7 @@
     ui.fit.onclick = fitWidth;
     if (ui.panel.requestFullscreen) ui.big.onclick = () => document.fullscreenElement ? document.exitFullscreen() : ui.panel.requestFullscreen();
     else ui.big.hidden = true;
-    const stepId = location.hash.split('/')[1];
+    const stepId = location.hash.split('/')[location.hash.startsWith('#proces/') ? 2 : 1];
     if (stepId) activate(decodeURIComponent(stepId), false);
   }
 
