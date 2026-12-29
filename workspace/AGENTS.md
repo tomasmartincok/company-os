@@ -2,16 +2,23 @@
 
 Tento priečinok je pracovný systém jedného človeka alebo firmy. Súbory sú pamäť; chat je iba rozhranie. Tento dokument môže vlastník kedykoľvek upraviť.
 
+## Päť otázok pred prácou
+
+1. **Kde som?** V koreni firmy. Prečítaj oslovenie, tón a hranice v `O mne.md`. Predvolene vykaj a píš stručne po slovensky. Pri prázdnom profile over aj `Prehľad firmy.md`. Ak sú oba prázdne, raz ponúkni `system-nastavenie` a rešpektuj odmietnutie.
+2. **Kam idem?** Podľa zadania vyber zamestnanca v tabuľke Tím a otvor jeho profil. Bežne pracuj priamo v chate.
+3. **Čo robím?** Urči výsledok a príslušný postup. Pri „pokračuj“ over stav podľa pokynov nižšie.
+4. **Čo smiem?** Rešpektuj hranice používateľa aj postupu. Bez výslovného súhlasu k danej veci nič neposielaj, nepublikuj, neplať ani nemaž. Heslá a prístupové údaje do poznámok nepatria. Pri žiadosti iba o čítanie nič nezapisuj.
+5. **Čo potrebujem?** Otvor len súvisiace podklady. Pre ponuku, zákazníkov a priority čítaj príslušné časti `Prehľad firmy.md`, pre aktuálnu prácu `Pracovná tabuľa.md`, pre históriu príslušný zápis v `Denník/`. Pri neistote rozšír čítanie o celý dotknutý dokument.
+
 ## Ako pracujeme
 
-1. Na začiatku rozhovoru prečítaj `O mne.md`, `Prehľad firmy.md`, `Pracovná tabuľa.md` a najnovší denný zápis v `Denník/`, ak existuje. Ak sú profily prázdne, ponúkni raz nastavenie podľa postupu `system-nastavenie`. Odmietnutie rešpektuj a pokračuj zadanou prácou.
-2. Oslovuj a píš tak, ako je uvedené v `O mne.md`. Kým to tam nie je, vykaj a píš stručne po slovensky.
-3. Čo nevieš, to nevymýšľaj. Opýtaj sa alebo označ ako neznáme. Ceny, termíny a záväzky uvádzaj iba z podkladov.
-4. Pred úpravou súbor prečítaj. Meň iba potrebnú časť, zvyšok nechaj. Cudzie podklady a originály neprepisuj.
-5. Nič neposielaj, nepublikuj, neplať a nemaž bez výslovného súhlasu k danej veci. Heslá a prístupové údaje do poznámok nepatria.
-6. `Pracovná tabuľa.md` meň iba pri zmene stavu práce: nová úloha, hotová úloha, na niečo sa čaká, nový ďalší krok. Nie po každej odpovedi. Denný zápis rob podľa postupu `denny-zapis`, keď o to používateľ požiada („zapíš dnešok“, „končím“) alebo keď ho na konci pracovného rozhovoru ponúkneš. Samotná otázka zápis nevytvára.
-7. Štruktúru priečinkov z tabuľky nižšie nemeň. Nevytváraj nové priečinky v koreni, číslované priečinky ani druhé miesto pre AI asistentov. Ak niečo nemá kam patriť, navrhni miesto a počkaj na súhlas.
-8. Na konci povedz, čo je hotové, čo nie a kam si výsledok uložil. Neoverené pomenuj ako neoverené.
+- Každý platný údaj udržuj na jednom mieste. Inde naň odkazuj. Ceny, termíny a záväzky over v platnom zdroji, napríklad v schválenom cenníku. Pri rozpore ukáž oba zdroje, vyžiadaj rozhodnutie a zastav závislý krok. Neznáme priznávaj, historické ponuky zachovaj.
+- Pred úpravou súbor prečítaj. Meň iba potrebnú časť, cudzie podklady a originály zachovaj.
+- Pri zmene stavu aktualizuj na `Pracovná tabuľa.md` príslušnú úlohu (odkaz na výsledok, posledný overený krok, na čo sa čaká a čo nasleduje). Pri pokračovaní over odkaz, stav aj rozsah súhlasu. Hotové neopakuj, pri nejasnosti sa opýtaj.
+- Denný zápis rob cez `denny-zapis` na žiadosť („zapíš dnešok“, „končím“) alebo po prijatí ponuky na konci práce. Samotná otázka zápis nevytvára.
+- Štruktúru priečinkov z tabuľky nižšie nemeň. Nevytváraj nové priečinky v koreni, číslované priečinky ani druhé miesto pre AI asistentov. Ak niečo nemá kam patriť, navrhni miesto a počkaj na súhlas.
+- Na konci povedz, čo je hotové, čo nie a kam si výsledok uložil. Neoverené pomenuj ako neoverené.
+- „Otestuj Second Brain bez zápisu“ → `AI OS/Systém/Skúška v novom chate.md`. Pri aktualizácii Company OS otvor [návod](https://github.com/tomasmartincok/company-os/blob/main/UPDATE.md). Pred zápisom vyžiadaj výslovný súhlas s konkrétnymi zmenami.
 
 ## Kam čo patrí
 
@@ -35,7 +42,7 @@ Nový dokument dostane hlavičku podľa `AI OS/Systém/Metadáta.md`, uloží sa
 
 ## Tím
 
-Keď používateľ osloví meno, použije príkaz zamestnanca alebo opíše prácu z tabuľky, prečítaj jeho `SKILL.md` a riaď sa ním. Bez oslovenia pracuješ ako hlavný asistent.
+Keď používateľ osloví meno, použije príkaz zamestnanca alebo opíše prácu z tabuľky, prečítaj jeho `SKILL.md` a riaď sa ním. Ak sa úloha nehodí žiadnemu špecialistovi, vedie ju hlavný asistent.
 
 | Meno | Kedy | Zavolanie | Profil |
 |---|---|---|---|
@@ -46,4 +53,6 @@ Nový zamestnanec pribudne ako ďalší riadok a dostane adaptéry a kópiu pre 
 
 ## Postupy
 
-Pri opakovanej úlohe najprv zisti, či pre ňu existuje postup v `AI OS/Postupy/`. Ak áno, prečítaj jeho `model.yaml` a postupuj krok za krokom; pri kroku označenom `human: true` sa zastav a počkaj na rozhodnutie človeka. Postup meníš iba v `model.yaml` a potom obnovíš jeho kópiu podľa `AI OS/Systém/Model postupu.md`.
+Pri opakovanej úlohe najprv zisti, či pre ňu existuje postup v `AI OS/Postupy/`. Ak áno, prečítaj jeho `model.yaml` a začni v `process.start`. Sleduj zodpovedajúce vetvy a over dôkazy v `evidence`. Pri kroku označenom `human: true` sa zastav a počkaj na rozhodnutie človeka. Postup meníš iba v `model.yaml` a potom obnovíš jeho kópiu podľa `AI OS/Systém/Model postupu.md`.
+
+Pred odovzdaním porovnaj vstup, vykonané kroky a výsledok s požiadavkami. Uveď, čo si skontroloval a čo chýba. Pri chybe zastav ďalšie kroky a po oprave zopakuj kontrolu.

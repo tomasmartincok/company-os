@@ -117,3 +117,20 @@ Rozbalený balík 0.6.0 otvorený ako nový projekt v Antigravity, model Gemini,
 | Rozhodovací krok „Rozhodnete vy“ | PASS, pri nejasnom zaradení navrhol 3 miesta a nič nezapísal |
 | Zápis po rozhodnutí, `/asistent`, inštalácia agentom | neoverené |
 | Windows, limity Google AI Pro | neoverené |
+
+## Overenie prechodu zo série 0.6
+
+Z koreňa čistého checkoutu po zostavení ZIPu spustite s Python 3.10+ a GitHub CLI:
+
+```sh
+mkdir -p outputs/bases
+for v in 0.6.0 0.6.1 0.6.2; do
+  gh release download "v$v" -p company-os.zip -O "outputs/bases/$v.zip"
+done
+python3 -B scripts/package-update.py outputs/bases
+python3 -B tests/update_test.py
+node scripts/build-workspace.mjs --check
+node --test tests/*.test.mjs
+```
+
+Priložte outputs/company-os.zip, outputs/update.py a outputs/SHA256SUMS z toho istého zostavenia. Zdroj scripts/update.py bez vložených odtlačkov nie je distribučná verzia. Pri novom vydaní doplňte pôvodné ZIPy, odtlačky, podporované cesty, skúšky a odkazy v UPDATE.md. Staršie značky source nemusia zodpovedať vydaniu, použite originálne prílohy.

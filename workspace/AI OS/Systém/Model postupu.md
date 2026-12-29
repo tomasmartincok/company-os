@@ -2,9 +2,9 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-12-04"
+updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.6.2"
+source: "company-os 0.7.0"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -14,6 +14,15 @@ tags: ["guide", "🤖"]
 > **Súvisí s:** [[AI OS/Tím/asistent/SKILL.md|Hlavný asistent]] · [[AI OS/Systém/Šablóna zamestnanca.md|Šablóna zamestnanca]]
 
 Každý pracovný postup má priečinok `AI OS/Postupy/<id>/`. Jediný zdroj je `model.yaml`. Z neho číta AI pri práci aj `AI OS/Manuál.html` pri zobrazení.
+
+## Zvoľte rozsah podľa práce
+
+Obidva varianty používajú rovnaký formát. Pri tvorbe sa riaďte [[AI OS/Postupy/system-tvorba-postupu/model.yaml|postupom tvorby]].
+
+- **Jednoduchý postup** má jednu hlavnú cestu. Pri zápise zo stretnutia overte dostupnosť poznámok, pripravte návrh a porovnajte rozhodnutia s poznámkami. Ak podklad chýba, vypýtajte si ho. Po potvrdení človekom uložte zápis a overte, že ho možno otvoriť.
+- **Pokročilý postup** má samostatné vetvy. Pri objednávke skontrolujte dostupnosť. Pri skladovej položke pripravte návrh termínu, pri chýbajúcej vyžiadajte termín od zodpovednej osoby. Pred odoslaním overte položky aj termín a vyžiadajte si schválenie presného obsahu a príjemcu.
+
+V oboch prípadoch vyplňte `process.input` a `process.output`, kroky zapíšte do `nodes` a do `evidence` uveďte, ako výsledok overiť. Ak kontrola zlyhá, zastavte ďalšiu prácu a vráťte sa ku kroku, kde chyba vznikla.
 
 ## Súbory postupu
 

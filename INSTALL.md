@@ -2,6 +2,8 @@
 
 Používateľ ti dal odkaz na tento repozitár a chce si nastaviť company-os. Postupuj presne podľa tohto súboru. **Nič iné v repozitári na inštaláciu nepoužívaj:** priečinok `legacy/` je archív starých verzií a `workspace/` je zdrojový priečinok správcu.
 
+Pri výslovnej žiadosti o aktualizáciu existujúcej firmy prejdite na [samostatný postup](https://github.com/tomasmartincok/company-os/blob/main/UPDATE.md). Pri aktualizácii nepoužite kroky prvej inštalácie ani dopĺňanie súborov z novšieho ZIPu.
+
 ## Čo je cieľ
 
 Používateľ má na disku jeden priečinok s obsahom súboru `company-os.zip` z posledného vydania. Je otvorený ako projekt v Codexe alebo Claude Code a hlavný asistent Oliver ho hneď prevedie nastavením. Vlastnú štruktúru priečinkov **nevymýšľaš**: nevytváraš číslované priečinky, `ZACNI_TU.md`, priečinok pre AI asistentov ani kópie pravidiel. Všetko potrebné je v ZIPe, vrátane copywriterky Niny a postupu Denný zápis.
@@ -20,7 +22,7 @@ Cieľ je **aktuálny pracovný priečinok projektu**, v ktorom je rozhovor otvor
 | Stav aktuálneho priečinka | Čo urobíš |
 |---|---|
 | prázdny (nevadí iba `.DS_Store`) | inštaluj sem |
-| už obsahuje company-os (`AGENTS.md` a `AI OS/Tím/asistent/SKILL.md`) | nič neprepisuj. Over ho podľa kroku 5. Ak niečo chýba (napríklad `.agents` alebo `.codex`), doplň zo ZIPu podľa kroku 4 iba chýbajúce súbory. Potom pokračuj krokom 6. |
+| už obsahuje company-os (`AGENTS.md` a `AI OS/Tím/asistent/SKILL.md`) | nič neprepisuj. Over ho podľa kroku 5. Chýbajúce súbory doplň až po súhlase z overenej rovnakej verzie. Pri neznámej verzii zastav a ponúkni postup aktualizácie. Potom pokračuj krokom 6. |
 | priečinok, ktorý rozhovoru pridelila aplikácia sama, nie používateľ (napríklad `Documents/Codex/<dátum>/…` pri rozhovore bez projektu) | neinštaluj sem. Povedz používateľovi úplnú cestu a vysvetli, že rozhovor nie je otvorený v jeho priečinku. Nech svoj priečinok otvorí v aplikácii ako projekt a vloží tam rovnakú vetu znova. |
 | obsahuje iné súbory | nerozbaľuj sem. Navrhni, že vytvoríš podpriečinok `Moja firma` a nainštaluješ doň; potom bude treba otvoriť ako projekt práve ten. Ak sú v aktuálnom priečinku podklady používateľa, po inštalácii ich podľa kroku 3 skopíruješ do Inboxu. |
 | domovský priečinok, Plocha, Dokumenty alebo koreň disku | nerozbaľuj sem. Navrhni podpriečinok `Moja firma` ako v predchádzajúcom riadku. |
