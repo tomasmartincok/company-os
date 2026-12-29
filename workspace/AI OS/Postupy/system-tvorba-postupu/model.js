@@ -4,13 +4,13 @@ process:
   id: system-tvorba-postupu
   title: Vytvorenie pracovného postupu
   category: Nastavenie systému
-  version: "1.4"
+  version: "1.5"
   updated: "2026-12-29"
   owner: Používateľ
   say: Chcem si popísať postup pre …
   trigger: Používateľ chce opísať opakovanú úlohu pre zamestnanca alebo upraviť existujúci postup.
-  input: Zamestnanec, konkrétna opakovaná úloha a jej podklady.
-  output: Model postupu, jeho mapa v manuáli a odkaz v profile zamestnanca.
+  input: Opakovaná úloha, jej podklady a prípadne zvolený zamestnanec.
+  output: Model a mapa v manuáli. Odkaz v profile alebo otvorené priradenie na Pracovnej tabuli.
   description: >-
     Z rozhovoru vznikne jeden model postupu. Z neho číta zamestnanec pri práci
     aj manuál pri zobrazení, takže text a mapa sa nemôžu rozísť.
@@ -115,17 +115,49 @@ nodes:
       ukáže chybu, prečíta ju asistentovi.
     branches:
       - label: Áno
-        target: prepojenie
+        target: profil
       - label: Manuál ukazuje chybu
         target: ulozenie
+  - id: profil
+    type: decision
+    title: Má určený zamestnanec profil?
+    owner: Asistent
+    detail: >-
+      Overiť, či používateľ určil vykonávateľa a jeho AI OS/Tím/<id>/SKILL.md
+      existuje. Ak hlavný asistent iba viedol návrh, nepriraďovať mu postup automaticky.
+    branches:
+      - label: Áno
+        target: prepojenie
+      - label: Nie
+        target: priradenie
+  - id: priradenie
+    type: action
+    title: Ponechať postup bez priradenia
+    owner: Asistent
+    detail: >-
+      Na Pracovnej tabuli v časti „Čakáme na“ zaznamenať odkaz na existujúci
+      model.yaml a ďalší krok. Po výbere existujúceho profilu pokračovať od
+      kroku „Prepojiť postup so zamestnancom“. Pri vytvorení nového profilu
+      použiť system-tvorba-zamestnanca s týmto odkazom.
+      Nevytvárať prázdny profil ani druhý model.
+    evidence:
+      - Postup je v manuáli a úloha na tabuli odkazuje na jeho model
+    branches:
+      - label: Priradiť neskôr
+        target: nepriradeny
+  - id: nepriradeny
+    type: terminal
+    title: Postup čaká na priradenie
+    owner: Používateľ
+    detail: Ukázať uložený postup a ponúknuť výber alebo vytvorenie zamestnanca.
   - id: prepojenie
     type: action
     title: Prepojiť postup so zamestnancom
     owner: Asistent
     detail: >-
-      Do profilu zodpovedného zamestnanca doplniť odkaz na model postupu a obnoviť
+      Do profilu zodpovedného zamestnanca doplniť iba chýbajúci odkaz na model postupu a obnoviť
       kópiu profilu v manuáli podľa AI OS/Systém/Adaptéry.md. Aktualizovať Pracovnú
-      tabuľu a ponúknuť denný zápis podľa postupu denny-zapis.
+      tabuľu, uzavrieť prípadné čakajúce priradenie a ponúknuť denný zápis podľa postupu denny-zapis.
     evidence:
       - Profil zamestnanca odkazuje na postup
     branches:

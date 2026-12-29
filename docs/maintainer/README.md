@@ -44,6 +44,10 @@ Pribalené knižnice: js-yaml 4.1.0 (MIT) a Mermaid 11.12.0 (MIT), licencie v `_
 | Postup Spracovanie inboxu | `workspace/AI OS/Postupy/spracovanie-inboxu/model.yaml` | zaradenie, metadáta a prepojenie nových podkladov (LLM Wiki) |
 | Postup Kontrola Second Brainu | `workspace/AI OS/Postupy/kontrola-second-brainu/model.yaml` | lint: hlavičky, odkazy, duplicity, protichodné údaje; opravy po súhlase |
 
+## Opravy postupov (0.7.1)
+
+`tests/process-paths.test.mjs` prechádza vetvy modelov vrátane odloženia, zrušenia zápisu a neskoršieho priradenia profilu. Odklad podkladu sa eviduje oddelene. Kontrola Second Brainu zohľadňuje aj staré odklady. Úvodné nastavenie rešpektuje odmietnutie zápisu do Denníka. Opravy sa týkajú dodaných modelov. Aktualizátor zachová používateľský Inbox vrátane starých riadkov.
+
 ## Opravy z review (0.6.2)
 
 - `INSTALL.md`: agent pred sťahovaním napíše úplnú cestu cieľa a na konci ju zopakuje. Do priečinka, ktorý rozhovoru pridelila aplikácia sama (napríklad `Documents/Codex/<dátum>/…`), neinštaluje. Dôvod: na workshope skončila inštalácia mimo priečinka účastníka. Existujúcu inštaláciu iba overí a doplní chýbajúce súbory, nič neprepisuje.
@@ -118,13 +122,13 @@ Rozbalený balík 0.6.0 otvorený ako nový projekt v Antigravity, model Gemini,
 | Zápis po rozhodnutí, `/asistent`, inštalácia agentom | neoverené |
 | Windows, limity Google AI Pro | neoverené |
 
-## Overenie prechodu zo série 0.6
+## Overenie prechodu zo série 0.6 a verzie 0.7.0
 
 Z koreňa čistého checkoutu po zostavení ZIPu spustite s Python 3.10+ a GitHub CLI:
 
 ```sh
 mkdir -p outputs/bases
-for v in 0.6.0 0.6.1 0.6.2; do
+for v in 0.6.0 0.6.1 0.6.2 0.7.0; do
   gh release download "v$v" -p company-os.zip -O "outputs/bases/$v.zip"
 done
 python3 -B scripts/package-update.py outputs/bases

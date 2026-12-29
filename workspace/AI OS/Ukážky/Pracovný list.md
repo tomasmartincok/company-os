@@ -2,9 +2,9 @@
 type: "guide"
 status: "active"
 created: "2026-11-23"
-updated: "2026-12-25"
+updated: "2026-12-29"
 owner: "neurčený"
-source: "company-os 0.7.0"
+source: "company-os 0.7.1"
 ai-generated: true
 tags: ["guide", "🤖"]
 ---
@@ -61,7 +61,7 @@ V Codexe namiesto `/nina` napíšte `@Nina` alebo `$nina`. Potom:
 Zapíš dnešok.
 ```
 
-**Overte:** Nina vysvetlila zmeny a nič nevymyslela. V `Denník` je dnešný zápis. V `AI OS/Manuál.html` vidíte mapu postupu „Denný zápis“: takto bude vyzerať aj váš postup.
+**Overte:** Nina vysvetlila zmeny a nič nevymyslela. Ak ste návrh potvrdili, v priečinku `Denník` je dnešný zápis. V `AI OS/Manuál.html` vidíte mapu postupu „Denný zápis“: takto bude vyzerať aj váš postup.
 
 ## Fáza 2: Popis vlastného postupu
 
@@ -76,6 +76,8 @@ Chcem si popísať postup pre [konkrétna opakovaná úloha]. Najprv sa ma opýt
 **Overte:** otvorte `AI OS/Manuál.html`. Váš postup má mapu, vstup, výsledok, vlastníka a krok, kde rozhodujete vy.
 
 ## Fáza 3: Vlastný AI zamestnanec
+
+Ak ešte nemáte vhodného zamestnanca, postup už nájdete v manuáli. Na Pracovnej tabuli bude čakať na priradenie.
 
 ### 5. Vytvorte zamestnanca pre svoj postup
 

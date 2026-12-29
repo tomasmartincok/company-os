@@ -4,15 +4,15 @@ process:
   id: system-tvorba-zamestnanca
   title: Vytvorenie AI zamestnanca
   category: Nastavenie systému
-  version: "1.6"
-  updated: "2026-12-25"
+  version: "1.7"
+  updated: "2026-12-29"
   owner: Používateľ
   say: Chcem si vytvoriť AI zamestnanca pre …
   trigger: Používateľ chce AI zamestnanca pre konkrétnu oblasť alebo opakovanú úlohu.
   input: Oblasť, požadovaný výsledok a doplnené profily.
   output: >-
     AI OS/Tím/<id>/SKILL.md, adaptéry pre Claude Code a Codex, riadok v tabuľke
-    tímu, zamestnanec v manuáli a overené zavolanie v novom rozhovore.
+    tímu, zamestnanec v manuáli a stav skúšky v novom rozhovore (overené alebo čaká na overenie).
   description: >-
     Asistent z rozhovoru pripraví profil jedného zamestnanca s jednou jasnou
     zodpovednosťou. Profil hovorí, čo robí, podľa akých pravidiel, z čoho vychádza
@@ -54,8 +54,8 @@ nodes:
     owner: Asistent
     detail: Ukázať existujúci profil a navrhnúť, čo doň doplniť namiesto nového zamestnanca.
     branches:
-      - label: Ukázať návrh
-        target: potvrdenie
+      - label: Doplniť profil
+        target: navrh
   - id: rozhovor
     type: action
     title: Zistiť podrobnosti
@@ -80,7 +80,10 @@ nodes:
     title: Pripraviť návrh profilu
     owner: Asistent
     detail: >-
-      Zostaviť návrh SKILL.md podľa AI OS/Systém/Šablóna zamestnanca.md, ukázať
+      Ak používateľ priraďuje postup, overiť cestu k modelu aj prípadnú
+      čakajúcu úlohu na Pracovnej tabuli. Zahrnúť odkaz do Činností aj pri
+      úprave existujúceho profilu. Zostaviť návrh SKILL.md podľa
+      AI OS/Systém/Šablóna zamestnanca.md, ukázať
       ho celý a povedať, akým príkazom sa bude zamestnanec volať.
     branches:
       - label: Ukázať návrh
@@ -101,10 +104,15 @@ nodes:
     title: Uložiť profil a zapísať do tímu
     owner: Asistent
     detail: >-
-      Uložiť AI OS/Tím/<id>/SKILL.md. Pridať riadok do tabuľky Tím v AGENTS.md
-      a do AI OS/Tím/README.md. Podľa časti Kópia pre manuál v
-      AI OS/Systém/Adaptéry.md zapísať AI OS/Postupy/_tim/<id>.js a doplniť ID
-      do AI OS/Postupy/_tim/register.js.
+      Pri prevzatí postupu skontrolovať jeho odkaz v schválenom návrhu ešte
+      pred zápisom. Uložiť AI OS/Tím/<id>/SKILL.md. Pridať alebo upraviť
+      riadok v tabuľke Tím v AGENTS.md
+      a v AI OS/Tím/README.md. Podľa časti Kópia pre manuál v
+      AI OS/Systém/Adaptéry.md zapísať AI OS/Postupy/_tim/<id>.js a overiť, že ID je
+      v AI OS/Postupy/_tim/register.js práve raz. Chýbajúce ID doplniť.
+      Ak má zamestnanec prevziať postup z Pracovnej tabule, po overení odkazu
+      v profile aj kópii označiť priradenie na tabuli ako vybavené.
+      Skúška zavolania sa hodnotí zvlášť.
     evidence:
       - SKILL.md existuje a name je zhodné s názvom priečinka
       - Zamestnanec je v oboch prehľadoch tímu
@@ -121,7 +129,7 @@ nodes:
       povolenom delegovaní aj do .codex. Zapísané súbory prečítať a overiť, že
       neobsahujú zástupné hodnoty.
     evidence:
-      - Všetky adaptéry pre tohto zamestnanca existujú
+      - Overené adaptéry alebo zoznam chýbajúcich súborov pri zamietnutí zápisu
     branches:
       - label: Zapísané
         target: test
@@ -130,7 +138,8 @@ nodes:
   - id: povolenie
     type: action
     title: Požiadať o povolenie zápisu
-    owner: Asistent
+    owner: Používateľ
+    human: true
     detail: >-
       Claude Code chráni priečinok .claude a Codex priečinky .agents a .codex,
       preto aplikácia zvyčajne žiada povolenie. Povedať, ktoré súbory chýbajú,
@@ -140,7 +149,7 @@ nodes:
       - label: Povolené
         target: adaptery
       - label: Teraz nie
-        target: test
+        target: odklad
   - id: test
     type: decision
     title: Zavolanie v novom rozhovore
@@ -156,6 +165,8 @@ nodes:
         target: zapis
       - label: Nefunguje
         target: oprava
+      - label: Skúšku odložiť
+        target: odklad
   - id: oprava
     type: action
     title: Zistiť, prečo sa nedá zavolať
@@ -168,15 +179,37 @@ nodes:
       - label: Skúsiť znova
         target: test
       - label: Odložiť
-        target: zapis
+        target: odklad
+  - id: odklad
+    type: action
+    title: Zaznamenať chýbajúce overenie
+    owner: Asistent
+    detail: >-
+      Na Pracovnej tabuli v časti „Čakáme na“ vytvoriť alebo aktualizovať jednu
+      úlohu s odkazom na profil, dôvodom a ďalším krokom. Pri chýbajúcom
+      povolení sa vrátiť ku kroku „Požiadať o povolenie zápisu“, po chybe
+      k oprave adaptéra, inak ku skúške v novom rozhovore.
+      Pri návrate použiť existujúci profil. Neoznačovať skúšku ako hotovú.
+    evidence:
+      - Na tabuli je otvorená úloha na overenie zavolania
+    branches:
+      - label: Čaká na skúšku
+        target: caka
+  - id: caka
+    type: terminal
+    title: Profil čaká na overenie
+    owner: Používateľ
+    detail: Uviesť, kde je profil, čo sa nepodarilo overiť a ako pokračovať.
   - id: zapis
     type: action
     title: Zapísať stav
     owner: Asistent
     detail: >-
-      Aktualizovať Pracovnú tabuľu a ponúknuť denný zápis podľa postupu
-      denny-zapis. Ak zavolanie nefungovalo, nechať na
-      tabuli úlohu s tým, čo chýba.
+      Po úspešnej skúške zapísať overený spôsob zavolania a aplikáciu na
+      Pracovnú tabuľu. Uzavrieť prípadnú úlohu overenia pre tento spôsob.
+      Ponúknuť denný zápis podľa postupu denny-zapis.
+    evidence:
+      - Používateľ potvrdil úspešnú skúšku v novom rozhovore
     branches:
       - label: Hotovo
         target: hotovo
@@ -185,6 +218,6 @@ nodes:
     title: Zamestnanec je pripravený
     owner: Používateľ
     detail: >-
-      Asistent zhrnie, kde profil je a ako zamestnanca zavolať v každej aplikácii.
-      Ďalší krok je jeho prvý pracovný postup.
+      Uviesť, kde je profil a ktoré zavolanie používateľ overil. Ak už má
+      priradený postup, vyskúšať ho na druhom vstupe, inak ponúknuť prvý postup.
 */});

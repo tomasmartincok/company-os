@@ -4,9 +4,16 @@ Pracovný systém firmy alebo jednotlivca v obyčajných súboroch, tzv. second 
 
 Beží v aplikácii **Codex** (ChatGPT na počítači), **Claude Code** alebo **Google Antigravity**. Voliteľne ho otvoríte aj v Obsidiane.
 
-## Čo sa mení vo verzii 0.7.0
+## Čo sa mení vo verzii 0.7.1
 
-**Už používate 0.6.x?** Otvorte [návod na aktualizáciu](UPDATE.md). Najprv uvidíte zoznam zmien. Po súhlase vznikne záloha a nová pracovná kópia. Pôvodný priečinok zostane zachovaný.
+**Už používate 0.6.0, 0.6.1, 0.6.2 alebo 0.7.0?** Otvorte [návod na aktualizáciu](UPDATE.md). Najprv uvidíte zoznam zmien. Po súhlase vznikne záloha a nová pracovná kópia. Pôvodný priečinok zostane zachovaný.
+
+- Pri odloženom podklade vidíte dôvod aj podmienku návratu. Asistent preverí aj odklady zo starších verzií.
+- Ak skúšku zavolania zamestnanca odložíte, na pracovnej tabuli zostane úloha overiť ho.
+- Aj prvý súbor v Denníku vznikne až po potvrdení návrhu. Zápis môžete zrušiť.
+- Postup môžete uložiť do manuálu a priradiť ho špecialistovi, keď ho pridáte do tímu.
+
+## Čo priniesla verzia 0.7.0
 
 - Asistent vyberá podklady podľa piatich otázok. Pri rozdielnych cenách ukáže oba zdroje a počká na rozhodnutie.
 - Zamestnanec určuje zodpovednosť, postup opisuje kroky. Profil v súbore `SKILL.md` funguje priamo v chate. Samostatnú prácu môžete delegovať, ak to aplikácia aj profil umožňujú.

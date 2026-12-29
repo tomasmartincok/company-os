@@ -12,7 +12,7 @@ metadata:
   created: "2026-12-01"
   updated: "2026-12-01"
   owner: "neurčený"
-  source: "company-os 0.7.0"
+  source: "company-os 0.7.1"
   ai-generated: "true"
 ---
 

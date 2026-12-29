@@ -1,4 +1,4 @@
-"""Integration checks against the actual 0.6.x ZIP assets. Run after package-update."""
+"""Integration checks against the actual 0.6.x and 0.7.0 ZIP assets. Run after package-update."""
 import hashlib
 import os
 from pathlib import Path
@@ -50,6 +50,8 @@ class Update(unittest.TestCase):
             "Znalosti/Detaily.md": b"reference",
             ".obsidian/app.json": b"{}",
         }
+        inbox = "Inbox/README.md"
+        data[inbox] = (self.root / inbox).read_bytes() + "\n| 2026-12-01 | nové.txt | zostáva v Inboxe |\n".encode()
         for file in self.root.rglob("*"):
             key = file.relative_to(self.root).as_posix()
             if file.is_file() and ("nina/" in key or "nina." in key):
@@ -74,7 +76,7 @@ class Update(unittest.TestCase):
         return data
 
     def test_upgrades(self):
-        for v in ("0.6.0", "0.6.1", "0.6.2"):
+        for v in ("0.6.0", "0.6.1", "0.6.2", "0.7.0"):
             with self.subTest(version=v), tempfile.TemporaryDirectory() as tmp:
                 self.work = Path(tmp)
                 self.root = self.work / self.root.name
@@ -99,6 +101,15 @@ class Update(unittest.TestCase):
                                 "import {checkModels,checkTeam,checkAdapters} from './scripts/build-workspace.mjs';"
                                 "await checkModels(); await checkTeam(); await checkAdapters();"],
                                cwd=OUT.parent, env=dict(os.environ, COMPANY_OS_ROOT=str(self.new)), check=True)
+                with zipfile.ZipFile(OUT / "company-os.zip") as package:
+                    for member in package.namelist():
+                        if member.endswith(("/model.yaml", "/model.js", "/AGENTS.md")):
+                            rel = member.partition("/")[2]
+                            expected = package.read(member)
+                            actual = (self.new / rel).read_bytes()
+                            if rel == "AGENTS.md":
+                                actual = actual.replace(self.row.encode(), b"")
+                            self.assertEqual(expected, actual, rel)
                 after = hashes(self.new)
                 self.run_update("--apply", ok=False)
                 self.assertEqual(after, hashes(self.new))
@@ -109,6 +120,25 @@ class Update(unittest.TestCase):
                 restored = self.work / "Obnova"
                 shutil.copytree(self.backup, restored)
                 self.assertEqual(hashes(restored), before)
+
+    def test_custom_070_process_stops_before_writing(self):
+        self.install("0.7.0")
+        key = "AI OS/Postupy/denny-zapis/model.yaml"
+        model = self.root / key
+        model.write_bytes(model.read_bytes() + b"# local changes\n")
+        before = hashes(self.root)
+        self.assertIn(key, self.run_update("--apply", ok=False))
+        self.assertEqual(before, hashes(self.root))
+        self.assertFalse(self.backup.exists() or self.new.exists())
+
+    def test_renamed_assistant_070_requires_manual_merge(self):
+        self.install("0.7.0")
+        guide = self.root / "AGENTS.md"
+        guide.write_bytes(guide.read_bytes().replace(b"Oliver", b"Alex"))
+        before = hashes(self.root)
+        self.assertIn("AGENTS.md", self.run_update("--apply", ok=False))
+        self.assertEqual(before, hashes(self.root))
+        self.assertFalse(self.backup.exists() or self.new.exists())
 
     def test_conflict(self):
         for key in ["AGENTS.md", "AI OS/Tím/asistent/SKILL.md",

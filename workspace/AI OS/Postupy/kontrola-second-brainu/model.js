@@ -4,8 +4,8 @@ process:
   id: kontrola-second-brainu
   title: Kontrola Second Brainu
   category: Údržba
-  version: "1.0"
-  updated: "2026-12-04"
+  version: "1.1"
+  updated: "2026-12-29"
   owner: Používateľ
   say: Skontroluj Second Brain.
   trigger: >-
@@ -49,7 +49,10 @@ nodes:
       ktoré nič neodkazuje a nie sú v zozname README.md svojho priečinka;
       dva dokumenty o tej istej veci; protichodné údaje, napríklad iný termín
       alebo cenu v dvoch dokumentoch; súbory mimo štruktúry z AGENTS.md;
-      podklady v Inboxe staršie ako 7 dní, ktoré nie sú v zozname Spracované.
+      nové podklady v Inboxe staršie ako 7 dní a odložené podklady, ktorým
+      chýba podmienka návratu alebo už nastala. Stav vyhodnotiť podľa kroku
+      nove v AI OS/Postupy/spracovanie-inboxu/model.yaml vrátane starších záznamov.
+      Odklady iba uviesť v správe, nespracúvať ich počas kontroly.
     branches:
       - label: Pokračovať
         target: su_nalezy

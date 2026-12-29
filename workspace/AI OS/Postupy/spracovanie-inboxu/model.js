@@ -4,21 +4,18 @@ process:
   id: spracovanie-inboxu
   title: Spracovanie inboxu
   category: Každodenná práca
-  version: "1.0"
-  updated: "2026-12-04"
+  version: "1.1"
+  updated: "2026-12-29"
   owner: Používateľ
   say: Spracuj inbox.
   trigger: >-
     Používateľ povie „spracuj inbox“ alebo vloží do Inboxu nový podklad a
     požiada o jeho spracovanie.
-  input: Nové súbory v Inbox/, ktoré ešte nie sú v zozname Spracované v Inbox/README.md.
-  output: >-
-    Každý podklad je zaradený, má dokument s hlavičkou a odkazmi na súvisiace
-    súbory a riadok v zozname Spracované. Originál zostáva v Inboxe.
+  input: Súbory v Inbox/ a ich posledný stav v Inbox/README.md.
+  output: Spracované podklady s odkazmi na výsledky a osobitný prehľad odkladov s dôvodom a podmienkou návratu.
   description: >-
-    Second Brain si sám vedie prepojenú wiki. Nový podklad nezostane ležať v
-    Inboxe: asistent ho zaradí, doplní metadáta a prepojí s tým, čo už v
-    priečinku je.
+    Asistent rozlíši nové, odložené a spracované podklady. Výsledky prepojí
+    so súvisiacimi dokumentmi a pripomenie, čo ešte čaká.
   start: nove
 owners:
   - Používateľ
@@ -32,11 +29,16 @@ notes:
 nodes:
   - id: nove
     type: decision
-    title: Je v Inboxe niečo nové?
+    title: Je čo spracovať?
     owner: Asistent
     detail: >-
-      Prečítať zoznam súborov v Inbox/ okrem README.md a porovnať ho so
-      zoznamom Spracované v Inbox/README.md. Nové sú tie, ktoré v zozname nie sú.
+      Porovnať súbory vrátane podpriečinkov (okrem Inbox/README.md) podľa cesty
+      od Inboxu. Bez záznamu sú nové. V Inbox/README.md platí posledný záznam
+      pre danú cestu. Skontrolovať aj staršie riadky v časti Spracované.
+      Ak výsledok hovorí, že podklad zatiaľ zostal v Inboxe, považovať ho za odložený.
+      Pri nejasnom stave, chýbajúcej podmienke alebo zhode názvov sa opýtať.
+      Zaradiť nové súbory a odklady so splnenou podmienkou alebo na výslovný pokyn.
+      Dokončené vynechať. Otvorené odklady uviesť v prehľade. Každú cestu riešiť najviac raz za beh.
     branches:
       - label: Áno
         target: zaradenie
@@ -48,7 +50,7 @@ nodes:
     map_title: Čo to je a kam patrí
     owner: Asistent
     detail: >-
-      Každý nový podklad prečítať a určiť, čo to je: zdroj na uchovanie,
+      Pri každom vybranom podklade určiť, čo to je: zdroj na uchovanie,
       poznatok, nápad, úloha alebo vec ku klientovi či projektu. Miesto určiť
       podľa tabuľky v AGENTS.md a AI OS/Systém/Ukladanie.md. Vyhľadať, či k tej
       istej veci už existuje dokument.
@@ -62,7 +64,7 @@ nodes:
     detail: >-
       Nejasné je, keď podklad môže patriť na viac miest, keď chýba klient alebo
       projekt, alebo keď by spracovanie zmenilo existujúci fakt, rozhodnutie či
-      cenu.
+      cenu. Aj pri výslovnej žiadosti o odklad prejsť na rozhodnutie používateľa.
     branches:
       - label: Áno
         target: ulozenie
@@ -81,7 +83,24 @@ nodes:
       - label: Rozhodnuté
         target: ulozenie
       - label: Nechať v Inboxe
-        target: zaznam
+        target: odklad
+  - id: odklad
+    type: action
+    title: Odložiť podklad
+    owner: Asistent
+    detail: >-
+      Dohodnúť dôvod a podmienku návratu (dátum alebo udalosť). Do časti
+      Odložené v Inbox/README.md doplniť dátum, cestu, dôvod a podmienku.
+      Označiť stav ako otvorený. Ak časť chýba, založiť ju. Pri zmene odkladu
+      označiť predošlý ako nahradený. Pôvodný riadok aj súbor zachovať.
+      Rovnaký odklad bez zmeny neduplikovať. Do Spracované nič nepridávať.
+    evidence:
+      - Odklad je dohľadateľný podľa cesty a má podmienku návratu
+    branches:
+      - label: Ďalší podklad
+        target: nove
+      - label: Koniec dávky
+        target: hotovo
   - id: ulozenie
     type: action
     title: Uložiť dokument s hlavičkou
@@ -121,8 +140,10 @@ nodes:
     map_title: Zapísať do zoznamu
     owner: Asistent
     detail: >-
-      Do zoznamu Spracované v Inbox/README.md pripísať riadok: dátum, názov
-      súboru a kam išiel výsledok, alebo že podklad zostáva v Inboxe a prečo.
+      Po overení výsledku pridať do sekcie Spracované v Inbox/README.md
+      dátum, cestu od Inboxu a odkaz na výsledok. Prípadný otvorený odklad
+      tejto cesty označiť ako vybavený s odkazom na výsledok. Zachovať históriu.
+      Pri viacerých záznamoch v rovnaký deň má dokončenie prednosť pred starším odkladom.
     evidence:
       - Každý spracovaný podklad má v zozname riadok
     branches:
@@ -132,14 +153,14 @@ nodes:
         target: hotovo
   - id: hotovo
     type: terminal
-    title: Inbox je spracovaný
+    title: Prehľad spracovania Inboxu
     owner: Používateľ
     detail: >-
-      Asistent povie, čo spracoval, kam to uložil, čo prepojil a čo nechal v
-      Inboxe. Neoverené pomenuje ako neoverené.
+      Asistent povie, čo spracoval, kam to uložil, čo prepojil a ktoré podklady čakajú,
+      prečo a kedy sa k nim vrátiť. Neoverené pomenuje ako neoverené.
   - id: prazdny
     type: terminal
     title: Nie je čo spracovať
     owner: Používateľ
-    detail: Asistent povie, že v Inboxe nie je nič nové.
+    detail: Uviesť, že teraz nie je čo spracovať. Vypísať otvorené odklady, ich dôvody a podmienky návratu.
 */});
